@@ -11,7 +11,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * den eingebetteten Webserver.
  * </p>
  * @author K. Hölscher
- * @author Abdulhadi Katbeh
  * @version 2025-10-01
  */
 @SpringBootApplication
