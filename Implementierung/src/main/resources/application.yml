@@ -1,0 +1,9 @@
+# UTF-8 als Encoding für HTTP-Anfragen und Antworten
+server:
+  servlet:
+    encoding:
+      # aktiviert Unterstützung für das Encoding
+      charset: UTF-8
+      enabled: true
+      # erzwingt die Verwendung von UTF-8 (unabhängig von Client-Wünschen)
+      force: true
