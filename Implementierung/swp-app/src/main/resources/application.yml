@@ -1,13 +1,34 @@
-# UTF-8 als Encoding für HTTP-Anfragen und Antworten
 server:
   servlet:
     encoding:
-      # aktiviert Unterstützung für das Encoding
+      # Aktiviert Unterstützung für das Encoding
       charset: UTF-8
       enabled: true
-      # erzwingt die Verwendung von UTF-8 (unabhängig von Client-Wünschen)
+      # Erzwingt die Verwendung von UTF-8 (unabhängig von Client-Wünschen)
       force: true
-  # Loglevel für Klassen unserer Anwendung auf TRACE setzen
+
 logging:
+  # Loglevel für Klassen unserer Anwendung auf TRACE setzen
   level:
-      root: TRACE
+    de:
+      unibremen:
+        cs:
+          swp:
+            bokerfi: TRACE
+
+  # Name und Pfad der Log-Datei (wird im Projektverzeichnis angelegt)
+  file:
+    name: logs/bokerfi.log
+
+  # Konfiguration für das Rotieren der Log-Dateien (Logback)
+  logback:
+    rollingpolicy:
+      # Maximale Größe einer Log-Datei, bevor eine neue Datei angelegt wird
+      max-file-size: 50MB
+      # 10 alte Logdateien sollen aufbewahrt werden
+      max-history: 10
+    # Log-Pattern (Konsolenausgabe)
+    pattern:
+     console: "%d{yyyy-MM-dd HH:mm:ss}- %msg%n"
+      # Log-Pattern (Dateiausgabe)
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36}- %msg%n"
