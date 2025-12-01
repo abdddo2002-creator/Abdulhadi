@@ -7,3 +7,7 @@ server:
       enabled: true
       # erzwingt die Verwendung von UTF-8 (unabhängig von Client-Wünschen)
       force: true
+  # Loglevel für Klassen unserer Anwendung auf TRACE setzen
+logging:
+  level:
+      root: TRACE
