@@ -23,13 +23,25 @@
     </parent>
 
     <dependencies>
+
         <!-- Spring Web (für REST APIs) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
             <version>3.5.6</version>
         </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.34</version>
+            <scope>provided</scope>
+        </dependency>
+
     </dependencies>
+
+
 
     <build>
         <finalName>Bokerfi</finalName>
@@ -51,6 +63,7 @@
             </plugin>
 
         </plugins>
+
     </build>
 
 </project>
