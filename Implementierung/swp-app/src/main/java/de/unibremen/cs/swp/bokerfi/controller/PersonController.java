@@ -15,6 +15,8 @@ import java.util.List;
 @Slf4j // Für das Logging
 public class PersonController {
 
+
+    
     /**
      * Gibt eine Liste von Beispiel-Personen zurück.
      * Endpunkt: /api/persons
