@@ -32,3 +32,14 @@ logging:
      console: "%d{yyyy-MM-dd HH:mm:ss}- %msg%n"
       # Log-Pattern (Dateiausgabe)
     file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36}- %msg%n"
+
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/bokerfi
+    username: bokerfi
+    password: bokerfi
+#    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
