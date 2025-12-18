@@ -1,4 +1,4 @@
 FROM ubuntu:latest
-LABEL authors= "Alex"
+LABEL authors="Alex"
 
 ENTRYPOINT ["top", "-b"]

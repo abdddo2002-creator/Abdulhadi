@@ -1,5 +1,7 @@
 package de.unibremen.cs.swp.bokerfi.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.EqualsAndHashCode;
@@ -10,16 +12,15 @@ import lombok.ToString;
 
 /**
  * Repräsentiert eine Person im Datenmodell des Systems.
+ * Markiert als JPA-Entität für die Datenbankabbildung.
  */
+@Entity // Macht die Klasse zur JPA-Entität
 @Getter
 @Setter
 @ToString
-// 1. Wir bestimmen explizit, was "Gleichheit" bedeutet (wie oben im Bild)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-// 2. Erstellt einen Konstruktor für alle @NonNull Felder
 @RequiredArgsConstructor
-// 3. Optional: Nur falls Frameworks wie JPA/Hibernate zwingend einen leeren Konstruktor brauchen
-@NoArgsConstructor(force = true)
+@NoArgsConstructor(force = true) // JPA benötigt zwingend einen No-Args-Konstruktor
 public class Person {
 
     @NonNull
@@ -28,7 +29,10 @@ public class Person {
     @NonNull
     private String lastName;
 
-    // Wir nehmen an, die E-Mail ist eindeutig -> nur sie wird für den Vergleich genutzt
+    /**
+     * Die E-Mail dient als Primärschlüssel (Unique Identifier) in der Datenbank.
+     */
+    @Id // Kennzeichnet dieses Feld als Primärschlüssel
     @NonNull
     @EqualsAndHashCode.Include
     private String email;
