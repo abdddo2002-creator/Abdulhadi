@@ -14,30 +14,25 @@ import lombok.ToString;
  * Repräsentiert eine Person im Datenmodell des Systems.
  * Markiert als JPA-Entität für die Datenbankabbildung.
  */
-@Entity // Macht die Klasse zur JPA-Entität
+@Entity
 @Getter
 @Setter
-@ToString
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@ToString(callSuper = true) // Damit auch die IDs im Log erscheinen
+@NoArgsConstructor(force = true)
 @RequiredArgsConstructor
-@NoArgsConstructor(force = true) // JPA benötigt zwingend einen No-Args-Konstruktor
-public class Person {
+public class Person extends DBEntity { // Erbt jetzt von DBEntity
 
+    // Die @Id Annotation bei Email muss jetzt ENTFERNT werden!
     @NonNull
     private String firstName;
 
     @NonNull
     private String lastName;
 
-    /**
-     * Die E-Mail dient als Primärschlüssel (Unique Identifier) in der Datenbank.
-     */
-    @Id // Kennzeichnet dieses Feld als Primärschlüssel
     @NonNull
-    @EqualsAndHashCode.Include
+    // E-Mail ist jetzt nur noch ein normales Feld, kein Primärschlüssel mehr
     private String email;
 
     private String phoneNumber;
-
     private String rolle;
 }

@@ -20,7 +20,7 @@ public class PersonService {
  * @param pPersonRepository Das Repository für Personen.
  */
         public PersonService(PersonRepository pPersonRepository) {
-        personRepository =  new PersonRepository();
+        this.personRepository =  pPersonRepository;
          }
 
  /**
