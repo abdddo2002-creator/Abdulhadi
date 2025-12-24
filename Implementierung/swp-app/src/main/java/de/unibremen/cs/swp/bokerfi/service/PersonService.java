@@ -1,5 +1,7 @@
 package de.unibremen.cs.swp.bokerfi.service;
 
+import de.unibremen.cs.swp.bokerfi.dto.PersonCreateDTO;
+import de.unibremen.cs.swp.bokerfi.mapper.PersonCreateMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
 import org.springframework.stereotype.Service;
@@ -13,14 +15,15 @@ public class PersonService {
  */
     private final PersonRepository personRepository;
 
-
+    private final PersonCreateMapper mapper;
 /**
  * Erzeugt einen neuen Service mit dem gegebenen Repository.
  *
  * @param pPersonRepository Das Repository für Personen.
  */
-        public PersonService(PersonRepository pPersonRepository) {
+        public PersonService(PersonRepository pPersonRepository, PersonCreateMapper pMapper) {
         this.personRepository =  pPersonRepository;
+            this.mapper = pMapper;
          }
 
  /**
@@ -31,11 +34,12 @@ public class PersonService {
         return personRepository.findAll();
         }
 
- /**
- * Fügt dem Datenbestand eine neue Person hinzu.
-  * @param person Die hinzuzufügende Person.
- */
- public void createPerson(final Person person) {
-        personRepository.save(person);
-        }
+    /**
+     * Fügt dem Datenbestand eine neue Person hinzu und gibt das gespeicherte Objekt zurück.
+     * @return Die gespeicherte Person (inklusive generierter ID/UUID).
+     */
+    public Person createPerson(final PersonCreateDTO personCreateDTO) {
+        // Wandelt DTO in Entity um und ignoriert dabei id/uuid
+        return personRepository.save(mapper.toEntity(personCreateDTO));
+    }
 }

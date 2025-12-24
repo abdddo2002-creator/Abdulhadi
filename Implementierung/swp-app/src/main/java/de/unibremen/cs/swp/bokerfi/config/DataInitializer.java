@@ -1,32 +1,32 @@
 package de.unibremen.cs.swp.bokerfi.config;
 
+import de.unibremen.cs.swp.bokerfi.dto.PersonCreateDTO;
 import de.unibremen.cs.swp.bokerfi.model.Person;
+import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
 import de.unibremen.cs.swp.bokerfi.service.PersonService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 @Component
 public class DataInitializer implements CommandLineRunner {
-    private final PersonService personService;
+    private final PersonCreateService personCreateService;
 
-    public DataInitializer(PersonService pPersonService) {
-        personService = pPersonService;
+    public DataInitializer(PersonCreateService pPersonCreateService) {
+        this.personCreateService = pPersonCreateService;
     }
 
     @Override
     public void run(String... args) {
-        // Person 1 erstellen
-        Person p1 = new Person("Max", "Mustermann", "max@example.com");
-        p1.setPhoneNumber("0123456789");
-        p1.setRolle("Student");
+        // Records werden kompakt mit 'new' initialisiert
 
-        // Person 2 erstellen
-        Person p2 = new Person("Erika", "Musterfrau", "erika@example.com");
-
+        //Person 1 erstellen
+        PersonCreateDTO p1 = new PersonCreateDTO("Max", "Mustermann", "max@example.com");
+        //Person 2 erstellen
+        PersonCreateDTO p2 = new PersonCreateDTO("Erika", "Musterfrau", "erika@example.com");
         // --- Übergabe an den Service ---
 
         // Hier rufen wir die Service-Methode createPerson() auf, um die Daten dauerhaft zu speichern.
-        personService.createPerson(p1);
-        personService.createPerson(p2);
+        personCreateService.createPerson(p1);
+        personCreateService.createPerson(p2);
     }
 }
