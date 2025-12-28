@@ -1,4 +1,4 @@
-package de.unibremen.cs.swp.bokerfi.controller;
+package de.unibremen.cs.swp.bokerfi.api.controller;
 
 import lombok.extern.slf4j.Slf4j; // Wichtig: Der neue Import für Lombok
 import org.springframework.web.bind.annotation.GetMapping;

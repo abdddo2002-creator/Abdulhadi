@@ -1,4 +1,6 @@
-package de.unibremen.cs.swp.bokerfi.controller;
+package de.unibremen.cs.swp.bokerfi.api.controller;
+
+
 
 
 import de.unibremen.cs.swp.bokerfi.dto.PersonCreateDTO;
@@ -7,6 +9,7 @@ import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
 import de.unibremen.cs.swp.bokerfi.service.PersonService;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -46,7 +49,7 @@ public class PersonController {
     }
 
     @PostMapping("/api/persons")
-    public ResponseEntity<PersonDTO> createPerson(@RequestBody PersonCreateDTO personCreateDTO) {
+    public ResponseEntity<PersonDTO> createPerson(@Valid @RequestBody PersonCreateDTO personCreateDTO) {
         // Logge über das DTO
         log.info("Erstelle Person: {}", personCreateDTO.lastName());
 

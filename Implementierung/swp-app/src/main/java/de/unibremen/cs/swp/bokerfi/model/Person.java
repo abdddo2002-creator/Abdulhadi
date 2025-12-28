@@ -2,6 +2,9 @@ package de.unibremen.cs.swp.bokerfi.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.EqualsAndHashCode;
@@ -19,18 +22,17 @@ import lombok.ToString;
 @Setter
 @ToString(callSuper = true) // Damit auch die IDs im Log erscheinen
 @NoArgsConstructor(force = true)
-@RequiredArgsConstructor
+
 public class Person extends DBEntity { // Erbt jetzt von DBEntity
 
     // Die @Id Annotation bei Email muss jetzt ENTFERNT werden!
-    @NonNull
+    @NotBlank
     private String firstName;
 
-    @NonNull
+    @NotBlank
     private String lastName;
 
-    @NonNull
-    // E-Mail ist jetzt nur noch ein normales Feld, kein Primärschlüssel mehr
+    @NotNull @Email
     private String email;
 
     private String phoneNumber;
