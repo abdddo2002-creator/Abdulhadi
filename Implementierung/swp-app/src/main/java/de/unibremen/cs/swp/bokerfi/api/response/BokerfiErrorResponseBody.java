@@ -1,5 +1,5 @@
 package de.unibremen.cs.swp.bokerfi.api.response;
-import de.unibremen.cs.swp.bokerfi.api.response.BokerfiException;
+import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
 
 import lombok.Getter;
 @Getter

@@ -2,7 +2,8 @@ package de.unibremen.cs.swp.bokerfi.api.advice;
 
 
 import de.unibremen.cs.swp.bokerfi.api.response.BokerfiErrorResponseBody;
-import de.unibremen.cs.swp.bokerfi.api.response.BokerfiException;
+import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
+import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
