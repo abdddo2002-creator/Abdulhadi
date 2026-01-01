@@ -355,3 +355,86 @@ Caused by: org.hibernate.HibernateException: Unable to determine Dialect without
 2026-01-02T00:05:31.094+01:00  INFO 18152 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2026-01-02T00:05:31.094+01:00  INFO 18152 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
 2026-01-02T00:09:12.684+01:00  INFO 18152 --- [http-nio-8080-exec-9] d.u.c.s.b.a.controller.PersonController  : Erstelle Person: J
+2026-01-02T00:13:16.589+01:00  INFO 18152 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-02T00:13:16.595+01:00  INFO 18152 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-02T00:13:16.599+01:00  INFO 18152 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-02T00:13:16.600+01:00  INFO 18152 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-02T00:13:16.609+01:00  INFO 18152 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-02T00:24:23.938+01:00  INFO 15484 --- [main] de.unibremen.cs.swp.bokerfi.Bokerfi      : Starting Bokerfi using Java 23.0.1 with PID 15484 (C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app)
+2026-01-02T00:24:23.940+01:00 DEBUG 15484 --- [main] de.unibremen.cs.swp.bokerfi.Bokerfi      : Running with Spring Boot v3.5.6, Spring v6.2.11
+2026-01-02T00:24:23.940+01:00  INFO 15484 --- [main] de.unibremen.cs.swp.bokerfi.Bokerfi      : No active profile set, falling back to 1 default profile: "default"
+2026-01-02T00:24:24.457+01:00  INFO 15484 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-02T00:24:24.510+01:00  INFO 15484 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+2026-01-02T00:24:24.851+01:00  INFO 15484 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-01-02T00:24:24.863+01:00  INFO 15484 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-02T00:24:24.864+01:00  INFO 15484 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-01-02T00:24:24.903+01:00  INFO 15484 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-02T00:24:24.903+01:00  INFO 15484 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 926 ms
+2026-01-02T00:24:25.022+01:00  INFO 15484 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-02T00:24:25.082+01:00  INFO 15484 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2026-01-02T00:24:25.120+01:00  INFO 15484 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-02T00:24:25.381+01:00  INFO 15484 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-02T00:24:25.408+01:00  INFO 15484 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-02T00:24:25.487+01:00  INFO 15484 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.mariadb.jdbc.Connection@5350ab17
+2026-01-02T00:24:25.489+01:00  INFO 15484 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-02T00:24:25.544+01:00  INFO 15484 --- [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 12.1.2
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-02T00:24:26.255+01:00  INFO 15484 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-02T00:24:26.346+01:00  INFO 15484 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-02T00:24:26.679+01:00  WARN 15484 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-02T00:24:26.943+01:00  INFO 15484 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-01-02T00:24:26.949+01:00  INFO 15484 --- [main] de.unibremen.cs.swp.bokerfi.Bokerfi      : Started Bokerfi in 3.426 seconds (process running for 3.93)
+2026-01-02T00:24:30.314+01:00  INFO 15484 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-02T00:24:30.314+01:00  INFO 15484 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-02T00:24:30.314+01:00  INFO 15484 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-01-02T00:25:01.562+01:00  INFO 15484 --- [http-nio-8080-exec-2] d.u.c.s.b.a.controller.PersonController  : Erstelle Person: J
+2026-01-02T00:25:41.118+01:00  INFO 15484 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-02T00:25:41.123+01:00  INFO 15484 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-02T00:25:41.126+01:00  INFO 15484 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-02T00:25:41.128+01:00  INFO 15484 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-02T00:25:41.136+01:00  INFO 15484 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-02T00:26:24.591+01:00  INFO 19436 --- [main] de.unibremen.cs.swp.bokerfi.Bokerfi      : Starting Bokerfi using Java 23.0.1 with PID 19436 (C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app)
+2026-01-02T00:26:24.592+01:00 DEBUG 19436 --- [main] de.unibremen.cs.swp.bokerfi.Bokerfi      : Running with Spring Boot v3.5.6, Spring v6.2.11
+2026-01-02T00:26:24.593+01:00  INFO 19436 --- [main] de.unibremen.cs.swp.bokerfi.Bokerfi      : No active profile set, falling back to 1 default profile: "default"
+2026-01-02T00:26:25.071+01:00  INFO 19436 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-02T00:26:25.117+01:00  INFO 19436 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 1 JPA repository interface.
+2026-01-02T00:26:25.425+01:00  INFO 19436 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-01-02T00:26:25.441+01:00  INFO 19436 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-02T00:26:25.441+01:00  INFO 19436 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-01-02T00:26:25.475+01:00  INFO 19436 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-02T00:26:25.475+01:00  INFO 19436 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 846 ms
+2026-01-02T00:26:25.578+01:00  INFO 19436 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-02T00:26:25.615+01:00  INFO 19436 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2026-01-02T00:26:25.642+01:00  INFO 19436 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-02T00:26:25.859+01:00  INFO 19436 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-02T00:26:25.884+01:00  INFO 19436 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-02T00:26:25.951+01:00  INFO 19436 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.mariadb.jdbc.Connection@2109a691
+2026-01-02T00:26:25.952+01:00  INFO 19436 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-02T00:26:25.998+01:00  INFO 19436 --- [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 12.1.2
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-02T00:26:26.663+01:00  INFO 19436 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-02T00:26:26.750+01:00  INFO 19436 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-02T00:26:27.044+01:00  WARN 19436 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-02T00:26:27.301+01:00  INFO 19436 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-01-02T00:26:27.307+01:00  INFO 19436 --- [main] de.unibremen.cs.swp.bokerfi.Bokerfi      : Started Bokerfi in 3.081 seconds (process running for 3.522)
+2026-01-02T00:26:37.924+01:00  INFO 19436 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-02T00:26:37.924+01:00  INFO 19436 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-02T00:26:37.925+01:00  INFO 19436 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-01-02T00:27:16.649+01:00  INFO 19436 --- [http-nio-8080-exec-5] d.u.c.s.b.a.controller.PersonController  : Erstelle Person: J
+2026-01-02T00:28:50.012+01:00  INFO 19436 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-02T00:28:50.017+01:00  INFO 19436 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-02T00:28:50.021+01:00  INFO 19436 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-02T00:28:50.023+01:00  INFO 19436 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-02T00:28:50.030+01:00  INFO 19436 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

@@ -9,6 +9,7 @@ import de.unibremen.cs.swp.bokerfi.dto.PersonUpdateDTO;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
+import de.unibremen.cs.swp.bokerfi.service.PersonDeleteService;
 import de.unibremen.cs.swp.bokerfi.service.PersonService;
 import de.unibremen.cs.swp.bokerfi.service.PersonUpdateService;
 import jakarta.validation.Valid;
@@ -31,15 +32,18 @@ public class PersonController {
     private final PersonCreateService personCreateService; // NEU
     private final PersonMapper personMapper; // NEU für GET
     private final PersonUpdateService personUpdateService;
+    private final PersonDeleteService personDeleteService ;
     // Konstruktor mit allen drei Abhängigkeiten
     public PersonController(PersonService personService,
                             PersonCreateService personCreateService,
                             PersonMapper personMapper,
-                            PersonUpdateService personUpdateService) {
+                            PersonUpdateService personUpdateService,
+                            PersonDeleteService personDeleteService) {
         this.personService = personService;
         this.personCreateService = personCreateService;
         this.personMapper = personMapper;
         this.personUpdateService = personUpdateService;
+        this.personDeleteService= personDeleteService;
     }
 
     @GetMapping("/api/persons")
@@ -73,6 +77,11 @@ public class PersonController {
                 personUpdateService.applyUpdate(personUpdateDTO, uuid);
 
         return ResponseEntity.ok(updatedPerson);
+    }
+    @DeleteMapping("/api/persons/{uuid}")
+    public ResponseEntity<Void> deletePerson(@PathVariable Long uuid) {
+        personDeleteService.deleteById(uuid);
+        return ResponseEntity.noContent().build();
     }
 
 }
