@@ -5,17 +5,16 @@ package de.unibremen.cs.swp.bokerfi.api.controller;
 
 import de.unibremen.cs.swp.bokerfi.dto.PersonCreateDTO;
 import de.unibremen.cs.swp.bokerfi.dto.PersonDTO;
+import de.unibremen.cs.swp.bokerfi.dto.PersonUpdateDTO;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
 import de.unibremen.cs.swp.bokerfi.service.PersonService;
+import de.unibremen.cs.swp.bokerfi.service.PersonUpdateService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.ArrayList;
@@ -31,14 +30,16 @@ public class PersonController {
     private final PersonService personService;
     private final PersonCreateService personCreateService; // NEU
     private final PersonMapper personMapper; // NEU für GET
-
+    private final PersonUpdateService personUpdateService;
     // Konstruktor mit allen drei Abhängigkeiten
     public PersonController(PersonService personService,
                             PersonCreateService personCreateService,
-                            PersonMapper personMapper) {
+                            PersonMapper personMapper,
+                            PersonUpdateService personUpdateService) {
         this.personService = personService;
         this.personCreateService = personCreateService;
         this.personMapper = personMapper;
+        this.personUpdateService = personUpdateService;
     }
 
     @GetMapping("/api/persons")
@@ -63,4 +64,15 @@ public class PersonController {
 
         return ResponseEntity.created(location).body(responseDTO);
     }
+    @PatchMapping("/api/persons/{uuid}")
+    public ResponseEntity<PersonDTO> updatePerson(
+            @PathVariable Long uuid,
+            @Valid @RequestBody PersonUpdateDTO personUpdateDTO) {
+
+        PersonDTO updatedPerson =
+                personUpdateService.applyUpdate(personUpdateDTO, uuid);
+
+        return ResponseEntity.ok(updatedPerson);
+    }
+
 }

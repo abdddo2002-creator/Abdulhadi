@@ -14,15 +14,16 @@ public class PersonService {
  * Das Repository für die Personen.
  */
     private final PersonRepository personRepository;
-
+    private final PersonUpdateService personUpdateService;
     private final PersonCreateMapper mapper;
 /**
  * Erzeugt einen neuen Service mit dem gegebenen Repository.
  *
  * @param pPersonRepository Das Repository für Personen.
  */
-        public PersonService(PersonRepository pPersonRepository, PersonCreateMapper pMapper) {
+        public PersonService(PersonRepository pPersonRepository, PersonUpdateService personUpdateService, PersonCreateMapper pMapper) {
         this.personRepository =  pPersonRepository;
+            this.personUpdateService = personUpdateService;
             this.mapper = pMapper;
          }
 

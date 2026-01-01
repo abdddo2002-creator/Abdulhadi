@@ -14,6 +14,7 @@ public enum BokerfiErrorCode {
     PERSON_NOT_FOUND,
     PERSON_ALREADY_EXISTS,
     PERSON_INVALID_DATA,
+    ENTITY_DOES_NOT_EXIST,
 
     // Validierungsfehler
     VALIDATION_ERROR,

@@ -2,8 +2,8 @@ POST http://localhost:8080/api/persons
 Content-Type: application/json
 
 {
-  "firstName": "Jodie",
-  "lastName": "Java",
-  "email": null
+  "firstName": "Jo",
+  "lastName": "J",
+  "email":"abd@offline.de"
 
 }
