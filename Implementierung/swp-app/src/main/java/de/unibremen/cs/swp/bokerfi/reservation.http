@@ -1,0 +1,8 @@
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "timeSlot": "Montag 10-12",
+  "personUuid": 794973981176041529,
+  "facilityUuid": 794973981494808627
+}
