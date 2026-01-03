@@ -15,7 +15,9 @@ import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class ReservationCreateService {
@@ -42,23 +44,46 @@ public class ReservationCreateService {
 
     @Transactional
     public ReservationDTO createReservation(final ReservationCreateDTO dto) {
-        // 1. Umwandlung DTO -> Entity (Referenzen für Person/Raum sind hier noch null)
+        // 1. Validierung
+        if (dto.start().isAfter(dto.end())) {
+            throw new BokerfiException(BokerfiErrorCode.RESERVATION_TIME_INVALID);
+        }
+
+        // 2. Konfliktprüfung
+        boolean conflictExists = reservationRepository.existsByFacility_UuidAndEndGreaterThanAndStartLessThan(
+                dto.facilityUuid(),
+                dto.start(),
+                dto.end()
+        );
+
+        if (conflictExists) {
+            throw new BokerfiException(BokerfiErrorCode.RESERVATION_CONFLICT);
+        }
+
+        // 3. Mapping
         final Reservation reservation = createMapper.toEntity(dto);
 
-        // 2. Suchen der verknüpften Entitäten via UUID
+        // --- HIER IST DER FIX ---
+        // Wir müssen eine UUID generieren, da sie nicht im DTO steht und die DB sie verlangt.
+        // Da dein Typ 'Long' ist, nehmen wir hier einen positiven 64-Bit Zufallswert.
+        reservation.setUuid(Math.abs(UUID.randomUUID().getMostSignificantBits()));
+        // ------------------------
+
+        // Referenzen holen
         final Optional<Person> optPerson = personRepository.findByUuid(dto.personUuid());
         final Optional<Facility> optFacility = facilityRepository.findByUuid(dto.facilityUuid());
 
-        // 3. Prüfen, ob beide existieren und Referenzen setzen
-        if (optPerson.isPresent() && optFacility.isPresent()) {
-            reservation.setPerson(optPerson.get());
-            reservation.setFacility(optFacility.get());
-        } else {
-            // Falls Person oder Raum nicht gefunden wurden -> Exception
-            throw new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST);
+        if (optPerson.isEmpty()) {
+            throw new BokerfiException(BokerfiErrorCode.PERSON_DOES_NOT_EXIST);
+        }
+        if (optFacility.isEmpty()) {
+            throw new BokerfiException(BokerfiErrorCode.FACILITY_DOES_NOT_EXIST);
         }
 
-        // 4. Speichern und Rückgabe
+        reservation.setPerson(optPerson.get());
+        reservation.setFacility(optFacility.get());
+
+        // 4. Speichern
         final Reservation savedReservation = reservationRepository.save(reservation);
         return responseMapper.toDto(savedReservation);
     }

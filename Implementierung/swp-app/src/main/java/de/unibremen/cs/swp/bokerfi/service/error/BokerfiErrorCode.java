@@ -15,11 +15,21 @@ public enum BokerfiErrorCode {
     PERSON_ALREADY_EXISTS,
     PERSON_INVALID_DATA,
     ENTITY_DOES_NOT_EXIST,
+    PERSON_DOES_NOT_EXIST,
 
     // Validierungsfehler
     VALIDATION_ERROR,
 
     // Technische Fehler
     DATABASE_ERROR,
-    INTERNAL_SERVER_ERROR
+    INVALID_TIME_RANGE,
+    INVALID_TIME_RANGE_Form,
+    INTERNAL_SERVER_ERROR,
+    FACILITY_DOES_NOT_EXIST,
+
+    // NEU:
+    RESERVATION_TIME_INVALID, // Wenn start nach ende liegt
+    RESERVATION_CONFLICT      // Wenn der Raum schon belegt ist
+
+
 }

@@ -1,27 +1,33 @@
 package de.unibremen.cs.swp.bokerfi.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
 
-@Getter
-@Setter
+@Data
+@NoArgsConstructor
 @Entity
-public class Reservation extends DBEntity {
-    /*
-     *  Die Person zu dieser Reservierung.
-     */
+public class Reservation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "dbentity_seq")
+    @SequenceGenerator(name = "dbentity_seq", allocationSize = 50)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private Long uuid;
+
+    // NEU: LocalDateTime statt String timeSlot
+    @Column(nullable = false)
+    private LocalDateTime start;
+
+    @Column(nullable = false)
+    private LocalDateTime end;
+
     @ManyToOne
     private Person person;
-    /*
-     *  Der Raum zu dieser Reservierung..
-     */
+
     @ManyToOne
     private Facility facility;
-    /*
-     *  Der Reservierungszeitraum. Zum Beispiel "Montag 8-10 Uhr".
-     */
-    @NotBlank
-    private String timeSlot;
 }
