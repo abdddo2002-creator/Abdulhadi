@@ -9,6 +9,7 @@ import java.util.Optional;
 @Repository
  public interface PersonRepository extends JpaRepository<Person, Long> {
         void deleteByUuid(Long uuid);
+        Optional<Person> findByEmail(String email);
              Optional<Person> findByUuid(Long uuid);
          }
 

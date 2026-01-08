@@ -7,6 +7,7 @@ import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PersonService {
@@ -34,6 +35,10 @@ public class PersonService {
         public List<Person> findAll() {
         return personRepository.findAll();
         }
+
+    public Optional<Person> findByEmail(String email) {
+        return personRepository.findByEmail(email);
+    }
 
     /**
      * Fügt dem Datenbestand eine neue Person hinzu und gibt das gespeicherte Objekt zurück.

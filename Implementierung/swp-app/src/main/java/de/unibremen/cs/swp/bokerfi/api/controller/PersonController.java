@@ -14,18 +14,21 @@ import de.unibremen.cs.swp.bokerfi.service.PersonService;
 import de.unibremen.cs.swp.bokerfi.service.PersonUpdateService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Controller zur Verwaltung von Personen-Ressourcen.
  */
 @RestController
 @Slf4j
+@CrossOrigin(origins = "*")
 public class PersonController {
 
     private final PersonService personService;
@@ -44,6 +47,16 @@ public class PersonController {
         this.personMapper = personMapper;
         this.personUpdateService = personUpdateService;
         this.personDeleteService= personDeleteService;
+    }
+
+    @GetMapping("/api/persons/login")
+    public ResponseEntity<PersonDTO> login(@RequestParam String email) {
+        // Wir rufen den Service auf, den wir oben in Schritt 1 angepasst haben
+        Optional<Person> person = personService.findByEmail(email);
+
+        // Wir geben ein DTO zurück, keine Entity (sauberer Stil)
+        return person.map(p -> ResponseEntity.ok(personMapper.toDto(p)))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
     }
 
     @GetMapping("/api/persons")

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Bokerfi - Room Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+
+<nav class="navbar navbar-light bg-white shadow-sm d-none" id="mainNav">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1 text-primary fw-bold">Bokerfi</span>
+        <span class="text-muted" id="userDisplay"></span>
+        <button class="btn btn-outline-secondary btn-sm" onclick="logout()">Abmelden</button>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div id="messageBox" class="alert d-none"></div>
+
+    <section id="view-home" class="text-center view-section">
+        <h1 class="display-4 fw-bold text-primary mb-4">Bokerfi <br><span class="text-dark fs-2">Room Management</span></h1>
+        <p class="lead text-muted mb-5">Verwalte Räume und Reservierungen einfach und effizient.</p>
+
+        <div class="d-grid gap-3 col-md-6 mx-auto">
+            <button class="btn btn-primary btn-lg" onclick="showView('view-login')">Anmelden</button>
+            <button class="btn btn-outline-primary btn-lg" onclick="showView('view-register')">Registrieren</button>
+        </div>
+    </section>
+
+    <section id="view-login" class="view-section d-none">
+        <div class="card mx-auto" style="max-width: 400px;">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4">Anmelden</h3>
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-3">
+                        <label class="form-label">E-Mail Adresse</label>
+                        <input type="email" id="loginEmail" class="form-control" required placeholder="max@beispiel.de">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+                <div class="text-center mt-3">
+                    <small>Noch kein Konto? <a href="#" onclick="showView('view-register')">Registrieren</a></small>
+                </div>
+                <button class="btn btn-link text-secondary w-100 mt-2" onclick="showView('view-home')">Zurück</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="view-register" class="view-section d-none">
+        <div class="card mx-auto" style="max-width: 500px;">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4">Registrieren</h3>
+                <form onsubmit="handleRegister(event)">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Vorname</label>
+                            <input type="text" id="regFirst" class="form-control" required>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Nachname</label>
+                            <input type="text" id="regLast" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">E-Mail</label>
+                        <input type="email" id="regEmail" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Konto erstellen</button>
+                </form>
+                <button class="btn btn-link text-secondary w-100 mt-2" onclick="showView('view-home')">Zurück</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="view-dashboard" class="view-section d-none">
+        <h2 class="mb-4">Verfügbare Räume</h2>
+        <div id="facilityList" class="row g-4">
+            <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+        </div>
+    </section>
+
+    <section id="view-room-detail" class="view-section d-none">
+        <button class="btn btn-outline-secondary mb-3" onclick="showView('view-dashboard')"><i class="bi bi-arrow-left"></i> Zurück zur Übersicht</button>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 id="detailRoomName" class="card-title text-primary">Raum Name</h2>
+                <p class="text-muted">Buche einen Termin für diesen Raum.</p>
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-5 border-end">
+                        <h4>Neuen Termin buchen</h4>
+                        <form onsubmit="handleReservation(event)">
+                            <input type="hidden" id="bookingFacilityUuid">
+                            <div class="mb-3">
+                                <label class="form-label">Startzeit</label>
+                                <input type="datetime-local"> required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Endzeit</label>
+                                <input type="datetime-local"> required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100"> Reservieren</button>
+                        </form>
+                    </div>
+
+                    <div class="col-md-7">
+                        <h4>Aktuelle Belegungen</h4>
+                        <ul class="list-group" id="reservationList">
+                            <li class="list-group-item text-muted">Lade Daten...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const API_URL = "http://localhost:8080/api";
+    let currentUser = null; // Speichert den eingeloggten Nutzer (UUID, Name)
+
+    // --- NAVIGATION ---
+    function showView(viewId) {
+        // Alle Sections verstecken
+        document.querySelectorAll('.view-section').forEach(el => el.classList.add('d-none'));
+        // Gewünschte Section zeigen
+        document.getElementById(viewId).classList.remove('d-none');
+        // Nachricht verstecken
+        document.getElementById('messageBox').classList.add('d-none');
+    }
+
+    function showMessage(msg, type) {
+        const box = document.getElementById('messageBox');
+        box.textContent = msg;
+        box.className = `alert alert-${type}`;
+        box.classList.remove('d-none');
+    }
+
+    // --- AUTHENTIFIZIERUNG ---
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+
+        // Simulierter Login: Wir suchen die Person per Email API
+        try {
+            const res = await fetch(`${API_URL}/persons/login?email=${email}`);
+            if (res.ok) {
+                currentUser = await res.json();
+                onLoginSuccess();
+            } else {
+                showMessage("Benutzer nicht gefunden. Bitte registrieren.", "danger");
+            }
+        } catch (err) {
+            showMessage("Serverfehler beim Login: " + err, "danger");
+        }
+    }
+
+    async function handleRegister(e) {
+        e.preventDefault();
+        const data = {
+            firstName: document.getElementById('regFirst').value,
+            lastName: document.getElementById('regLast').value,
+            email: document.getElementById('regEmail').value,
+            rolle: "USER" // Default
+        };
+
+        try {
+            const res = await fetch(`${API_URL}/persons`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                currentUser = await res.json(); // API sollte das erstellte Objekt zurückgeben
+                onLoginSuccess();
+            } else {
+                showMessage("Registrierung fehlgeschlagen.", "danger");
+            }
+        } catch (err) {
+            showMessage("Fehler: " + err, "danger");
+        }
+    }
+
+    function onLoginSuccess() {
+        document.getElementById('mainNav').classList.remove('d-none');
+        document.getElementById('userDisplay').textContent = `Hallo, ${currentUser.firstName}`;
+        loadFacilities();
+        showView('view-dashboard');
+    }
+
+    function logout() {
+        currentUser = null;
+        document.getElementById('mainNav').classList.add('d-none');
+        showView('view-home');
+    }
+
+    // --- DASHBOARD & RÄUME ---
+
+    async function loadFacilities() {
+        try {
+            const res = await fetch(`${API_URL}/facilities`);
+            const facilities = await res.json();
+
+            const container = document.getElementById('facilityList');
+            container.innerHTML = ''; // Leeren
+
+            facilities.forEach(fac => {
+                const card = document.createElement('div');
+                card.className = 'col-md-4';
+                card.innerHTML = `
+                        <div class="card h-100 shadow-sm custom-card" onclick="openRoomDetail('${fac.uuid}', '${fac.name}')" style="cursor: pointer;">
+                            <div class="card-body text-center">
+                                <i class="bi bi-building fs-1 text-primary mb-3"></i>
+                                <h5 class="card-title">${fac.name}</h5>
+                                <p class="card-text text-muted">Klicken für Details</p>
+                            </div>
+                        </div>
+                    `;
+                container.appendChild(card);
+            });
+        } catch (err) {
+            showMessage("Konnte Räume nicht laden. Läuft das Backend?", "danger");
+        }
+    }
+
+    // --- RAUM DETAILS ---
+
+    function openRoomDetail(uuid, name) {
+        document.getElementById('detailRoomName').textContent = name;
+        document.getElementById('bookingFacilityUuid').value = uuid;
+        // Hier müssten wir eigentlich bestehende Reservierungen laden
+        // loadReservations(uuid); -> Dafür bräuchtest du einen Endpoint im Backend
+        showView('view-room-detail');
+    }
+
+    async function handleReservation(e) {
+        e.preventDefault();
+        if(!currentUser) return showMessage("Nicht eingeloggt!", "danger");
+
+        const data = {
+            start: document.getElementById('bookingStart').value,
+            end: document.getElementById('bookingEnd').value,
+            facilityUuid: document.getElementById('bookingFacilityUuid').value,
+            personUuid: currentUser.uuid
+        };
+
+        try {
+            const res = await fetch(`${API_URL}/reservations`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            if(res.ok) {
+                showMessage("Reservierung erfolgreich!", "success");
+                // Formular leeren
+                e.target.reset();
+            } else {
+                const errJson = await res.json();
+                showMessage("Fehler: " + (errJson.errorCode || "Unbekannt"), "danger");
+            }
+        } catch (err) {
+            showMessage("Verbindungsfehler: " + err, "danger");
+        }
+    }
+
+</script>
+</body>
+</html>
