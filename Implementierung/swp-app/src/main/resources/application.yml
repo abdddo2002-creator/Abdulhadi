@@ -1,38 +1,3 @@
-server:
-  servlet:
-    encoding:
-      # Aktiviert Unterstützung für das Encoding
-      charset: UTF-8
-      enabled: true
-      # Erzwingt die Verwendung von UTF-8 (unabhängig von Client-Wünschen)
-      force: true
-
-logging:
-  # Loglevel für Klassen unserer Anwendung auf TRACE setzen
-  level:
-    de:
-      unibremen:
-        cs:
-          swp:
-            bokerfi: TRACE
-
-  # Name und Pfad der Log-Datei (wird im Projektverzeichnis angelegt)
-  file:
-    name: logs/bokerfi.log
-
-  # Konfiguration für das Rotieren der Log-Dateien (Logback)
-  logback:
-    rollingpolicy:
-      # Maximale Größe einer Log-Datei, bevor eine neue Datei angelegt wird
-      max-file-size: 50MB
-      # 10 alte Logdateien sollen aufbewahrt werden
-      max-history: 10
-    # Log-Pattern (Konsolenausgabe)
-    pattern:
-     console: "%d{yyyy-MM-dd HH:mm:ss}- %msg%n"
-      # Log-Pattern (Dateiausgabe)
-    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36}- %msg%n"
-
 spring:
   datasource:
     url: jdbc:mariadb://localhost:3306/bokerfi
@@ -43,3 +8,32 @@ spring:
     hibernate:
       ddl-auto: create
     show-sql: true
+
+  mail:
+    host: localhost
+    port: 25
+    test-connection: true
+
+server:
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+logging:
+  level:
+    de:
+      unibremen:
+        cs:
+          swp:
+            bokerfi: TRACE
+  file:
+    name: logs/bokerfi.log
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 10
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss}- %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36}- %msg%n"
