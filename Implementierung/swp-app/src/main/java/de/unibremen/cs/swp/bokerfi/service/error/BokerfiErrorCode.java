@@ -29,7 +29,9 @@ public enum BokerfiErrorCode {
 
     // NEU:
     RESERVATION_TIME_INVALID, // Wenn start nach ende liegt
-    RESERVATION_CONFLICT      // Wenn der Raum schon belegt ist
+    RESERVATION_CONFLICT,      // Wenn der Raum schon belegt ist
+
+    RESERVATION_DURATION_TOO_LONG
 
 
 }

@@ -96,23 +96,26 @@
                         <h4>Neuen Termin buchen</h4>
                         <form onsubmit="handleReservation(event)">
                             <input type="hidden" id="bookingFacilityUuid">
+
                             <div class="mb-3">
-                                <label class="form-label">Startzeit</label>
-                                <input type="datetime-local"> required>
+                                <label class="form-label">Startzeitpunkt</label>
+                                <input type="datetime-local" id="bookingStart" class="form-control" required>
                             </div>
+
                             <div class="mb-3">
-                                <label class="form-label">Endzeit</label>
-                                <input type="datetime-local"> required>
+                                <label class="form-label">Endzeitpunkt</label>
+                                <input type="datetime-local" id="bookingEnd" class="form-control" required>
                             </div>
-                            <button type="submit" class="btn btn-success w-100"> Reservieren</button>
+
+                            <button type="submit" class="btn btn-success w-100">Kostenpflichtig reservieren</button>
                         </form>
                     </div>
 
                     <div class="col-md-7">
-                        <h4>Aktuelle Belegungen</h4>
-                        <ul class="list-group" id="reservationList">
-                            <li class="list-group-item text-muted">Lade Daten...</li>
-                        </ul>
+                        <h4>Info</h4>
+                        <div class="alert alert-info">
+                            <small><i class="bi bi-info-circle"></i> Wähle links Datum und Uhrzeit aus dem Kalender.</small>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -123,16 +126,13 @@
 
 <script>
     const API_URL = "http://localhost:8080/api";
-    let currentUser = null; // Speichert den eingeloggten Nutzer (UUID, Name)
+    let currentUser = null; // Speichert den eingeloggten Nutzer
 
     // --- NAVIGATION ---
     function showView(viewId) {
-        // Alle Sections verstecken
         document.querySelectorAll('.view-section').forEach(el => el.classList.add('d-none'));
-        // Gewünschte Section zeigen
         document.getElementById(viewId).classList.remove('d-none');
-        // Nachricht verstecken
-        document.getElementById('messageBox').classList.add('d-none');
+        document.getElementById('messageBox').classList.add('d-none'); // Alte Nachrichten weg
     }
 
     function showMessage(msg, type) {
@@ -143,13 +143,12 @@
     }
 
     // --- AUTHENTIFIZIERUNG ---
-
     async function handleLogin(e) {
         e.preventDefault();
         const email = document.getElementById('loginEmail').value;
 
-        // Simulierter Login: Wir suchen die Person per Email API
         try {
+            // Pfad korrigiert auf /api/persons/login
             const res = await fetch(`${API_URL}/persons/login?email=${email}`);
             if (res.ok) {
                 currentUser = await res.json();
@@ -168,7 +167,7 @@
             firstName: document.getElementById('regFirst').value,
             lastName: document.getElementById('regLast').value,
             email: document.getElementById('regEmail').value,
-            rolle: "USER" // Default
+            rolle: "USER"
         };
 
         try {
@@ -179,7 +178,7 @@
             });
 
             if (res.ok) {
-                currentUser = await res.json(); // API sollte das erstellte Objekt zurückgeben
+                currentUser = await res.json();
                 onLoginSuccess();
             } else {
                 showMessage("Registrierung fehlgeschlagen.", "danger");
@@ -203,14 +202,13 @@
     }
 
     // --- DASHBOARD & RÄUME ---
-
     async function loadFacilities() {
         try {
             const res = await fetch(`${API_URL}/facilities`);
             const facilities = await res.json();
 
             const container = document.getElementById('facilityList');
-            container.innerHTML = ''; // Leeren
+            container.innerHTML = '';
 
             facilities.forEach(fac => {
                 const card = document.createElement('div');
@@ -220,34 +218,54 @@
                             <div class="card-body text-center">
                                 <i class="bi bi-building fs-1 text-primary mb-3"></i>
                                 <h5 class="card-title">${fac.name}</h5>
-                                <p class="card-text text-muted">Klicken für Details</p>
+                                <p class="card-text text-muted">Klicken zum Buchen</p>
                             </div>
                         </div>
                     `;
                 container.appendChild(card);
             });
         } catch (err) {
-            showMessage("Konnte Räume nicht laden. Läuft das Backend?", "danger");
+            showMessage("Konnte Räume nicht laden. (FacilityController prüfen)", "danger");
         }
     }
 
-    // --- RAUM DETAILS ---
+    // --- RAUM DETAILS & BUCHUNG ---
 
     function openRoomDetail(uuid, name) {
         document.getElementById('detailRoomName').textContent = name;
         document.getElementById('bookingFacilityUuid').value = uuid;
-        // Hier müssten wir eigentlich bestehende Reservierungen laden
-        // loadReservations(uuid); -> Dafür bräuchtest du einen Endpoint im Backend
         showView('view-room-detail');
+    }
+
+    // HILFSFUNKTION: Browser-Zeit (2025-11-03T08:00) -> Java-Zeit (03.11.2025 08:00)
+    function formatToGermanTime(isoString) {
+        if (!isoString) return null;
+        const date = new Date(isoString);
+
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+
+        return `${day}.${month}.${year} ${hours}:${minutes}`;
     }
 
     async function handleReservation(e) {
         e.preventDefault();
         if(!currentUser) return showMessage("Nicht eingeloggt!", "danger");
 
+        // 1. Werte aus dem Kalender holen
+        const rawStart = document.getElementById('bookingStart').value;
+        const rawEnd = document.getElementById('bookingEnd').value;
+
+        // 2. Umwandeln
+        const formattedStart = formatToGermanTime(rawStart);
+        const formattedEnd = formatToGermanTime(rawEnd);
+
         const data = {
-            start: document.getElementById('bookingStart').value,
-            end: document.getElementById('bookingEnd').value,
+            start: formattedStart,
+            end: formattedEnd,
             facilityUuid: document.getElementById('bookingFacilityUuid').value,
             personUuid: currentUser.uuid
         };
@@ -260,18 +278,21 @@
             });
 
             if(res.ok) {
-                showMessage("Reservierung erfolgreich!", "success");
-                // Formular leeren
+                const resultJson = await res.json();
+                showMessage(`Reservierung erfolgreich!`, "success");
                 e.target.reset();
             } else {
                 const errJson = await res.json();
-                showMessage("Fehler: " + (errJson.errorCode || "Unbekannt"), "danger");
+                let errorMsg = "Ein Fehler ist aufgetreten.";
+                if (errJson.errorCode === "RESERVATION_CONFLICT") errorMsg = "Raum ist zu dieser Zeit schon belegt!";
+                if (errJson.errorCode === "RESERVATION_TIME_INVALID") errorMsg = "Endzeit muss nach Startzeit liegen!";
+
+                showMessage("Fehler: " + errorMsg, "danger");
             }
         } catch (err) {
             showMessage("Verbindungsfehler: " + err, "danger");
         }
     }
-
 </script>
 </body>
 </html>
