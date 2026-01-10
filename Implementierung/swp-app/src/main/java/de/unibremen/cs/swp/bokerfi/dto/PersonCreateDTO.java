@@ -15,7 +15,7 @@ public record PersonCreateDTO(
         @NotBlank
         String lastName,
         @NotNull @Email
+        String email){}
 
-        String email) {}
 
 

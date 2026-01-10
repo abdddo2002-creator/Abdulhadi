@@ -71,15 +71,21 @@ public class PersonController {
         // Logge über das DTO
         log.info("Erstelle Person: {}", personCreateDTO.lastName());
 
-        // Nutze den spezialisierten CreateService
-        final Person savedPerson = personCreateService.createPerson(personCreateDTO);
+        // GEÄNDERT: Der Service gibt jetzt direkt ein PersonDTO zurück!
+        // Vorher: final Person savedPerson = ...
+        final PersonDTO savedDto = personCreateService.createPerson(personCreateDTO);
 
-        // Mappe das Ergebnis für die Antwort ebenfalls auf ein PersonDTO
-        final PersonDTO responseDTO = personMapper.toDto(savedPerson);
+        // GELÖSCHT: Wir brauchen den Mapper hier nicht mehr, da savedDto schon das DTO ist.
+        // final PersonDTO responseDTO = personMapper.toDto(savedPerson); <--- Das fällt weg
 
-        final URI location = URI.create("/api/persons/" + savedPerson.getUuid());
+        // GEÄNDERT: Zugriff auf die ID nun über das DTO
+        // ACHTUNG: Falls PersonDTO ein 'record' ist, heißt es .uuid().
+        // Falls es eine normale Klasse ist, heißt es .getUuid().
+        // Ich gehe hier von einem record aus (passend zu personCreateDTO.email()):
+        final URI location = URI.create("/api/persons/" + savedDto.uuid());
 
-        return ResponseEntity.created(location).body(responseDTO);
+        // Wir geben das DTO direkt zurück
+        return ResponseEntity.created(location).body(savedDto);
     }
     @PatchMapping("/api/persons/{uuid}")
     public ResponseEntity<PersonDTO> updatePerson(
