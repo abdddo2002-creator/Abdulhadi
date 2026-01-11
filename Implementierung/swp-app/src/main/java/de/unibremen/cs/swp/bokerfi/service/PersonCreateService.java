@@ -6,6 +6,8 @@ import de.unibremen.cs.swp.bokerfi.mapper.PersonCreateMapper;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper; // NEU: Import für den Response-Mapper
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
+import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
+import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional; // NEU: Für findByEmail
@@ -38,7 +40,7 @@ public class PersonCreateService {
         if (optionalPerson.isPresent()) {
             // TODO: Hier musst du deine spezifische Exception werfen (z.B. BokerfiException)
             // Laut Übungsblatt: throw new BokerfiException(EMAIL_ALREADY_EXISTS);
-            throw new RuntimeException("Email already exists");
+            throw new BokerfiException(BokerfiErrorCode.EMAIL_ALREADY_EXISTS);
         }
 
         // Speichern der Person

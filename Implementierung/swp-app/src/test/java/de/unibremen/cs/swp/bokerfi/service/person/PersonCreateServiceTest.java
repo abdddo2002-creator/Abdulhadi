@@ -9,6 +9,8 @@ import de.unibremen.cs.swp.bokerfi.model.Person;
 
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
+import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
+import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
@@ -18,9 +20,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
+import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /**
  * Unit-Tests für {@link PersonCreateService}
@@ -113,4 +115,34 @@ class PersonCreateServiceTest {
         verify(repository).findByEmail(inputDto.email());
         verify(repository).save(personEntity);
     }
-}
+    @Test
+    void createPerson_shouldThrowException_whenEmailExists() {
+        // Arrange - Testdaten vorbereiten
+        PersonCreateDTO inputDto = new PersonCreateDTO(
+                "stst@offline.de",
+                "Stefanie",
+                "Studentin"
+        );
+
+        Person existingPerson = new Person();
+        existingPerson.setEmail("stst@offline.de");
+
+        // Mock konfigurieren - wenn findByEmail aufgerufen wird,
+        // gib die existierende Person zurück
+        when(repository.findByEmail(inputDto.email()))
+                .thenReturn(Optional.of(existingPerson));
+
+        // Act & Assert - Prüfung durchführen und Exception erwarten
+        BokerfiException exception = assertThrows(
+                BokerfiException.class,
+                () -> service.createPerson(inputDto)
+        );
+
+        // Assert - Fehlercode prüfen
+        assertEquals(BokerfiErrorCode.EMAIL_ALREADY_EXISTS, exception.getBokerfiErrorCode());
+
+        // Verify - sicherstellen, dass save() niemals aufgerufen wurde
+        verify(repository, never()).save(any());
+    }
+
+    }
