@@ -10,81 +10,75 @@ import de.unibremen.cs.swp.bokerfi.model.Reservation;
 import de.unibremen.cs.swp.bokerfi.persistence.FacilityRepository;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
 import de.unibremen.cs.swp.bokerfi.persistence.ReservationRepository;
+import de.unibremen.cs.swp.bokerfi.service.base.BaseCreateService;
 import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
 import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class ReservationCreateService {
+public class ReservationCreateService extends BaseCreateService<Reservation, ReservationCreateDTO, ReservationDTO, ReservationRepository> {
 
-    private final ReservationRepository reservationRepository;
+    // Zusätzliche Repositories, die wir zum Verknüpfen brauchen
     private final PersonRepository personRepository;
     private final FacilityRepository facilityRepository;
-    private final ReservationCreateMapper createMapper;
-    private final ReservationMapper responseMapper;
 
-    public ReservationCreateService(
-            ReservationRepository reservationRepository,
-            PersonRepository personRepository,
-            FacilityRepository facilityRepository,
-            ReservationCreateMapper createMapper,
-            ReservationMapper responseMapper) {
-
-        this.reservationRepository = reservationRepository;
+    public ReservationCreateService(ReservationRepository repository,
+                                    ReservationCreateMapper createMapper,
+                                    ReservationMapper responseMapper,
+                                    PersonRepository personRepository,
+                                    FacilityRepository facilityRepository) {
+        // Basis-Komponenten an die Elternklasse weitergeben
+        super(repository, createMapper, responseMapper);
         this.personRepository = personRepository;
         this.facilityRepository = facilityRepository;
-        this.createMapper = createMapper;
-        this.responseMapper = responseMapper;
     }
 
-    @Transactional
-    public ReservationDTO createReservation(final ReservationCreateDTO dto) {
-        // 1. Validierung
-        if (dto.start().isAfter(dto.end())) {
+    /**
+     * HOOK 1: UUID generieren
+     * Wird VOR der Validierung und dem Speichern aufgerufen.
+     */
+    @Override
+    protected Reservation beforeSave(Reservation entity) {
+        // UUID generieren (Math.abs für positive Longs, wie im alten Code)
+        entity.setUuid(Math.abs(UUID.randomUUID().getMostSignificantBits()));
+        return entity;
+    }
+
+    /**
+     * HOOK 2: Validierung & Verknüpfung
+     * Hier prüfen wir Zeiten, Konflikte und laden Person/Raum aus der DB.
+     */
+    @Override
+    protected void validate(Reservation entity, ReservationCreateDTO createDto) {
+
+        // 1. Start/Ende prüfen
+        if (createDto.start().isAfter(createDto.end())) {
             throw new BokerfiException(BokerfiErrorCode.RESERVATION_TIME_INVALID);
         }
 
-        // 2. Konfliktprüfung
-        boolean conflictExists = reservationRepository.existsByFacility_UuidAndEndGreaterThanAndStartLessThan(
-                dto.facilityUuid(),
-                dto.start(),
-                dto.end()
+        // 2. Konfliktprüfung im Repository
+        boolean conflictExists = repository.existsByFacility_UuidAndEndGreaterThanAndStartLessThan(
+                createDto.facilityUuid(),
+                createDto.start(),
+                createDto.end()
         );
 
         if (conflictExists) {
             throw new BokerfiException(BokerfiErrorCode.RESERVATION_CONFLICT);
         }
 
-        // 3. Mapping
-        final Reservation reservation = createMapper.toEntity(dto);
+        // 3. Person und Facility laden und setzen
+        // (Wir machen das hier, weil wir Zugriff auf das DTO mit den UUIDs brauchen)
+        Person person = personRepository.findByUuid(createDto.personUuid())
+                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.PERSON_DOES_NOT_EXIST));
 
-        // --- HIER IST DER FIX ---
-        // Wir müssen eine UUID generieren, da sie nicht im DTO steht und die DB sie verlangt.
-        // Da dein Typ 'Long' ist, nehmen wir hier einen positiven 64-Bit Zufallswert.
-        reservation.setUuid(Math.abs(UUID.randomUUID().getMostSignificantBits()));
-        // ------------------------
+        Facility facility = facilityRepository.findByUuid(createDto.facilityUuid())
+                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.FACILITY_DOES_NOT_EXIST));
 
-        // Referenzen holen
-        final Optional<Person> optPerson = personRepository.findByUuid(dto.personUuid());
-        final Optional<Facility> optFacility = facilityRepository.findByUuid(dto.facilityUuid());
-
-        if (optPerson.isEmpty()) {
-            throw new BokerfiException(BokerfiErrorCode.PERSON_DOES_NOT_EXIST);
-        }
-        if (optFacility.isEmpty()) {
-            throw new BokerfiException(BokerfiErrorCode.FACILITY_DOES_NOT_EXIST);
-        }
-
-        reservation.setPerson(optPerson.get());
-        reservation.setFacility(optFacility.get());
-
-        // 4. Speichern
-        final Reservation savedReservation = reservationRepository.save(reservation);
-        return responseMapper.toDto(savedReservation);
+        // Die geladenen Objekte in die Reservierung setzen
+        entity.setPerson(person);
+        entity.setFacility(facility);
     }
 }

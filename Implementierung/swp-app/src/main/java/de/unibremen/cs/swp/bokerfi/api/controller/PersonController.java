@@ -51,40 +51,28 @@ public class PersonController {
 
     @GetMapping("/api/persons/login")
     public ResponseEntity<PersonDTO> login(@RequestParam String email) {
-        // Wir rufen den Service auf, den wir oben in Schritt 1 angepasst haben
-        Optional<Person> person = personService.findByEmail(email);
-
-        // Wir geben ein DTO zurück, keine Entity (sauberer Stil)
-        return person.map(p -> ResponseEntity.ok(personMapper.toDto(p)))
+        // Der Service liefert jetzt schon Optional<PersonDTO>.
+        // Wir müssen nicht mehr mappen, sondern nur noch verpacken.
+        return personService.findByEmail(email)
+                .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
     }
 
     @GetMapping("/api/persons")
-    public List<PersonDTO> getPersons() { // Rückgabe von DTOs statt Entities
+    public List<PersonDTO> getPersons() {
         log.info("Methode getPersons wurde aufgerufen.");
-        List<Person> persons = personService.findAll();
-        return personMapper.toDtoList(persons); // Umwandlung in DTO-Liste
+        // Auch hier: Der Service liefert fertig gemappte DTOs.
+        return personService.findAll();
     }
 
     @PostMapping("/api/persons")
     public ResponseEntity<PersonDTO> createPerson(@Valid @RequestBody PersonCreateDTO personCreateDTO) {
-        // Logge über das DTO
         log.info("Erstelle Person: {}", personCreateDTO.lastName());
 
-        // GEÄNDERT: Der Service gibt jetzt direkt ein PersonDTO zurück!
-        // Vorher: final Person savedPerson = ...
-        final PersonDTO savedDto = personCreateService.createPerson(personCreateDTO);
+        // Aufruf der geerbten Methode create()
+        final PersonDTO savedDto = personCreateService.create(personCreateDTO);
 
-        // GELÖSCHT: Wir brauchen den Mapper hier nicht mehr, da savedDto schon das DTO ist.
-        // final PersonDTO responseDTO = personMapper.toDto(savedPerson); <--- Das fällt weg
-
-        // GEÄNDERT: Zugriff auf die ID nun über das DTO
-        // ACHTUNG: Falls PersonDTO ein 'record' ist, heißt es .uuid().
-        // Falls es eine normale Klasse ist, heißt es .getUuid().
-        // Ich gehe hier von einem record aus (passend zu personCreateDTO.email()):
         final URI location = URI.create("/api/persons/" + savedDto.uuid());
-
-        // Wir geben das DTO direkt zurück
         return ResponseEntity.created(location).body(savedDto);
     }
     @PatchMapping("/api/persons/{uuid}")

@@ -1,15 +1,14 @@
 package de.unibremen.cs.swp.bokerfi.persistence;
 
-import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.model.Reservation;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 
-public interface ReservationRepository extends JpaRepository<Reservation, Long> {
-    // Prüft, ob (Entity.Ende > Request.Start) UND (Entity.Start < Request.Ende)
-    // Das ist die Formel für Zeitüberlappungen.
+@Repository
+public interface ReservationRepository extends BaseRepository<Reservation> {
+
+    // Diese komplexe Abfrage bleibt erhalten für die Konfliktprüfung
     boolean existsByFacility_UuidAndEndGreaterThanAndStartLessThan(
             Long facilityUuid,
             LocalDateTime start,

@@ -21,7 +21,7 @@ public class ReservationController {
     public ResponseEntity<ReservationDTO> createReservation(
             @RequestBody ReservationCreateDTO dto) {
 
-        ReservationDTO result = service.createReservation(dto);
+        ReservationDTO result = service.create(dto);
         return ResponseEntity.ok(result);
     }
 

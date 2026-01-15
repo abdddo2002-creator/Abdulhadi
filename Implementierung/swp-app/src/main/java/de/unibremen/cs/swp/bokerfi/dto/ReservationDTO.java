@@ -6,7 +6,7 @@ public record ReservationDTO(
         Long uuid,
         LocalDateTime start,
         LocalDateTime end,
-        PersonDTO person,
-        FacilityDTO facility
+        Long personUuid,     
+        Long facilityUuid
 ) {}
 

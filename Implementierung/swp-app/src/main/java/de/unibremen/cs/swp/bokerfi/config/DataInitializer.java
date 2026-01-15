@@ -32,10 +32,10 @@ public class DataInitializer implements CommandLineRunner {
         // --- Übergabe an den Service ---
 
         // Hier rufen wir die Service-Methode createPerson() auf, um die Daten dauerhaft zu speichern.
-        personCreateService.createPerson(p1);
-        personCreateService.createPerson(p2);
+        personCreateService.create(p1);
+        personCreateService.create(p2);
 
         FacilityCreateDTO senatssaal = new FacilityCreateDTO("MZH 1380/1400");
-        facilityCreateService.createFacility(senatssaal);
+        facilityCreateService.create(senatssaal);
     }
 }

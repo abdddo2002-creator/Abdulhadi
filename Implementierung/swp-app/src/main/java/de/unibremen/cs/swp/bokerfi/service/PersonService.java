@@ -1,51 +1,44 @@
 package de.unibremen.cs.swp.bokerfi.service;
 
-import de.unibremen.cs.swp.bokerfi.dto.PersonCreateDTO;
-import de.unibremen.cs.swp.bokerfi.mapper.PersonCreateMapper;
+import de.unibremen.cs.swp.bokerfi.dto.PersonDTO;
+import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
+import de.unibremen.cs.swp.bokerfi.service.base.BaseService;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
-public class PersonService {
-    /**
- * Das Repository für die Personen.
- */
-    private final PersonRepository personRepository;
-    private final PersonUpdateService personUpdateService;
-    private final PersonCreateMapper mapper;
-/**
- * Erzeugt einen neuen Service mit dem gegebenen Repository.
- *
- * @param pPersonRepository Das Repository für Personen.
- */
-        public PersonService(PersonRepository pPersonRepository, PersonUpdateService personUpdateService, PersonCreateMapper pMapper) {
-        this.personRepository =  pPersonRepository;
-            this.personUpdateService = personUpdateService;
-            this.mapper = pMapper;
-         }
-
- /**
- * Gibt eine Liste mit allen Personen im Datenbestand zurück
- * @return Eine Liste mit allen Personen im Datenbestand.
- */
-        public List<Person> findAll() {
-        return personRepository.findAll();
-        }
-
-    public Optional<Person> findByEmail(String email) {
-        return personRepository.findByEmail(email);
-    }
+public class PersonService extends BaseService<Person, PersonDTO, PersonRepository> {
 
     /**
-     * Fügt dem Datenbestand eine neue Person hinzu und gibt das gespeicherte Objekt zurück.
-     * @return Die gespeicherte Person (inklusive generierter ID/UUID).
+     * Erzeugt einen neuen Service.
+     * Die Abhängigkeiten werden an den BaseService weitergereicht.
+     *
+     * @param repository Das Repository für Personen.
+     * @param mapper     Der Mapper für die Umwandlung in DTOs.
      */
-    public Person createPerson(final PersonCreateDTO personCreateDTO) {
-        // Wandelt DTO in Entity um und ignoriert dabei id/uuid
-        return personRepository.save(mapper.toEntity(personCreateDTO));
+    public PersonService(PersonRepository repository, PersonMapper mapper) {
+        super(repository, mapper);
     }
+
+    /**
+     * Sucht eine Person anhand der E-Mail.
+     * Diese Methode ist spezifisch für Personen und nicht im BaseService enthalten.
+     *
+     * @param email Die E-Mail-Adresse.
+     * @return Ein Optional mit dem PersonDTO, falls gefunden.
+     */
+    public Optional<PersonDTO> findByEmail(String email) {
+        // Wir nutzen die Repository-Methode und mappen das Ergebnis direkt in ein DTO
+        return repository.findByEmail(email)
+                .map(mapper::toDto);
+    }
+
+    // HINWEIS:
+    // findAll() und findByUuid() müssen hier nicht mehr stehen.
+    // Sie werden automatisch vom BaseService bereitgestellt!
+
+    // createPerson() wurde entfernt, da dies nun der PersonCreateService übernimmt.
 }

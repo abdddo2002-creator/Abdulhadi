@@ -6,47 +6,28 @@ import de.unibremen.cs.swp.bokerfi.mapper.PersonCreateMapper;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper; // NEU: Import für den Response-Mapper
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
+import de.unibremen.cs.swp.bokerfi.service.base.BaseCreateService;
 import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
 import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional; // NEU: Für findByEmail
-
 @Service
-public class PersonCreateService {
+public class PersonCreateService extends BaseCreateService<Person, PersonCreateDTO, PersonDTO, PersonRepository> {
 
-    private final PersonRepository repository;
-    private final PersonCreateMapper mapper;
-
-    // NEU: Dieser Mapper wird benötigt, um die gespeicherte Person zurück in ein DTO zu wandeln
-    private final PersonMapper responseMapper;
-
-    // GEÄNDERT: Konstruktor um responseMapper erweitert
-    public PersonCreateService(PersonRepository pRepository,
-                               PersonCreateMapper pMapper,
+    public PersonCreateService(PersonRepository repository,
+                               PersonCreateMapper createMapper,
                                PersonMapper responseMapper) {
-        this.repository = pRepository;
-        this.mapper = pMapper;
-        this.responseMapper = responseMapper; // NEU
+        super(repository, createMapper, responseMapper);
     }
 
-    // GEÄNDERT: Rückgabetyp ist jetzt PersonDTO (statt Person)
-    public PersonDTO createPerson(final PersonCreateDTO personCreateDTO) {
+    // Wir müssen create() NICHT mehr schreiben! Sie ist im BaseCreateService.
+    // Wir implementieren nur die Validierungs-Logik im Hook:
 
-        // NEU: Logik laut Übungsblatt (Prüfung ob Email existiert)
-        final Optional<Person> optionalPerson =
-                repository.findByEmail(personCreateDTO.email());
-
-        if (optionalPerson.isPresent()) {
-            // TODO: Hier musst du deine spezifische Exception werfen (z.B. BokerfiException)
-            // Laut Übungsblatt: throw new BokerfiException(EMAIL_ALREADY_EXISTS);
+    @Override
+    protected void validate(Person entity, PersonCreateDTO createDto) {
+        if (repository.findByEmail(createDto.email()).isPresent()) {
             throw new BokerfiException(BokerfiErrorCode.EMAIL_ALREADY_EXISTS);
         }
-
-        // Speichern der Person
-        final Person person = repository.save(mapper.toEntity(personCreateDTO));
-
-        // GEÄNDERT: Umwandlung in DTO und Rückgabe
-        return responseMapper.toDto(person);
     }
 }
