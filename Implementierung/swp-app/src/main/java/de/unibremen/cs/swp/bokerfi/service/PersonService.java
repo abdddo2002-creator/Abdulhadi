@@ -6,6 +6,7 @@ import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
 import de.unibremen.cs.swp.bokerfi.service.base.BaseService;
+import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -40,14 +41,13 @@ public class PersonService extends BaseService<Person, PersonDTO, PersonReposito
     }
     public VersionedDTO<DTO> findByUuid(long uuid) {
         final Optional<E> optionalEntity = repository.findByUuid(uuid);
-
         if (optionalEntity.isEmpty()) {
-            throw new BokeriException(ENTITY_DOES_NOT_EXIST);
+            throw new BokerfiException(ENTITY_DOES_NOT_EXIST);
         } else {
-            final DTO dto = mapper.toDto(optionalEntity.get());
+            final E entity = optionalEntity.get();
+            final DTO dto = mapper.toDto(entity);
             final VersionedDTO<DTO> versionedDTO =
-                    new VersionedDTO<>(dto, optionalEntity.get().getVersion());
-
+                    new VersionedDTO<>(dto, entity.getVersion());  // ✓ Richtig
             return versionedDTO;
         }
     }

@@ -6,6 +6,7 @@ package de.unibremen.cs.swp.bokerfi.api.controller;
 import de.unibremen.cs.swp.bokerfi.dto.PersonCreateDTO;
 import de.unibremen.cs.swp.bokerfi.dto.PersonDTO;
 import de.unibremen.cs.swp.bokerfi.dto.PersonUpdateDTO;
+import de.unibremen.cs.swp.bokerfi.dto.VersionedDTO;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
@@ -93,11 +94,10 @@ public class PersonController {
 
     @GetMapping("/api/persons/{uuid}")
     public ResponseEntity<PersonDTO> getPerson(@PathVariable("uuid") Long uuid) {
-        final VersionedDTO<PersonDTO> dto = personService.findByUuid(uuid);
-        final Long dbVersion = dto.getVersion();
-
+        final VersionedDTO<DTO> versionedDto = personService.findByUuid(uuid);
+        final Long dbVersion = versionedDto.getVersion();
         String eTag = "\"" + dbVersion + "\"";
-        return ResponseEntity.ok().eTag(eTag).body(dto.getDto());
+        return ResponseEntity.ok().eTag(eTag).body(versionedDto.getDto());  // ✓ .getDto()
     }
 
 
