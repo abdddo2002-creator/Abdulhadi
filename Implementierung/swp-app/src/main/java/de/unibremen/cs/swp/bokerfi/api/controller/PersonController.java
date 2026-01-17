@@ -91,4 +91,14 @@ public class PersonController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/api/persons/{uuid}")
+    public ResponseEntity<PersonDTO> getPerson(@PathVariable("uuid") Long uuid) {
+        final VersionedDTO<PersonDTO> dto = personService.findByUuid(uuid);
+        final Long dbVersion = dto.getVersion();
+
+        String eTag = "\"" + dbVersion + "\"";
+        return ResponseEntity.ok().eTag(eTag).body(dto.getDto());
+    }
+
+
 }

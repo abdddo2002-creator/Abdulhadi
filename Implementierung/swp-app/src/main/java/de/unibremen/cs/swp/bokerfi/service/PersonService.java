@@ -1,6 +1,7 @@
 package de.unibremen.cs.swp.bokerfi.service;
 
 import de.unibremen.cs.swp.bokerfi.dto.PersonDTO;
+import de.unibremen.cs.swp.bokerfi.dto.VersionedDTO;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
@@ -8,6 +9,8 @@ import de.unibremen.cs.swp.bokerfi.service.base.BaseService;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+
+import static de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.ENTITY_DOES_NOT_EXIST;
 
 @Service
 public class PersonService extends BaseService<Person, PersonDTO, PersonRepository> {
@@ -34,6 +37,19 @@ public class PersonService extends BaseService<Person, PersonDTO, PersonReposito
         // Wir nutzen die Repository-Methode und mappen das Ergebnis direkt in ein DTO
         return repository.findByEmail(email)
                 .map(mapper::toDto);
+    }
+    public VersionedDTO<DTO> findByUuid(long uuid) {
+        final Optional<E> optionalEntity = repository.findByUuid(uuid);
+
+        if (optionalEntity.isEmpty()) {
+            throw new BokeriException(ENTITY_DOES_NOT_EXIST);
+        } else {
+            final DTO dto = mapper.toDto(optionalEntity.get());
+            final VersionedDTO<DTO> versionedDTO =
+                    new VersionedDTO<>(dto, optionalEntity.get().getVersion());
+
+            return versionedDTO;
+        }
     }
 
     // HINWEIS:

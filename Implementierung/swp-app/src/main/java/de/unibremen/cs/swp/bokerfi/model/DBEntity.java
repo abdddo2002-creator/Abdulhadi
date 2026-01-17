@@ -22,4 +22,7 @@ public abstract class DBEntity {
     @EqualsAndHashCode.Include
     @Column(nullable = false, unique = true)
     protected Long uuid = TSID.Factory.getTsid().toLong(); // Eindeutige ID für Java/Logik
+
+    @Version
+    protected Long version;  // Versionsnummer für Optimistic Locking
 }
