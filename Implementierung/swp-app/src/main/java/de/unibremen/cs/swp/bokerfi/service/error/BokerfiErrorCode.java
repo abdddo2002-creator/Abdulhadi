@@ -20,6 +20,7 @@ public enum BokerfiErrorCode {
 
     // Validierungsfehler
     VALIDATION_ERROR,
+    VERSION_CONFLICT,
 
     // Technische Fehler
     DATABASE_ERROR,

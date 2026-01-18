@@ -39,17 +39,7 @@ public class PersonService extends BaseService<Person, PersonDTO, PersonReposito
         return repository.findByEmail(email)
                 .map(mapper::toDto);
     }
-    public VersionedDTO<DTO> findByUuid(long uuid) {
-        final Optional<E> optionalEntity = repository.findByUuid(uuid);
-        if (optionalEntity.isEmpty()) {
-            throw new BokerfiException(ENTITY_DOES_NOT_EXIST);
-        } else {
-            final E entity = optionalEntity.get();
-            final DTO dto = mapper.toDto(entity);
-            final VersionedDTO<DTO> versionedDTO =
-                    new VersionedDTO<>(dto, entity.getVersion());  // ✓ Richtig
-            return versionedDTO;
-        }
+
     }
 
     // HINWEIS:
@@ -57,4 +47,4 @@ public class PersonService extends BaseService<Person, PersonDTO, PersonReposito
     // Sie werden automatisch vom BaseService bereitgestellt!
 
     // createPerson() wurde entfernt, da dies nun der PersonCreateService übernimmt.
-}
+

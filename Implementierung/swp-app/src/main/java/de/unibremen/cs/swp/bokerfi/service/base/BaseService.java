@@ -1,8 +1,12 @@
 package de.unibremen.cs.swp.bokerfi.service.base;
 
+import de.unibremen.cs.swp.bokerfi.dto.VersionedDTO;
 import de.unibremen.cs.swp.bokerfi.mapper.DTOMapper;
 import de.unibremen.cs.swp.bokerfi.model.DBEntity;
 import de.unibremen.cs.swp.bokerfi.persistence.BaseRepository;
+import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
+import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -20,7 +24,17 @@ public abstract class BaseService<E extends DBEntity, DTO, REP extends BaseRepos
         return mapper.toDtoList(repository.findAll());
     }
 
-    public Optional<DTO> findByUuid(long uuid) {
-        return repository.findByUuid(uuid).map(mapper::toDto);
+    // GEÄNDERT: Gibt jetzt VersionedDTO zurück und wirft Exception bei 'nicht gefunden'
+    public VersionedDTO<DTO> findByUuid(long uuid) {
+        final Optional<E> optionalEntity = repository.findByUuid(uuid);
+
+        if (optionalEntity.isEmpty()) {
+            // Stelle sicher, dass du ENTITY_DOES_NOT_EXIST im Enum hast oder nutze PERSON_DOES_NOT_EXIST etc.
+            throw new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST);
+        } else {
+            final DTO dto = mapper.toDto(optionalEntity.get());
+            // Wir verpacken DTO + Version
+            return new VersionedDTO<>(dto, optionalEntity.get().getVersion());
+        }
     }
 }

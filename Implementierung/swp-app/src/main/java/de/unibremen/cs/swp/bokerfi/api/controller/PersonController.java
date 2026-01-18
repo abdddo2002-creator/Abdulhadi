@@ -76,28 +76,43 @@ public class PersonController {
         final URI location = URI.create("/api/persons/" + savedDto.uuid());
         return ResponseEntity.created(location).body(savedDto);
     }
+    // 2. Update mit If-Match Prüfung
     @PatchMapping("/api/persons/{uuid}")
     public ResponseEntity<PersonDTO> updatePerson(
             @PathVariable Long uuid,
-            @Valid @RequestBody PersonUpdateDTO personUpdateDTO) {
+            @Valid @RequestBody PersonUpdateDTO personUpdateDTO,
+            @RequestHeader("If-Match") String ifMatch) { // Header auslesen
 
-        PersonDTO updatedPerson =
-                personUpdateService.applyUpdate(personUpdateDTO, uuid);
+        // Service aufrufen mit ETag
+        VersionedDTO<PersonDTO> updated =
+                personUpdateService.applyUpdate(personUpdateDTO, uuid, ifMatch);
 
-        return ResponseEntity.ok(updatedPerson);
+        // Neuen ETag für die Antwort bauen
+        String newETag = "\"" + updated.getVersion() + "\"";
+
+        return ResponseEntity.ok()
+                .eTag(newETag)
+                .body(updated.getDto());
     }
+
     @DeleteMapping("/api/persons/{uuid}")
     public ResponseEntity<Void> deletePerson(@PathVariable Long uuid) {
         personDeleteService.deleteById(uuid);
         return ResponseEntity.noContent().build();
     }
 
+    // 1. Einzelabruf mit ETag Header
     @GetMapping("/api/persons/{uuid}")
     public ResponseEntity<PersonDTO> getPerson(@PathVariable("uuid") Long uuid) {
-        final VersionedDTO<DTO> versionedDto = personService.findByUuid(uuid);
-        final Long dbVersion = versionedDto.getVersion();
-        String eTag = "\"" + dbVersion + "\"";
-        return ResponseEntity.ok().eTag(eTag).body(versionedDto.getDto());  // ✓ .getDto()
+        // Ruft die neue Methode im BaseService auf
+        final VersionedDTO<PersonDTO> versionedDto = personService.findByUuid(uuid);
+
+        // ETag bauen (muss in Anführungszeichen sein)
+        String eTag = "\"" + versionedDto.getVersion() + "\"";
+
+        return ResponseEntity.ok()
+                .eTag(eTag) // Setzt den Header
+                .body(versionedDto.getDto());
     }
 
 
