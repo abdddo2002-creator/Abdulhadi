@@ -5,144 +5,266 @@ import de.unibremen.cs.swp.bokerfi.dto.PersonDTO;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonCreateMapper;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
-
-
+import de.unibremen.cs.swp.bokerfi.model.UserRole;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
 import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
 import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Optional;
 
-import static org.junit.Assert.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/**
- * Unit-Tests für {@link PersonCreateService}
- *
- * Ziel:
- * - Isoliertes Testen der Service-Klasse
- * - Keine echte Datenbank
- * - Keine echten Mapper
- */
 @ExtendWith(MockitoExtension.class)
 class PersonCreateServiceTest {
 
-    /**
-     * Mock für das Repository.
-     * Verhindert den Zugriff auf eine echte Datenbank.
-     */
     @Mock
     private PersonRepository repository;
 
-    /**
-     * Mock für den Mapper von CreateDTO → Entity.
-     */
     @Mock
-    private PersonCreateMapper mapper;
+    private PersonCreateMapper createMapper;
 
-    /**
-     * Mock für den Mapper von Entity → DTO.
-     */
     @Mock
     private PersonMapper responseMapper;
 
-    /**
-     * Der Prüfling (System Under Test).
-     * Mockito injiziert automatisch die oben definierten Mocks.
-     */
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
     @InjectMocks
     private PersonCreateService service;
 
-    /**
-     * Erfolgsfall:
-     * - Es existiert noch keine Person mit der angegebenen E-Mail-Adresse
-     * - Die Person wird gespeichert
-     * - Ein korrektes DTO wird zurückgegeben
-     */
     @Test
     void createPerson_shouldSaveNewPerson_whenEmailNotExists() {
+        // Arrange
+        PersonCreateDTO inputDto = new PersonCreateDTO(
+                "maxmus@offline.de",
+                "Max",
+                "Mustermann",
+                "start123"
+        );
 
-        // =====================================================
-        // Arrange (Testdaten & Mock-Verhalten vorbereiten)
-        // =====================================================
+        Person entity = new Person();
+        entity.setPasswordHash("start123");
+        entity.setRole(UserRole.USER);
 
-        PersonCreateDTO inputDto =
-                new PersonCreateDTO("maxmus@offline.de", "Max", "Mustermann");
+        Person savedEntity = new Person();
+        savedEntity.setEmail("maxmus@offline.de");
+        savedEntity.setFirstName("Max");
+        savedEntity.setLastName("Mustermann");
+        savedEntity.setPasswordHash("hashedPassword");
+        savedEntity.setRole(UserRole.USER);
+        savedEntity.setUuid(1L);
 
-        Person personEntity = new Person();
+        PersonDTO expectedDto = new PersonDTO(
+                "Max",
+                "Mustermann",
+                "maxmus@offline.de",
+                1L,
+                UserRole.USER
+        );
 
-        PersonDTO expectedDto =
-                new PersonDTO("maxmus@offline.de", "Max", "Mustermann", 123456789L);
-
-        // Repository findet keine bestehende Person
         when(repository.findByEmail(inputDto.email()))
                 .thenReturn(Optional.empty());
 
-        // Mapper wandelt DTO in Entity um
-        when(mapper.toEntity(inputDto))
-                .thenReturn(personEntity);
+        when(createMapper.toEntity(inputDto))
+                .thenReturn(entity);
 
-        // Repository speichert die Entity
-        when(repository.save(personEntity))
-                .thenReturn(personEntity);
+        when(passwordEncoder.encode("start123"))
+                .thenReturn("hashedPassword");
 
-        // Mapper erzeugt das Response-DTO
-        when(responseMapper.toDto(personEntity))
+        when(repository.save(any(Person.class)))
+                .thenReturn(savedEntity);
+
+        when(responseMapper.toDto(savedEntity))
                 .thenReturn(expectedDto);
 
-        // =====================================================
-        // Act (Prüfling ausführen)
-        // =====================================================
+        // Act
+        PersonDTO result = service.create(inputDto);
 
-        PersonDTO result = service.createPerson(inputDto);
-
-        // =====================================================
-        // Assert (Ergebnis & Verhalten überprüfen)
-        // =====================================================
-
-        // Rückgabewert ist korrekt
+        // Assert
         assertEquals(expectedDto, result);
 
-        // Repository wurde korrekt verwendet
+        // Verifiziere dass save mit gehashtem Passwort und korrekter Rolle aufgerufen wurde
+        verify(repository).save(argThat(person ->
+                "hashedPassword".equals(person.getPasswordHash()) &&
+                        UserRole.USER.equals(person.getRole())
+        ));
+
+        // Verifiziere die Reihenfolge der Aufrufe
         verify(repository).findByEmail(inputDto.email());
-        verify(repository).save(personEntity);
+        verify(createMapper).toEntity(inputDto);
+        verify(passwordEncoder).encode("start123");
+        verify(responseMapper).toDto(savedEntity);
     }
+
     @Test
-    void createPerson_shouldThrowException_whenEmailExists() {
-        // Arrange - Testdaten vorbereiten
+    void createPerson_shouldThrowException_whenEmailAlreadyExists() {
+        // Arrange
         PersonCreateDTO inputDto = new PersonCreateDTO(
                 "stst@offline.de",
                 "Stefanie",
-                "Studentin"
+                "Studentin",
+                "password"
         );
 
-        Person existingPerson = new Person();
-        existingPerson.setEmail("stst@offline.de");
+        Person entity = new Person();
+        entity.setEmail("stst@offline.de");
+        entity.setPasswordHash("password");
 
-        // Mock konfigurieren - wenn findByEmail aufgerufen wird,
-        // gib die existierende Person zurück
+        when(createMapper.toEntity(inputDto))
+                .thenReturn(entity);
+
+        // beforeSave() wird VOR validate() aufgerufen, also muss der PasswordEncoder gemockt sein
+        when(passwordEncoder.encode("password"))
+                .thenReturn("hashedPassword");
+
         when(repository.findByEmail(inputDto.email()))
-                .thenReturn(Optional.of(existingPerson));
+                .thenReturn(Optional.of(new Person()));
 
-        // Act & Assert - Prüfung durchführen und Exception erwarten
+        // Act & Assert
         BokerfiException exception = assertThrows(
                 BokerfiException.class,
-                () -> service.createPerson(inputDto)
+                () -> service.create(inputDto)
         );
 
-        // Assert - Fehlercode prüfen
-        assertEquals(BokerfiErrorCode.EMAIL_ALREADY_EXISTS, exception.getBokerfiErrorCode());
+        assertEquals(
+                BokerfiErrorCode.EMAIL_ALREADY_EXISTS,
+                exception.getBokerfiErrorCode()
+        );
 
-        // Verify - sicherstellen, dass save() niemals aufgerufen wurde
-        verify(repository, never()).save(any());
+        verify(createMapper).toEntity(inputDto);
+        verify(passwordEncoder).encode("password"); // beforeSave() wurde aufgerufen
+        verify(repository).findByEmail(inputDto.email());
+        verify(repository, never()).save(any()); // save() wurde NICHT aufgerufen
+        verify(responseMapper, never()).toDto(any());
     }
 
+    @Test
+    void createPerson_shouldSetDefaultRole_whenRoleIsNull() {
+        // Arrange
+        PersonCreateDTO inputDto = new PersonCreateDTO(
+                "test@offline.de",
+                "Test",
+                "User",
+                "password"
+        );
+
+        Person entity = new Person();
+        entity.setPasswordHash("password");
+        entity.setRole(null); // Keine Rolle initial gesetzt
+
+        Person savedEntity = new Person();
+        savedEntity.setEmail("test@offline.de");
+        savedEntity.setFirstName("Test");
+        savedEntity.setLastName("User");
+        savedEntity.setPasswordHash("hashedPassword");
+        savedEntity.setRole(UserRole.USER); // Nach beforeSave() gesetzt
+        savedEntity.setUuid(1L);
+
+        PersonDTO expectedDto = new PersonDTO(
+                "Test",
+                "User",
+                "test@offline.de",
+                1L,
+                UserRole.USER
+        );
+
+        when(repository.findByEmail(inputDto.email()))
+                .thenReturn(Optional.empty());
+
+        when(createMapper.toEntity(inputDto))
+                .thenReturn(entity);
+
+        when(passwordEncoder.encode("password"))
+                .thenReturn("hashedPassword");
+
+        when(repository.save(any(Person.class)))
+                .thenReturn(savedEntity);
+
+        when(responseMapper.toDto(savedEntity))
+                .thenReturn(expectedDto);
+
+        // Act
+        PersonDTO result = service.create(inputDto);
+
+        // Assert
+        assertEquals(expectedDto, result);
+
+        // Verifiziere dass die Default-Rolle USER gesetzt wurde
+        verify(repository).save(argThat(person ->
+                UserRole.USER.equals(person.getRole())
+        ));
+
+        verify(repository).findByEmail(inputDto.email());
+        verify(createMapper).toEntity(inputDto);
+        verify(passwordEncoder).encode("password");
+        verify(responseMapper).toDto(savedEntity);
     }
+
+    @Test
+    void createPerson_shouldHashPassword_beforeSaving() {
+        // Arrange
+        PersonCreateDTO inputDto = new PersonCreateDTO(
+                "hash@test.de",
+                "Hash",
+                "Test",
+                "plainPassword123"
+        );
+
+        Person entity = new Person();
+        entity.setPasswordHash("plainPassword123"); // Klartext vom Mapper
+
+        Person savedEntity = new Person();
+        savedEntity.setEmail("hash@test.de");
+        savedEntity.setFirstName("Hash");
+        savedEntity.setLastName("Test");
+        savedEntity.setPasswordHash("$2a$10$hashedPassword"); // Gehashtes Passwort
+        savedEntity.setRole(UserRole.USER);
+        savedEntity.setUuid(1L);
+
+        PersonDTO expectedDto = new PersonDTO(
+                "Hash",
+                "Test",
+                "hash@test.de",
+                1L,
+                UserRole.USER
+        );
+
+        when(repository.findByEmail(inputDto.email()))
+                .thenReturn(Optional.empty());
+
+        when(createMapper.toEntity(inputDto))
+                .thenReturn(entity);
+
+        when(passwordEncoder.encode("plainPassword123"))
+                .thenReturn("$2a$10$hashedPassword");
+
+        when(repository.save(any(Person.class)))
+                .thenReturn(savedEntity);
+
+        when(responseMapper.toDto(savedEntity))
+                .thenReturn(expectedDto);
+
+        // Act
+        PersonDTO result = service.create(inputDto);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(expectedDto, result);
+
+        // Verifiziere dass das Passwort gehasht wurde
+        verify(passwordEncoder).encode("plainPassword123");
+
+        // Verifiziere dass save mit dem gehashten Passwort aufgerufen wurde
+        verify(repository).save(argThat(person ->
+                "$2a$10$hashedPassword".equals(person.getPasswordHash())
+        ));
+    }
+}
