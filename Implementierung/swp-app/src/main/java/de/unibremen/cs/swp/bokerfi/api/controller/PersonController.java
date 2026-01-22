@@ -3,10 +3,7 @@ package de.unibremen.cs.swp.bokerfi.api.controller;
 
 
 
-import de.unibremen.cs.swp.bokerfi.dto.PersonCreateDTO;
-import de.unibremen.cs.swp.bokerfi.dto.PersonDTO;
-import de.unibremen.cs.swp.bokerfi.dto.PersonUpdateDTO;
-import de.unibremen.cs.swp.bokerfi.dto.VersionedDTO;
+import de.unibremen.cs.swp.bokerfi.dto.*;
 import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
@@ -50,13 +47,10 @@ public class PersonController {
         this.personDeleteService= personDeleteService;
     }
 
-    @GetMapping("/api/persons/login")
-    public ResponseEntity<PersonDTO> login(@RequestParam String email) {
-        // Der Service liefert jetzt schon Optional<PersonDTO>.
-        // Wir müssen nicht mehr mappen, sondern nur noch verpacken.
-        return personService.findByEmail(email)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+    @PostMapping("/api/auth/login") // POST ist sicherer als GET für Passwörter
+    public ResponseEntity<PersonDTO> login(@RequestBody @Valid LoginDTO loginDTO) {
+        PersonDTO person = personService.login(loginDTO.email(), loginDTO.password());
+        return ResponseEntity.ok(person);
     }
 
     @GetMapping("/api/persons")
@@ -96,8 +90,12 @@ public class PersonController {
     }
 
     @DeleteMapping("/api/persons/{uuid}")
-    public ResponseEntity<Void> deletePerson(@PathVariable Long uuid) {
-        personDeleteService.deleteById(uuid);
+    public ResponseEntity<Void> deletePerson(
+            @PathVariable Long uuid,
+            @RequestHeader("X-Admin-Uuid") Long adminUuid) { // Vorübergehend als Header
+
+        personDeleteService.deletePerson(uuid, adminUuid);
+
         return ResponseEntity.noContent().build();
     }
 

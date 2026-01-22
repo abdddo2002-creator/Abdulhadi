@@ -1,6 +1,8 @@
 package de.unibremen.cs.swp.bokerfi.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -36,5 +38,11 @@ public class Person extends DBEntity { // Erbt jetzt von DBEntity
     private String email;
 
     private String phoneNumber;
-    private String rolle;
+
+    // WICHTIG: Das Passwort darf nicht leer sein
+    @NotBlank
+    private String passwordHash; // Wir speichern NICHT das Klartext-Passwort!
+
+    @Enumerated(EnumType.STRING)
+    private UserRole role = UserRole.USER; // Standard ist USER
 }

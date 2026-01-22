@@ -15,7 +15,9 @@ public record PersonCreateDTO(
         @NotBlank
         String lastName,
         @NotNull @Email
-        String email){}
+        String email,
+        @NotBlank String password // Hier kommt das Klartext-Passwort vom Frontend
+){}
 
 
 

@@ -33,7 +33,7 @@ public enum BokerfiErrorCode {
     RESERVATION_TIME_INVALID, // Wenn start nach ende liegt
     RESERVATION_CONFLICT,      // Wenn der Raum schon belegt ist
 
-    RESERVATION_DURATION_TOO_LONG
+    LOGIN_FAILED, ACCESS_DENIED, RESERVATION_DURATION_TOO_LONG
 
 
 }

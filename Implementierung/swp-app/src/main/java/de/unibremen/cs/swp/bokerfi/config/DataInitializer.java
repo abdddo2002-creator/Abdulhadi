@@ -25,11 +25,30 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         // Records werden kompakt mit 'new' initialisiert
 
-        //Person 1 erstellen
-        PersonCreateDTO p1 = new PersonCreateDTO("Max", "Mustermann", "max@example.com");
-        //Person 2 erstellen
-        PersonCreateDTO p2 = new PersonCreateDTO("Erika", "Musterfrau", "erika@example.com");
+        // --- Person 1 erstellen ---
+        // WICHTIG: Jetzt mit 4. Parameter für das Passwort ("start123")
+        PersonCreateDTO p1 = new PersonCreateDTO(
+                "Max",
+                "Mustermann",
+                "max@example.com",
+                "start123"
+        );
+
+        // --- Person 2 erstellen ---
+        PersonCreateDTO p2 = new PersonCreateDTO(
+                "Erika",
+                "Musterfrau",
+                "erika@example.com",
+                "start123"
+        );
+
         // --- Übergabe an den Service ---
+        // Der Service wird das Passwort ("start123") automatisch hashen,
+        // da wir das im 'beforeSave' Hook so programmiert haben.
+        personCreateService.create(p1);
+        personCreateService.create(p2);
+        //--- Übergabe an den Service ---
+
 
         // Hier rufen wir die Service-Methode createPerson() auf, um die Daten dauerhaft zu speichern.
         personCreateService.create(p1);
