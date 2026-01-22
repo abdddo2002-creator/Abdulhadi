@@ -1,53 +1,38 @@
 package de.unibremen.cs.swp.bokerfi.api.controller;
 
-
-
-
 import de.unibremen.cs.swp.bokerfi.dto.*;
-import de.unibremen.cs.swp.bokerfi.mapper.PersonMapper;
-import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
 import de.unibremen.cs.swp.bokerfi.service.PersonDeleteService;
 import de.unibremen.cs.swp.bokerfi.service.PersonService;
 import de.unibremen.cs.swp.bokerfi.service.PersonUpdateService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
-/**
- * Controller zur Verwaltung von Personen-Ressourcen.
- */
 @RestController
 @Slf4j
-@CrossOrigin(origins = "*")
 public class PersonController {
 
     private final PersonService personService;
-    private final PersonCreateService personCreateService; // NEU
-    private final PersonMapper personMapper; // NEU für GET
+    private final PersonCreateService personCreateService;
     private final PersonUpdateService personUpdateService;
-    private final PersonDeleteService personDeleteService ;
-    // Konstruktor mit allen drei Abhängigkeiten
+    private final PersonDeleteService personDeleteService;
+
     public PersonController(PersonService personService,
                             PersonCreateService personCreateService,
-                            PersonMapper personMapper,
                             PersonUpdateService personUpdateService,
                             PersonDeleteService personDeleteService) {
         this.personService = personService;
         this.personCreateService = personCreateService;
-        this.personMapper = personMapper;
         this.personUpdateService = personUpdateService;
-        this.personDeleteService= personDeleteService;
+        this.personDeleteService = personDeleteService;
     }
 
-    @PostMapping("/api/auth/login") // POST ist sicherer als GET für Passwörter
+    @PostMapping("/api/auth/login")
     public ResponseEntity<PersonDTO> login(@RequestBody @Valid LoginDTO loginDTO) {
         PersonDTO person = personService.login(loginDTO.email(), loginDTO.password());
         return ResponseEntity.ok(person);
@@ -55,63 +40,40 @@ public class PersonController {
 
     @GetMapping("/api/persons")
     public List<PersonDTO> getPersons() {
-        log.info("Methode getPersons wurde aufgerufen.");
-        // Auch hier: Der Service liefert fertig gemappte DTOs.
         return personService.findAll();
     }
 
     @PostMapping("/api/persons")
     public ResponseEntity<PersonDTO> createPerson(@Valid @RequestBody PersonCreateDTO personCreateDTO) {
-        log.info("Erstelle Person: {}", personCreateDTO.lastName());
-
-        // Aufruf der geerbten Methode create()
         final PersonDTO savedDto = personCreateService.create(personCreateDTO);
-
         final URI location = URI.create("/api/persons/" + savedDto.uuid());
         return ResponseEntity.created(location).body(savedDto);
     }
-    // 2. Update mit If-Match Prüfung
+
+    @GetMapping("/api/persons/{uuid}")
+    public ResponseEntity<PersonDTO> getPerson(@PathVariable("uuid") Long uuid) {
+        final VersionedDTO<PersonDTO> versionedDto = personService.findByUuid(uuid);
+        String eTag = "\"" + versionedDto.getVersion() + "\"";
+        return ResponseEntity.ok().eTag(eTag).body(versionedDto.getDto());
+    }
+
     @PatchMapping("/api/persons/{uuid}")
     public ResponseEntity<PersonDTO> updatePerson(
             @PathVariable Long uuid,
             @Valid @RequestBody PersonUpdateDTO personUpdateDTO,
-            @RequestHeader("If-Match") String ifMatch) { // Header auslesen
+            @RequestHeader("If-Match") String ifMatch) {
 
-        // Service aufrufen mit ETag
         VersionedDTO<PersonDTO> updated =
                 personUpdateService.applyUpdate(personUpdateDTO, uuid, ifMatch);
-
-        // Neuen ETag für die Antwort bauen
         String newETag = "\"" + updated.getVersion() + "\"";
-
-        return ResponseEntity.ok()
-                .eTag(newETag)
-                .body(updated.getDto());
+        return ResponseEntity.ok().eTag(newETag).body(updated.getDto());
     }
 
     @DeleteMapping("/api/persons/{uuid}")
     public ResponseEntity<Void> deletePerson(
             @PathVariable Long uuid,
-            @RequestHeader("X-Admin-Uuid") Long adminUuid) { // Vorübergehend als Header
-
+            @RequestHeader(value = "X-Admin-Uuid", required = false) Long adminUuid) {
         personDeleteService.deletePerson(uuid, adminUuid);
-
         return ResponseEntity.noContent().build();
     }
-
-    // 1. Einzelabruf mit ETag Header
-    @GetMapping("/api/persons/{uuid}")
-    public ResponseEntity<PersonDTO> getPerson(@PathVariable("uuid") Long uuid) {
-        // Ruft die neue Methode im BaseService auf
-        final VersionedDTO<PersonDTO> versionedDto = personService.findByUuid(uuid);
-
-        // ETag bauen (muss in Anführungszeichen sein)
-        String eTag = "\"" + versionedDto.getVersion() + "\"";
-
-        return ResponseEntity.ok()
-                .eTag(eTag) // Setzt den Header
-                .body(versionedDto.getDto());
-    }
-
-
 }

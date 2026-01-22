@@ -6,14 +6,29 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .view-section { padding-top: 2rem; }
+        .custom-card:hover { transform: translateY(-5px); transition: 0.3s; }
+        .cursor-pointer { cursor: pointer; }
+    </style>
 </head>
 <body>
 
-<nav class="navbar navbar-light bg-white shadow-sm d-none" id="mainNav">
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm d-none" id="mainNav">
     <div class="container">
-        <span class="navbar-brand mb-0 h1 text-primary fw-bold">Bokerfi</span>
-        <span class="text-muted" id="userDisplay"></span>
-        <button class="btn btn-outline-secondary btn-sm" onclick="logout()">Abmelden</button>
+        <span class="navbar-brand mb-0 h1 text-primary fw-bold cursor-pointer" onclick="showView('view-dashboard')">Bokerfi</span>
+
+        <div class="d-flex align-items-center gap-3">
+            <span class="text-muted fw-bold" id="userDisplay"></span>
+
+            <button class="btn btn-outline-secondary btn-sm" onclick="openSettings()">
+                <i class="bi bi-gear-fill"></i> Einstellungen
+            </button>
+
+            <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                <i class="bi bi-box-arrow-right"></i>
+            </button>
+        </div>
     </div>
 </nav>
 
@@ -38,6 +53,10 @@
                     <div class="mb-3">
                         <label class="form-label">E-Mail Adresse</label>
                         <input type="email" id="loginEmail" class="form-control" required placeholder="max@beispiel.de">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Passwort</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Login</button>
                 </form>
@@ -68,6 +87,10 @@
                         <label class="form-label">E-Mail</label>
                         <input type="email" id="regEmail" class="form-control" required>
                     </div>
+                    <div class="mb-3">
+                        <label class="form-label">Passwort</label>
+                        <input type="password" id="regPassword" class="form-control" required>
+                    </div>
                     <button type="submit" class="btn btn-primary w-100">Konto erstellen</button>
                 </form>
                 <button class="btn btn-link text-secondary w-100 mt-2" onclick="showView('view-home')">Zurück</button>
@@ -82,57 +105,109 @@
         </div>
     </section>
 
-    <section id="view-room-detail" class="view-section d-none">
-        <button class="btn btn-outline-secondary mb-3" onclick="showView('view-dashboard')"><i class="bi bi-arrow-left"></i> Zurück zur Übersicht</button>
+    <section id="view-settings" class="view-section d-none">
+        <h2 class="mb-4">Einstellungen</h2>
 
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h2 id="detailRoomName" class="card-title text-primary">Raum Name</h2>
-                <p class="text-muted">Buche einen Termin für diesen Raum.</p>
-                <hr>
+        <div class="alert alert-light border d-flex align-items-center mb-4">
+            <i class="bi bi-person-circle fs-3 me-3 text-secondary"></i>
+            <div>
+                <strong>Angemeldet als:</strong> <span id="settingsNameDisplay">Max Mustermann</span><br>
+                <span class="badge bg-secondary" id="settingsRoleDisplay">USER</span>
+            </div>
+        </div>
 
-                <div class="row">
-                    <div class="col-md-5 border-end">
-                        <h4>Neuen Termin buchen</h4>
-                        <form onsubmit="handleReservation(event)">
-                            <input type="hidden" id="bookingFacilityUuid">
-
-                            <div class="mb-3">
-                                <label class="form-label">Startzeitpunkt</label>
-                                <input type="datetime-local" id="bookingStart" class="form-control" required>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header bg-white fw-bold">Profil bearbeiten</div>
+                    <div class="card-body">
+                        <form onsubmit="handleUpdateProfile(event)">
+                            <div class="mb-2">
+                                <label class="form-label">Vorname</label>
+                                <input type="text" id="setFirst" class="form-control">
                             </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Endzeitpunkt</label>
-                                <input type="datetime-local" id="bookingEnd" class="form-control" required>
+                            <div class="mb-2">
+                                <label class="form-label">Nachname</label>
+                                <input type="text" id="setLast" class="form-control">
                             </div>
-
-                            <button type="submit" class="btn btn-success w-100">Kostenpflichtig reservieren</button>
+                            <div class="mb-3">
+                                <label class="form-label">E-Mail</label>
+                                <input type="email" id="setEmail" class="form-control">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Speichern</button>
                         </form>
                     </div>
+                </div>
+            </div>
 
-                    <div class="col-md-7">
-                        <h4>Info</h4>
-                        <div class="alert alert-info">
-                            <small><i class="bi bi-info-circle"></i> Wähle links Datum und Uhrzeit aus dem Kalender.</small>
-                        </div>
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-white fw-bold">Passwort ändern</div>
+                    <div class="card-body">
+                        <form onsubmit="handleUpdatePassword(event)">
+                            <div class="mb-3">
+                                <label class="form-label">Neues Passwort</label>
+                                <input type="password" id="setNewPassword" class="form-control" required minlength="4" placeholder="Mindestens 4 Zeichen">
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100">Passwort aktualisieren</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card border-danger">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger">Account löschen</h5>
+                        <p class="card-text small text-muted">Diese Aktion kann nicht rückgängig gemacht werden.</p>
+                        <button class="btn btn-outline-danger w-100" onclick="handleDeleteAccount()">Konto unwiderruflich löschen</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <section id="view-room-detail" class="view-section d-none">
+        <button class="btn btn-outline-secondary mb-3" onclick="showView('view-dashboard')"><i class="bi bi-arrow-left"></i> Zurück zur Übersicht</button>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 id="detailRoomName" class="card-title text-primary">Raum Name</h2>
+                <hr>
+                <div class="row">
+                    <div class="col-md-5 border-end">
+                        <h4>Termin buchen</h4>
+                        <form onsubmit="handleReservation(event)">
+                            <input type="hidden" id="bookingFacilityUuid">
+                            <div class="mb-3">
+                                <label class="form-label">Start</label>
+                                <input type="datetime-local" id="bookingStart" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Ende</label>
+                                <input type="datetime-local" id="bookingEnd" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Reservieren</button>
+                        </form>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="alert alert-info">Bitte Datum und Uhrzeit wählen.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 
 <script>
     const API_URL = "http://localhost:8080/api";
-    let currentUser = null; // Speichert den eingeloggten Nutzer
+    let currentUser = null;
+    let currentETag = ""; // Speichert die aktuelle Version der Daten für Optimistic Locking
 
     // --- NAVIGATION ---
     function showView(viewId) {
         document.querySelectorAll('.view-section').forEach(el => el.classList.add('d-none'));
         document.getElementById(viewId).classList.remove('d-none');
-        document.getElementById('messageBox').classList.add('d-none'); // Alte Nachrichten weg
+        document.getElementById('messageBox').classList.add('d-none');
+        window.scrollTo(0,0);
     }
 
     function showMessage(msg, type) {
@@ -140,25 +215,29 @@
         box.textContent = msg;
         box.className = `alert alert-${type}`;
         box.classList.remove('d-none');
+        window.scrollTo(0,0);
     }
 
-    // --- AUTHENTIFIZIERUNG ---
+    // --- AUTH ---
     async function handleLogin(e) {
         e.preventDefault();
         const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
 
         try {
-            // Pfad korrigiert auf /api/persons/login
-            const res = await fetch(`${API_URL}/persons/login?email=${email}`);
+            const res = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
             if (res.ok) {
                 currentUser = await res.json();
                 onLoginSuccess();
             } else {
-                showMessage("Benutzer nicht gefunden. Bitte registrieren.", "danger");
+                showMessage("Login fehlgeschlagen.", "danger");
             }
-        } catch (err) {
-            showMessage("Serverfehler beim Login: " + err, "danger");
-        }
+        } catch (err) { showMessage("Serverfehler.", "danger"); }
     }
 
     async function handleRegister(e) {
@@ -167,7 +246,7 @@
             firstName: document.getElementById('regFirst').value,
             lastName: document.getElementById('regLast').value,
             email: document.getElementById('regEmail').value,
-            rolle: "USER"
+            password: document.getElementById('regPassword').value
         };
 
         try {
@@ -176,16 +255,13 @@
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
-
             if (res.ok) {
-                currentUser = await res.json();
-                onLoginSuccess();
+                showMessage("Konto erstellt! Bitte einloggen.", "success");
+                showView('view-login');
             } else {
-                showMessage("Registrierung fehlgeschlagen.", "danger");
+                showMessage("Registrierung fehlgeschlagen. Evtl. E-Mail schon vergeben.", "danger");
             }
-        } catch (err) {
-            showMessage("Fehler: " + err, "danger");
-        }
+        } catch (err) { showMessage("Fehler: " + err, "danger"); }
     }
 
     function onLoginSuccess() {
@@ -193,43 +269,164 @@
         document.getElementById('userDisplay').textContent = `Hallo, ${currentUser.firstName}`;
         loadFacilities();
         showView('view-dashboard');
+
+        // SOFORT das ETag laden, damit Updates möglich sind
+        fetchUserETag();
+    }
+
+    // Lädt die neuesten User-Daten + ETag vom Server
+    async function fetchUserETag() {
+        if(!currentUser) return;
+        try {
+            const res = await fetch(`${API_URL}/persons/${currentUser.uuid}`);
+            if(res.ok) {
+                // 1. ETag holen (nur möglich wenn 'exposedHeaders' im Backend gesetzt ist!)
+                const etagHeader = res.headers.get("ETag");
+                if(etagHeader) {
+                    // Anführungszeichen entfernen für interne Speicherung
+                    currentETag = etagHeader.replace(/['"]+/g, '');
+                    console.log("ETag aktualisiert:", currentETag);
+                } else {
+                    console.warn("WARNUNG: Kein ETag Header empfangen. Backend @CrossOrigin prüfen!");
+                }
+
+                // 2. User Daten aktualisieren (Controller schickt flaches PersonDTO)
+                const userData = await res.json();
+                currentUser = userData;
+            }
+        } catch(e) { console.error("Konnte ETag nicht laden", e); }
     }
 
     function logout() {
         currentUser = null;
+        currentETag = "";
         document.getElementById('mainNav').classList.add('d-none');
+        document.getElementById('loginEmail').value = '';
+        document.getElementById('loginPassword').value = '';
         showView('view-home');
     }
 
-    // --- DASHBOARD & RÄUME ---
-    async function loadFacilities() {
-        try {
-            const res = await fetch(`${API_URL}/facilities`);
-            const facilities = await res.json();
+    // --- EINSTELLUNGEN ---
+    function openSettings() {
+        if(!currentUser) return;
 
-            const container = document.getElementById('facilityList');
-            container.innerHTML = '';
+        // UI füllen
+        document.getElementById('settingsNameDisplay').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+        document.getElementById('settingsRoleDisplay').textContent = currentUser.role || "USER";
 
-            facilities.forEach(fac => {
-                const card = document.createElement('div');
-                card.className = 'col-md-4';
-                card.innerHTML = `
-                        <div class="card h-100 shadow-sm custom-card" onclick="openRoomDetail('${fac.uuid}', '${fac.name}')" style="cursor: pointer;">
-                            <div class="card-body text-center">
-                                <i class="bi bi-building fs-1 text-primary mb-3"></i>
-                                <h5 class="card-title">${fac.name}</h5>
-                                <p class="card-text text-muted">Klicken zum Buchen</p>
-                            </div>
-                        </div>
-                    `;
-                container.appendChild(card);
-            });
-        } catch (err) {
-            showMessage("Konnte Räume nicht laden. (FacilityController prüfen)", "danger");
-        }
+        document.getElementById('setFirst').value = currentUser.firstName;
+        document.getElementById('setLast').value = currentUser.lastName;
+        document.getElementById('setEmail').value = currentUser.email;
+        document.getElementById('setNewPassword').value = "";
+
+        // Sicherheitshalber ETag neu laden bevor Settings angezeigt werden
+        fetchUserETag().then(() => showView('view-settings'));
     }
 
-    // --- RAUM DETAILS & BUCHUNG ---
+    async function handleUpdateProfile(e) {
+        e.preventDefault();
+        const data = {
+            firstName: document.getElementById('setFirst').value,
+            lastName: document.getElementById('setLast').value,
+            email: document.getElementById('setEmail').value
+        };
+        await sendUpdate(data, "Profil erfolgreich aktualisiert!");
+    }
+
+    async function handleUpdatePassword(e) {
+        e.preventDefault();
+        const newPass = document.getElementById('setNewPassword').value;
+        const data = { password: newPass };
+        await sendUpdate(data, "Passwort erfolgreich geändert!");
+    }
+
+    async function sendUpdate(data, successMsg) {
+        // Ohne ETag kein Update möglich
+        if(!currentETag) {
+            await fetchUserETag(); // Versuch nachzuladen
+            if(!currentETag) {
+                showMessage("Fehler: Verbindung zum Server instabil (ETag fehlt). Bitte neu laden.", "danger");
+                return;
+            }
+        }
+
+        try {
+            const res = await fetch(`${API_URL}/persons/${currentUser.uuid}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    // WICHTIG: ETag muss in Anführungszeichen gesendet werden
+                    'If-Match': `"${currentETag}"`
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                // Erfolg: ETag und Daten aktualisieren
+                const newEtag = res.headers.get("ETag");
+                if(newEtag) currentETag = newEtag.replace(/['"]+/g, '');
+
+                currentUser = await res.json();
+
+                showMessage(successMsg, "success");
+
+                // Anzeige aktualisieren
+                document.getElementById('userDisplay').textContent = `Hallo, ${currentUser.firstName}`;
+                document.getElementById('settingsNameDisplay').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+
+                // Felder säubern
+                document.getElementById('setNewPassword').value = "";
+            } else {
+                if(res.status === 409) {
+                    showMessage("Konflikt! Daten wurden zwischenzeitlich geändert. Seite wird aktualisiert...", "warning");
+                    setTimeout(() => fetchUserETag().then(openSettings), 2000);
+                } else {
+                    showMessage("Update fehlgeschlagen. Status: " + res.status, "danger");
+                }
+            }
+        } catch (err) { showMessage("Netzwerkfehler: " + err, "danger"); }
+    }
+
+    async function handleDeleteAccount() {
+        if(!confirm("Wirklich löschen? Das kann nicht rückgängig gemacht werden!")) return;
+
+        try {
+            const res = await fetch(`${API_URL}/persons/${currentUser.uuid}`, {
+                method: 'DELETE',
+                headers: {
+                    // Falls Backend Selbst-Löschung erlaubt via Header
+                    'X-Admin-Uuid': currentUser.uuid
+                }
+            });
+
+            if(res.ok) {
+                alert("Konto wurde gelöscht.");
+                logout();
+            } else {
+                showMessage("Löschen fehlgeschlagen.", "danger");
+            }
+        } catch(err) { showMessage("Fehler: " + err, "danger"); }
+    }
+
+    // --- DASHBOARD ---
+    async function loadFacilities() {
+        const res = await fetch(`${API_URL}/facilities`);
+        const facilities = await res.json();
+        const container = document.getElementById('facilityList');
+        container.innerHTML = '';
+        facilities.forEach(fac => {
+            container.innerHTML += `
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm custom-card cursor-pointer" onclick="openRoomDetail('${fac.uuid}', '${fac.name}')">
+                        <div class="card-body text-center">
+                            <i class="bi bi-building fs-1 text-primary mb-3"></i>
+                            <h5 class="card-title">${fac.name}</h5>
+                            <p class="text-muted">Klicken zum Buchen</p>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
 
     function openRoomDetail(uuid, name) {
         document.getElementById('detailRoomName').textContent = name;
@@ -237,60 +434,27 @@
         showView('view-room-detail');
     }
 
-    // HILFSFUNKTION: Browser-Zeit (2025-11-03T08:00) -> Java-Zeit (03.11.2025 08:00)
-    function formatToGermanTime(isoString) {
-        if (!isoString) return null;
-        const date = new Date(isoString);
-
-        const day = String(date.getDate()).padStart(2, '0');
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const year = date.getFullYear();
-        const hours = String(date.getHours()).padStart(2, '0');
-        const minutes = String(date.getMinutes()).padStart(2, '0');
-
-        return `${day}.${month}.${year} ${hours}:${minutes}`;
-    }
-
     async function handleReservation(e) {
         e.preventDefault();
-        if(!currentUser) return showMessage("Nicht eingeloggt!", "danger");
+        let start = document.getElementById('bookingStart').value;
+        let end = document.getElementById('bookingEnd').value;
+        if(start.length === 16) start += ":00";
+        if(end.length === 16) end += ":00";
 
-        // 1. Werte aus dem Kalender holen
-        const rawStart = document.getElementById('bookingStart').value;
-        const rawEnd = document.getElementById('bookingEnd').value;
+        const data = { start, end, facilityUuid: document.getElementById('bookingFacilityUuid').value, personUuid: currentUser.uuid };
 
-        // 2. Umwandeln
-        const formattedStart = formatToGermanTime(rawStart);
-        const formattedEnd = formatToGermanTime(rawEnd);
+        const res = await fetch(`${API_URL}/reservations`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
 
-        const data = {
-            start: formattedStart,
-            end: formattedEnd,
-            facilityUuid: document.getElementById('bookingFacilityUuid').value,
-            personUuid: currentUser.uuid
-        };
-
-        try {
-            const res = await fetch(`${API_URL}/reservations`, {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(data)
-            });
-
-            if(res.ok) {
-                const resultJson = await res.json();
-                showMessage(`Reservierung erfolgreich!`, "success");
-                e.target.reset();
-            } else {
-                const errJson = await res.json();
-                let errorMsg = "Ein Fehler ist aufgetreten.";
-                if (errJson.errorCode === "RESERVATION_CONFLICT") errorMsg = "Raum ist zu dieser Zeit schon belegt!";
-                if (errJson.errorCode === "RESERVATION_TIME_INVALID") errorMsg = "Endzeit muss nach Startzeit liegen!";
-
-                showMessage("Fehler: " + errorMsg, "danger");
-            }
-        } catch (err) {
-            showMessage("Verbindungsfehler: " + err, "danger");
+        if(res.ok) {
+            showMessage("Reservierung erfolgreich!", "success");
+            setTimeout(() => showView('view-dashboard'), 1500);
+        } else {
+            const err = await res.json().catch(()=>({}));
+            showMessage(err.errorCode === "RESERVATION_CONFLICT" ? "Raum belegt!" : "Fehler bei Reservierung", "danger");
         }
     }
 </script>

@@ -11,5 +11,6 @@ public record PersonUpdateDTO(
 
         @NotBlank
         @Size(min= 2,max = 50)
-        String lastName
+        String lastName,
+        String password
 ) {}

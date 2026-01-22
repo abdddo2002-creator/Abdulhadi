@@ -7,16 +7,26 @@ import de.unibremen.cs.swp.bokerfi.mapper.PersonUpdateMapper;
 import de.unibremen.cs.swp.bokerfi.model.Person;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
 import de.unibremen.cs.swp.bokerfi.service.base.BaseUpdateService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PersonUpdateService extends BaseUpdateService<Person, PersonUpdateDTO, PersonDTO, PersonRepository> {
 
+    private final PasswordEncoder passwordEncoder;
+
     public PersonUpdateService(PersonRepository repository,
-                               PersonUpdateMapper updateMapper, // Du brauchst einen Mapper für UpdateDTO -> Person
-                               PersonMapper responseMapper) {   // Und einen für Person -> PersonDTO
+                               PersonUpdateMapper updateMapper,
+                               PersonMapper responseMapper,
+                               PasswordEncoder passwordEncoder) {
         super(repository, updateMapper, responseMapper);
+        this.passwordEncoder = passwordEncoder;
     }
 
-    // applyUpdate() wird jetzt geerbt! Du musst hier nichts mehr schreiben.
+    @Override
+    protected void validate(Person entity, PersonUpdateDTO updateDto) {
+        if (updateDto.password() != null && !updateDto.password().isBlank()) {
+            entity.setPasswordHash(passwordEncoder.encode(updateDto.password()));
+        }
+    }
 }

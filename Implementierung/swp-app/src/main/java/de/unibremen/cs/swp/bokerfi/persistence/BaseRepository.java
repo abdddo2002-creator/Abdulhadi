@@ -13,5 +13,6 @@ public interface BaseRepository<E extends DBEntity> extends JpaRepository<E, Lon
     Optional<E> findByUuid(Long uuid);
 
     void deleteByUuid(Long uuid);
+    boolean existsByUuid(Long uuid);
 }
 
