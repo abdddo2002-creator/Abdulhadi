@@ -75,7 +75,14 @@
     </section>
 
     <section id="view-dashboard" class="view-section d-none">
-        <h3 class="mb-3 border-bottom pb-2">Räume</h3>
+
+        <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+            <h3 class="m-0">Räume</h3>
+            <button id="btnAddFacility" class="btn btn-success btn-sm d-none" onclick="openCreateFacility()">
+                <i class="bi bi-plus-lg"></i> Neuer Raum
+            </button>
+        </div>
+
         <div id="facilityList" class="row g-4 mb-5"></div>
 
         <h3 class="mb-3 border-bottom pb-2">Meine Reservierungen</h3>
@@ -178,6 +185,25 @@
     </section>
 </div>
 
+<div class="modal fade" id="createFacilityModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Neuen Raum anlegen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label>Name des Raums</label>
+                <input type="text" id="createFacilityName" class="form-control" placeholder="z.B. Seminarraum 101">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                <button class="btn btn-success" onclick="submitCreateFacility()">Erstellen</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade" id="editFacilityModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -200,7 +226,9 @@
             <div class="modal-header"><h5 class="modal-title">Benutzer bearbeiten</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
                 <input type="hidden" id="editUserUuid">
-                <input type="hidden" id="editUserETag"> <div class="mb-2"><label>Vorname</label><input type="text" id="editUserFirst" class="form-control"></div>
+                <input type="hidden" id="editUserETag">
+
+                <div class="mb-2"><label>Vorname</label><input type="text" id="editUserFirst" class="form-control"></div>
                 <div class="mb-2"><label>Nachname</label><input type="text" id="editUserLast" class="form-control"></div>
                 <div class="mb-2"><label>E-Mail</label><input type="email" id="editUserEmail" class="form-control"></div>
 
@@ -233,4 +261,4 @@
     }
 </script>
 </body>
-</html>>
+</html>
