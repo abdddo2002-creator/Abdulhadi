@@ -9,8 +9,8 @@ import org.mapstruct.ReportingPolicy;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface ReservationMapper extends DTOMapper<Reservation, ReservationDTO> {
 
-    // HIER ist der Fix aus der Übung (Image_8cb8a6.png):
-    // Wir holen die UUIDs aus den verknüpften Objekten.
+    // WICHTIG: Ohne diese Zeilen sind personUuid und facilityUuid im Frontend NULL!
+    // Und wenn sie null sind, filtert dein Frontend die Reservierung raus.
     @Override
     @Mapping(target = "personUuid", source = "person.uuid")
     @Mapping(target = "facilityUuid", source = "facility.uuid")
