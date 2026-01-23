@@ -12,5 +12,5 @@ public record PersonDTO(
         @JsonSerialize(using = ToStringSerializer.class)
         long uuid,
 
-        String role
+       String role
 ) {}

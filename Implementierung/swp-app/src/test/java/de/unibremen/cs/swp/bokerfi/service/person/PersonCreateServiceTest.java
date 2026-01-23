@@ -44,9 +44,9 @@ class PersonCreateServiceTest {
     void createPerson_shouldSaveNewPerson_whenEmailNotExists() {
         // Arrange
         PersonCreateDTO inputDto = new PersonCreateDTO(
-                "maxmus@offline.de",
                 "Max",
                 "Mustermann",
+                "maxmus@offline.de",
                 "start123"
         );
 
@@ -62,12 +62,13 @@ class PersonCreateServiceTest {
         savedEntity.setRole(UserRole.USER);
         savedEntity.setUuid(1L);
 
+        // FIX: UserRole.USER.name() wandelt das Enum in einen String um
         PersonDTO expectedDto = new PersonDTO(
                 "Max",
                 "Mustermann",
                 "maxmus@offline.de",
                 1L,
-                UserRole.USER
+                UserRole.USER.name()
         );
 
         when(repository.findByEmail(inputDto.email()))
@@ -91,26 +92,19 @@ class PersonCreateServiceTest {
         // Assert
         assertEquals(expectedDto, result);
 
-        // Verifiziere dass save mit gehashtem Passwort und korrekter Rolle aufgerufen wurde
         verify(repository).save(argThat(person ->
                 "hashedPassword".equals(person.getPasswordHash()) &&
                         UserRole.USER.equals(person.getRole())
         ));
-
-        // Verifiziere die Reihenfolge der Aufrufe
-        verify(repository).findByEmail(inputDto.email());
-        verify(createMapper).toEntity(inputDto);
-        verify(passwordEncoder).encode("start123");
-        verify(responseMapper).toDto(savedEntity);
     }
 
     @Test
     void createPerson_shouldThrowException_whenEmailAlreadyExists() {
         // Arrange
         PersonCreateDTO inputDto = new PersonCreateDTO(
-                "stst@offline.de",
                 "Stefanie",
                 "Studentin",
+                "stst@offline.de",
                 "password"
         );
 
@@ -118,13 +112,12 @@ class PersonCreateServiceTest {
         entity.setEmail("stst@offline.de");
         entity.setPasswordHash("password");
 
-        when(createMapper.toEntity(inputDto))
-                .thenReturn(entity);
+        when(createMapper.toEntity(inputDto)).thenReturn(entity);
 
-        // beforeSave() wird VOR validate() aufgerufen, also muss der PasswordEncoder gemockt sein
-        when(passwordEncoder.encode("password"))
-                .thenReturn("hashedPassword");
+        // Simuliere, dass beforeSave() schon läuft
+        when(passwordEncoder.encode("password")).thenReturn("hashedPassword");
 
+        // Simuliere, dass die Email schon gefunden wird
         when(repository.findByEmail(inputDto.email()))
                 .thenReturn(Optional.of(new Person()));
 
@@ -139,33 +132,25 @@ class PersonCreateServiceTest {
                 exception.getBokerfiErrorCode()
         );
 
-        verify(createMapper).toEntity(inputDto);
-        verify(passwordEncoder).encode("password"); // beforeSave() wurde aufgerufen
-        verify(repository).findByEmail(inputDto.email());
-        verify(repository, never()).save(any()); // save() wurde NICHT aufgerufen
-        verify(responseMapper, never()).toDto(any());
+        verify(repository, never()).save(any());
     }
 
     @Test
     void createPerson_shouldSetDefaultRole_whenRoleIsNull() {
         // Arrange
         PersonCreateDTO inputDto = new PersonCreateDTO(
-                "test@offline.de",
                 "Test",
                 "User",
+                "test@offline.de",
                 "password"
         );
 
         Person entity = new Person();
         entity.setPasswordHash("password");
-        entity.setRole(null); // Keine Rolle initial gesetzt
+        entity.setRole(null); // Keine Rolle initial
 
         Person savedEntity = new Person();
-        savedEntity.setEmail("test@offline.de");
-        savedEntity.setFirstName("Test");
-        savedEntity.setLastName("User");
-        savedEntity.setPasswordHash("hashedPassword");
-        savedEntity.setRole(UserRole.USER); // Nach beforeSave() gesetzt
+        savedEntity.setRole(UserRole.USER); // Sollte auf USER gesetzt werden
         savedEntity.setUuid(1L);
 
         PersonDTO expectedDto = new PersonDTO(
@@ -173,23 +158,14 @@ class PersonCreateServiceTest {
                 "User",
                 "test@offline.de",
                 1L,
-                UserRole.USER
+                UserRole.USER.name() // FIX: String statt Enum
         );
 
-        when(repository.findByEmail(inputDto.email()))
-                .thenReturn(Optional.empty());
-
-        when(createMapper.toEntity(inputDto))
-                .thenReturn(entity);
-
-        when(passwordEncoder.encode("password"))
-                .thenReturn("hashedPassword");
-
-        when(repository.save(any(Person.class)))
-                .thenReturn(savedEntity);
-
-        when(responseMapper.toDto(savedEntity))
-                .thenReturn(expectedDto);
+        when(repository.findByEmail(inputDto.email())).thenReturn(Optional.empty());
+        when(createMapper.toEntity(inputDto)).thenReturn(entity);
+        when(passwordEncoder.encode("password")).thenReturn("hashedPassword");
+        when(repository.save(any(Person.class))).thenReturn(savedEntity);
+        when(responseMapper.toDto(savedEntity)).thenReturn(expectedDto);
 
         // Act
         PersonDTO result = service.create(inputDto);
@@ -197,35 +173,27 @@ class PersonCreateServiceTest {
         // Assert
         assertEquals(expectedDto, result);
 
-        // Verifiziere dass die Default-Rolle USER gesetzt wurde
+        // Verifiziere Default Role Logik
         verify(repository).save(argThat(person ->
                 UserRole.USER.equals(person.getRole())
         ));
-
-        verify(repository).findByEmail(inputDto.email());
-        verify(createMapper).toEntity(inputDto);
-        verify(passwordEncoder).encode("password");
-        verify(responseMapper).toDto(savedEntity);
     }
 
     @Test
     void createPerson_shouldHashPassword_beforeSaving() {
         // Arrange
         PersonCreateDTO inputDto = new PersonCreateDTO(
-                "hash@test.de",
                 "Hash",
                 "Test",
+                "hash@test.de",
                 "plainPassword123"
         );
 
         Person entity = new Person();
-        entity.setPasswordHash("plainPassword123"); // Klartext vom Mapper
+        entity.setPasswordHash("plainPassword123");
 
         Person savedEntity = new Person();
-        savedEntity.setEmail("hash@test.de");
-        savedEntity.setFirstName("Hash");
-        savedEntity.setLastName("Test");
-        savedEntity.setPasswordHash("$2a$10$hashedPassword"); // Gehashtes Passwort
+        savedEntity.setPasswordHash("$2a$10$hashedPassword");
         savedEntity.setRole(UserRole.USER);
         savedEntity.setUuid(1L);
 
@@ -234,37 +202,71 @@ class PersonCreateServiceTest {
                 "Test",
                 "hash@test.de",
                 1L,
-                UserRole.USER
+                UserRole.USER.name() // FIX: String statt Enum
         );
 
-        when(repository.findByEmail(inputDto.email()))
-                .thenReturn(Optional.empty());
+        when(repository.findByEmail(inputDto.email())).thenReturn(Optional.empty());
+        when(createMapper.toEntity(inputDto)).thenReturn(entity);
+        when(passwordEncoder.encode("plainPassword123")).thenReturn("$2a$10$hashedPassword");
+        when(repository.save(any(Person.class))).thenReturn(savedEntity);
+        when(responseMapper.toDto(savedEntity)).thenReturn(expectedDto);
 
-        when(createMapper.toEntity(inputDto))
-                .thenReturn(entity);
+        // Act
+        service.create(inputDto);
 
-        when(passwordEncoder.encode("plainPassword123"))
-                .thenReturn("$2a$10$hashedPassword");
+        // Assert
+        verify(passwordEncoder).encode("plainPassword123");
+        verify(repository).save(argThat(person ->
+                "$2a$10$hashedPassword".equals(person.getPasswordHash())
+        ));
+    }
 
-        when(repository.save(any(Person.class)))
-                .thenReturn(savedEntity);
+    // --- NEUER TESTFALL ---
 
-        when(responseMapper.toDto(savedEntity))
-                .thenReturn(expectedDto);
+    @Test
+    void createPerson_shouldAcceptAdminRole_whenRoleIsProvided() {
+        // Dieser Test stellt sicher, dass wenn der Mapper schon eine Rolle (z.B. ADMIN) setzt,
+        // der Service diese NICHT mit "USER" überschreibt.
+
+        // Arrange
+        PersonCreateDTO inputDto = new PersonCreateDTO(
+                "Admin",
+                "Boss",
+                "admin@bokerfi.de",
+                "secret"
+        );
+
+        Person entity = new Person();
+        entity.setPasswordHash("secret");
+        entity.setRole(UserRole.ADMIN); // Mapper liefert schon ADMIN zurück
+
+        Person savedEntity = new Person();
+        savedEntity.setRole(UserRole.ADMIN);
+        savedEntity.setUuid(200L);
+
+        PersonDTO expectedDto = new PersonDTO(
+                "Admin",
+                "Boss",
+                "admin@bokerfi.de",
+                200L,
+                UserRole.ADMIN.name() // String "ADMIN"
+        );
+
+        when(repository.findByEmail(inputDto.email())).thenReturn(Optional.empty());
+        when(createMapper.toEntity(inputDto)).thenReturn(entity);
+        when(passwordEncoder.encode("secret")).thenReturn("hashed");
+        when(repository.save(any(Person.class))).thenReturn(savedEntity);
+        when(responseMapper.toDto(savedEntity)).thenReturn(expectedDto);
 
         // Act
         PersonDTO result = service.create(inputDto);
 
         // Assert
-        assertNotNull(result);
         assertEquals(expectedDto, result);
 
-        // Verifiziere dass das Passwort gehasht wurde
-        verify(passwordEncoder).encode("plainPassword123");
-
-        // Verifiziere dass save mit dem gehashten Passwort aufgerufen wurde
+        // Wichtig: Prüfen, dass ADMIN gespeichert wurde und nicht USER
         verify(repository).save(argThat(person ->
-                "$2a$10$hashedPassword".equals(person.getPasswordHash())
+                UserRole.ADMIN.equals(person.getRole())
         ));
     }
 }

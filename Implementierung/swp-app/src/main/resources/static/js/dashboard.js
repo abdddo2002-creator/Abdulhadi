@@ -1,12 +1,14 @@
 // --- ROLLEN LOGIK ---
 function renderDashboardByRole() {
     const user = getCurrentUser();
+    if (!user) return; // Sicherheitscheck
     const role = user.role;
 
     loadFacilities();
     loadMyReservations();
 
     const adminSection = document.getElementById('adminSection');
+    const userMgmtSection = document.getElementById('userManagementSection');
 
     if (role === 'ADMIN' || role === 'MANAGER') {
         adminSection.classList.remove('d-none');
@@ -16,10 +18,10 @@ function renderDashboardByRole() {
     }
 
     if (role === 'ADMIN') {
-        document.getElementById('userManagementSection').classList.remove('d-none');
+        userMgmtSection.classList.remove('d-none');
         loadAllUsers();
     } else {
-        document.getElementById('userManagementSection').classList.add('d-none');
+        userMgmtSection.classList.add('d-none');
     }
 }
 
@@ -119,19 +121,22 @@ async function loadAllUsers() {
     if(res.ok) {
         const users = await res.json();
         const tbody = document.getElementById('allUsersTable');
+
+        // GEÄNDERT: Übergebe jetzt auch die Email an openEditUser
         tbody.innerHTML = users.map(u => `
             <tr>
                 <td>${u.firstName} ${u.lastName}</td>
                 <td>${u.email}</td>
                 <td><span class="badge bg-secondary">${u.role}</span></td>
                 <td>
-                    <button class="btn btn-sm btn-outline-warning" onclick="openEditUser('${u.uuid}', '${u.firstName}', '${u.lastName}', '${u.role}')"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-warning" onclick="openEditUser('${u.uuid}', '${u.firstName}', '${u.lastName}', '${u.role}', '${u.email}')"><i class="bi bi-pencil"></i></button>
                     <button class="btn btn-sm btn-outline-danger" onclick="deleteUser('${u.uuid}')"><i class="bi bi-trash"></i></button>
                 </td>
             </tr>
         `).join('');
     }
 }
+
 
 // --- ACTION FUNCTIONS ---
 
@@ -182,30 +187,112 @@ async function deleteUser(uuid) {
     if(res.ok) loadAllUsers();
 }
 
-// 5. User bearbeiten
-function openEditUser(uuid, first, last, role) {
-    document.getElementById('editUserUuid').value = uuid;
-    document.getElementById('editUserFirst').value = first;
-    document.getElementById('editUserLast').value = last;
-    document.getElementById('editUserRole').value = role;
-    new bootstrap.Modal(document.getElementById('editUserModal')).show();
+// 5. User bearbeiten (ADMIN) - GEÄNDERT
+async function openEditUser(uuid, first, last, role, email) {
+    // 1. ETag holen (Versionierung)
+    const res = await apiFetch(`/persons/${uuid}`);
+    if(res.ok) {
+        const etag = res.headers.get("ETag").replace(/"/g, '');
+        document.getElementById('editUserETag').value = etag;
+
+        // 2. Felder füllen
+        document.getElementById('editUserUuid').value = uuid;
+        document.getElementById('editUserFirst').value = first;
+        document.getElementById('editUserLast').value = last;
+        document.getElementById('editUserEmail').value = email; // Email setzen
+        document.getElementById('editUserRole').value = role;
+
+        new bootstrap.Modal(document.getElementById('editUserModal')).show();
+    } else {
+        alert("Fehler beim Laden der Benutzerdaten (ETag).");
+    }
 }
+
 async function submitEditUser() {
     const uuid = document.getElementById('editUserUuid').value;
+    const etag = document.getElementById('editUserETag').value; // WICHTIG für Update
+
     const data = {
         firstName: document.getElementById('editUserFirst').value,
         lastName: document.getElementById('editUserLast').value,
-        role: document.getElementById('editUserRole').value,
-        email: "ignore@update.de" // Muss oft mitgesendet werden, wenn validation strict ist
+        email: document.getElementById('editUserEmail').value,
+        role: document.getElementById('editUserRole').value
     };
 
-    // Achtung: Backend braucht evtl. speziellen PATCH für Roles oder ignoriert es.
-    // Prüfe PersonUpdateService, ob er "role" übernimmt!
-    const res = await apiFetch(`/persons/${uuid}`, 'PATCH', data);
+    // Wir müssen den ETag als Header senden
+    const res = await apiFetch(`/persons/${uuid}`, 'PATCH', data, etag);
+
     if(res.ok) {
         loadAllUsers();
         document.querySelector('#editUserModal .btn-close').click();
     } else {
-        alert("Fehler beim User Update");
+        alert("Fehler beim Update (E-Mail vergeben oder Versionskonflikt).");
+    }
+}
+
+// --- NEU: SETTINGS & EIGENES PROFIL ---
+
+// ETag des aktuell eingeloggten Users
+let currentUserETag = "";
+
+function openSettings() {
+    const u = getCurrentUser();
+    // Vor dem Öffnen den ETag holen
+    apiFetch(`/persons/${u.uuid}`).then(res => {
+        if(res.ok) {
+            currentUserETag = res.headers.get("ETag").replace(/"/g, '');
+            document.getElementById('setFirst').value = u.firstName;
+            document.getElementById('setLast').value = u.lastName;
+            document.getElementById('setEmail').value = u.email;
+            document.getElementById('setNewPassword').value = ""; // Leer lassen
+            showView('view-settings');
+        } else {
+            alert("Konnte Profildaten nicht laden.");
+        }
+    });
+}
+
+async function handleUpdateProfile(e) {
+    e.preventDefault();
+    const u = getCurrentUser();
+
+    const data = {
+        firstName: document.getElementById('setFirst').value,
+        lastName: document.getElementById('setLast').value,
+        email: document.getElementById('setEmail').value,
+        // Passwort nur senden, wenn ausgefüllt
+        password: document.getElementById('setNewPassword').value || undefined
+    };
+
+    const res = await apiFetch(`/persons/${u.uuid}`, 'PATCH', data, currentUserETag);
+
+    if(res.ok) {
+        alert("Profil erfolgreich gespeichert!");
+        if (data.password) {
+            alert("Passwort geändert. Bitte neu einloggen.");
+            logout();
+        } else {
+            // Wenn nur Name geändert wurde, könnten wir currentUser updaten,
+            // aber ein Reload oder Logout ist sicherer um Inkonsistenzen zu vermeiden.
+            // Der Einfachheit halber:
+            location.reload();
+        }
+    } else {
+        alert("Fehler beim Speichern (E-Mail bereits vergeben?).");
+    }
+}
+
+async function handleDeleteAccount() {
+    if(!confirm("Bist du GANZ sicher? Dein Account und alle Reservierungen werden gelöscht!")) return;
+
+    const u = getCurrentUser();
+    const res = await apiFetch(`/persons/${u.uuid}`, 'DELETE');
+
+    if(res.ok) {
+        alert("Account gelöscht. Auf Wiedersehen!");
+        logout();
+    } else {
+        // Hier greift der Backend-Schutz (Letzter Admin)
+        alert("Konnte Account nicht löschen. Bist du der letzte Admin?");
     }
 }

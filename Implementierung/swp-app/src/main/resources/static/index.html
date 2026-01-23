@@ -19,7 +19,10 @@
     <div class="container">
         <span class="navbar-brand fw-bold cursor-pointer" onclick="showView('view-dashboard')">Bokerfi</span>
         <div class="d-flex align-items-center gap-3">
-            <span class="fw-bold" id="userDisplay"></span>
+            <span class="fw-bold cursor-pointer" id="userDisplay" onclick="openSettings()" title="Profil bearbeiten"></span>
+            <button class="btn btn-outline-secondary btn-sm" onclick="openSettings()">
+                <i class="bi bi-gear-fill"></i>
+            </button>
             <button class="btn btn-outline-danger btn-sm" onclick="logout()">
                 <i class="bi bi-box-arrow-right"></i>
             </button>
@@ -140,15 +143,37 @@
 
     <section id="view-settings" class="view-section d-none">
         <h2 class="mb-4">Einstellungen</h2>
-        <div class="card p-4">
-            <form onsubmit="handleUpdateProfile(event)">
-                <div class="mb-3"><label>Vorname</label><input type="text" id="setFirst" class="form-control"></div>
-                <div class="mb-3"><label>Nachname</label><input type="text" id="setLast" class="form-control"></div>
-                <div class="mb-3"><label>E-Mail</label><input type="email" id="setEmail" class="form-control"></div>
-                <button type="submit" class="btn btn-primary">Speichern</button>
-            </form>
-            <hr>
-            <button class="btn btn-outline-danger" onclick="handleDeleteAccount()">Account löschen</button>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card p-4 h-100">
+                    <h4 class="mb-3">Profil bearbeiten</h4>
+                    <form onsubmit="handleUpdateProfile(event)">
+                        <div class="mb-3"><label>Vorname</label><input type="text" id="setFirst" class="form-control" required></div>
+                        <div class="mb-3"><label>Nachname</label><input type="text" id="setLast" class="form-control" required></div>
+                        <div class="mb-3"><label>E-Mail</label><input type="email" id="setEmail" class="form-control" required></div>
+
+                        <hr class="my-4">
+                        <h5 class="text-muted">Sicherheit</h5>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Neues Passwort (leer lassen zum Behalten)</label>
+                            <input type="password" id="setNewPassword" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Änderungen speichern</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 border-danger h-100">
+                    <h4 class="text-danger">Gefahrenzone</h4>
+                    <p>Hier kannst du deinen Account unwiderruflich löschen. Alle deine zukünftigen Reservierungen werden storniert.</p>
+                    <div class="mt-auto">
+                        <button class="btn btn-outline-danger w-100" onclick="handleDeleteAccount()">Account unwiderruflich löschen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-3">
+            <button class="btn btn-link text-secondary" onclick="showView('view-dashboard')">Zurück zum Dashboard</button>
         </div>
     </section>
 </div>
@@ -175,8 +200,10 @@
             <div class="modal-header"><h5 class="modal-title">Benutzer bearbeiten</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
                 <input type="hidden" id="editUserUuid">
-                <div class="mb-2"><label>Vorname</label><input type="text" id="editUserFirst" class="form-control"></div>
+                <input type="hidden" id="editUserETag"> <div class="mb-2"><label>Vorname</label><input type="text" id="editUserFirst" class="form-control"></div>
                 <div class="mb-2"><label>Nachname</label><input type="text" id="editUserLast" class="form-control"></div>
+                <div class="mb-2"><label>E-Mail</label><input type="email" id="editUserEmail" class="form-control"></div>
+
                 <div class="mb-2"><label>Rolle</label>
                     <select id="editUserRole" class="form-select">
                         <option value="USER">USER</option>
@@ -206,4 +233,4 @@
     }
 </script>
 </body>
-</html>
+</html>>
