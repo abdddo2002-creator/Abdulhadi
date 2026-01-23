@@ -15,6 +15,7 @@ import java.util.List;
 
 @RestController
 @Slf4j
+// HIER KEIN @CrossOrigin MEHR! (Das macht jetzt die SecurityConfig zentral)
 public class PersonController {
 
     private final PersonService personService;

@@ -1,5 +1,16 @@
 package de.unibremen.cs.swp.bokerfi.dto;
 
-import de.unibremen.cs.swp.bokerfi.model.UserRole;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 
-public record PersonDTO(String firstName, String lastName, String email, long uuid, UserRole role) {}
+public record PersonDTO(
+        String firstName,
+        String lastName,
+        String email,
+
+        // WICHTIG: Auch hier als String senden
+        @JsonSerialize(using = ToStringSerializer.class)
+        long uuid,
+
+        String role
+) {}

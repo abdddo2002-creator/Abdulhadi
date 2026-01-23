@@ -2,12 +2,15 @@ package de.unibremen.cs.swp.bokerfi.config;
 
 import de.unibremen.cs.swp.bokerfi.dto.FacilityCreateDTO;
 import de.unibremen.cs.swp.bokerfi.dto.PersonCreateDTO;
+import de.unibremen.cs.swp.bokerfi.model.Facility;
 import de.unibremen.cs.swp.bokerfi.persistence.FacilityRepository;
 import de.unibremen.cs.swp.bokerfi.persistence.PersonRepository;
 import de.unibremen.cs.swp.bokerfi.service.FacilityCreateService;
 import de.unibremen.cs.swp.bokerfi.service.PersonCreateService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 @Component
 public class DataInitializer implements CommandLineRunner {
@@ -45,11 +48,21 @@ public class DataInitializer implements CommandLineRunner {
             System.out.println("Erika wurde angelegt.");
         }
 
-        // 3. Raum erstellen (nur wenn DB leer ist)
+        // 3. Raum erstellen (MIT STATISCHER ID!)
         if (facilityRepository.count() == 0) {
+            // Erst normal anlegen
             FacilityCreateDTO mzh = new FacilityCreateDTO("MZH 1380");
             facilityCreateService.create(mzh);
-            System.out.println("Raum wurde angelegt.");
+
+            // JETZT DER TRICK: Wir holen den Raum und erzwingen die ID 1
+            // Das löst alle JavaScript-Probleme, da "1" nicht gerundet wird.
+            List<Facility> facilities = facilityRepository.findAll();
+            if (!facilities.isEmpty()) {
+                Facility room = facilities.get(0);
+                room.setUuid(1L); // Statische ID: 1
+                facilityRepository.save(room);
+                System.out.println("Raum wurde angelegt und ID auf 1 gesetzt.");
+            }
         }
     }
 }

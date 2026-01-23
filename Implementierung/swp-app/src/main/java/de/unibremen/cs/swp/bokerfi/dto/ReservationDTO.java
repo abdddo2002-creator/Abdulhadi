@@ -4,8 +4,8 @@ import java.time.LocalDateTime;
 
 public record ReservationDTO(
         Long uuid,
-        LocalDateTime start,
-        LocalDateTime end,
+        String start,
+        String end,
         Long personUuid,     
         Long facilityUuid
 ) {}
