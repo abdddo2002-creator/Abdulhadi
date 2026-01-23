@@ -33,4 +33,11 @@ public class ReservationController {
         ReservationDTO saved = reservationCreateService.create(dto);
         return ResponseEntity.created(URI.create("/api/reservations/" + saved.uuid())).body(saved);
     }
+    //Löschen (Stornieren)
+        @DeleteMapping("/{uuid}")
+        public ResponseEntity<Void> deleteReservation(@PathVariable Long uuid) {
+            // Hier könnte man noch prüfen, ob der User berechtigt ist (lassen wir für Prototyp weg)
+            reservationService.delete(uuid);
+           return ResponseEntity.noContent().build();
+      }
 }

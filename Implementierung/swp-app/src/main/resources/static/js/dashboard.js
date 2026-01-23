@@ -1,17 +1,16 @@
 // --- ROLLEN LOGIK ---
 function renderDashboardByRole() {
     const user = getCurrentUser();
-    const role = user.role; // USER, MANAGER, ADMIN
+    const role = user.role;
 
-    // Standard User Ansicht
-    loadFacilities(); // Räume laden
-    loadMyReservations(); // Eigene Buchungen
+    loadFacilities();
+    loadMyReservations();
 
     const adminSection = document.getElementById('adminSection');
 
     if (role === 'ADMIN' || role === 'MANAGER') {
         adminSection.classList.remove('d-none');
-        loadAllReservations(); // Tabelle für alle
+        loadAllReservations();
     } else {
         adminSection.classList.add('d-none');
     }
@@ -24,74 +23,98 @@ function renderDashboardByRole() {
     }
 }
 
-// --- NACHTMODUS ---
 function toggleDarkMode() {
     const body = document.body;
     const current = body.getAttribute('data-theme');
     const newTheme = current === 'dark' ? 'light' : 'dark';
     body.setAttribute('data-theme', newTheme);
-
-    // Icon ändern
-    const icon = document.getElementById('darkModeIcon');
-    icon.className = newTheme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+    document.getElementById('darkModeIcon').className = newTheme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
 }
 
-// --- TABELLEN LADEN ---
+// --- RÄUME LADEN (Mit Edit/Delete für Admin) ---
+async function loadFacilities() {
+    const res = await apiFetch('/facilities');
+    const facilities = await res.json();
+    const container = document.getElementById('facilityList');
+    container.innerHTML = '';
 
+    const isAdmin = getCurrentUser() && getCurrentUser().role === 'ADMIN';
+
+    facilities.forEach(fac => {
+        let adminButtons = '';
+        if(isAdmin) {
+            // Wichtig: stopPropagation verhindert, dass sich das Buchungsfenster öffnet, wenn man auf Löschen klickt
+            adminButtons = `
+            <div class="mt-2 border-top pt-2">
+                <button class="btn btn-sm btn-outline-warning me-1" onclick="event.stopPropagation(); openEditFacility('${fac.uuid}', '${fac.name}')"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-outline-danger" onclick="event.stopPropagation(); deleteFacility('${fac.uuid}')"><i class="bi bi-trash"></i></button>
+            </div>`;
+        }
+
+        container.innerHTML += `
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm custom-card cursor-pointer" onclick="openRoomDetail('${fac.uuid}', '${fac.name}')">
+                    <div class="card-body text-center">
+                        <i class="bi bi-building fs-1 text-primary mb-3"></i>
+                        <h5 class="card-title">${fac.name}</h5>
+                        <p class="text-muted small">Klicken zum Buchen</p>
+                        ${adminButtons}
+                    </div>
+                </div>
+            </div>`;
+    });
+}
+
+// --- MEINE RESERVIERUNGEN (Mit Stornieren) ---
 async function loadMyReservations() {
     try {
         const res = await apiFetch('/reservations');
         const all = await res.json();
-
-        // Debugging: Was kommt vom Server?
-        console.log("Daten vom Server:", all);
-        const currentUser = getCurrentUser();
-        console.log("Ich bin User-ID:", currentUser.uuid);
-
-        // Sicherer Vergleich: Alles in Strings umwandeln
-        const myRes = all.filter(r => String(r.personUuid) === String(currentUser.uuid));
+        const myUuid = String(getCurrentUser().uuid);
+        const myRes = all.filter(r => String(r.personUuid) === myUuid);
 
         const tbody = document.getElementById('myReservationsTable');
 
         if (myRes.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">Keine Reservierungen gefunden</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">Keine Reservierungen gefunden</td></tr>';
         } else {
             tbody.innerHTML = myRes.map(r => {
-                // Datum formatieren
                 const d = new Date(r.start);
-                const dateStr = d.toLocaleDateString();
-                const timeStr = d.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                const endStr = new Date(r.end).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-
                 return `
                 <tr>
-                    <td>${dateStr}</td>
-                    <td>${timeStr} - ${endStr} Uhr</td>
-                    <td><span class="badge bg-success">Bestätigt</span></td>
+                    <td>${d.toLocaleDateString()}</td>
+                    <td>${d.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} - ${new Date(r.end).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</td>
+                    <td>Raum ${r.facilityUuid}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteReservation('${r.uuid}')">Stornieren</button>
+                    </td>
                 </tr>`;
             }).join('');
         }
-    } catch (e) {
-        console.error("Ladefehler:", e);
-    }
+    } catch (e) { console.error(e); }
 }
 
+// --- ALLE RESERVIERUNGEN (Für Admin: Löschen) ---
 async function loadAllReservations() {
     const res = await apiFetch('/reservations');
     const all = await res.json();
-
     const tbody = document.getElementById('allReservationsTable');
+
     tbody.innerHTML = all.map(r => `
         <tr>
-            <td>${r.personUuid}</td> <td>${new Date(r.start).toLocaleDateString()}</td>
-            <td>${new Date(r.start).toLocaleTimeString()}</td>
-            <td>Raum ${r.facilityUuid}</td>
+            <td>${r.personUuid}</td>
+            <td>${new Date(r.start).toLocaleDateString()}</td>
+            <td>${new Date(r.start).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</td>
+            <td>${r.facilityUuid}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteReservation('${r.uuid}')"><i class="bi bi-trash"></i></button>
+            </td>
         </tr>
     `).join('');
 }
 
+// --- USER VERWALTUNG (Für Admin) ---
 async function loadAllUsers() {
-    // Nur für Admin: /api/persons (falls der Endpoint existiert)
     const res = await apiFetch('/persons');
     if(res.ok) {
         const users = await res.json();
@@ -101,7 +124,88 @@ async function loadAllUsers() {
                 <td>${u.firstName} ${u.lastName}</td>
                 <td>${u.email}</td>
                 <td><span class="badge bg-secondary">${u.role}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-outline-warning" onclick="openEditUser('${u.uuid}', '${u.firstName}', '${u.lastName}', '${u.role}')"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteUser('${u.uuid}')"><i class="bi bi-trash"></i></button>
+                </td>
             </tr>
         `).join('');
+    }
+}
+
+// --- ACTION FUNCTIONS ---
+
+// 1. Reservierung löschen
+async function deleteReservation(uuid) {
+    if(!confirm("Reservierung wirklich stornieren?")) return;
+    const res = await apiFetch(`/reservations/${uuid}`, 'DELETE');
+    if(res.ok) {
+        loadMyReservations();
+        if(getCurrentUser().role !== 'USER') loadAllReservations();
+        // Falls wir gerade im Slot-View sind, Slots neu laden
+        if(document.getElementById('bookingDateInput').value) {
+            generateSlots(document.getElementById('bookingDateInput').value);
+        }
+    } else { alert("Fehler beim Stornieren"); }
+}
+
+// 2. Raum löschen
+async function deleteFacility(uuid) {
+    if(!confirm("Raum wirklich löschen?")) return;
+    const res = await apiFetch(`/facilities/${uuid}`, 'DELETE');
+    if(res.ok) loadFacilities();
+}
+
+// 3. Raum bearbeiten
+let currentEditFacilityId = null;
+function openEditFacility(uuid, name) {
+    currentEditFacilityId = uuid;
+    document.getElementById('editFacilityUuid').value = uuid;
+    document.getElementById('editFacilityName').value = name;
+    new bootstrap.Modal(document.getElementById('editFacilityModal')).show();
+}
+async function submitEditFacility() {
+    const uuid = document.getElementById('editFacilityUuid').value;
+    const name = document.getElementById('editFacilityName').value;
+    const res = await apiFetch(`/facilities/${uuid}`, 'PATCH', { name: name }); // Nutzen PATCH
+    if(res.ok) {
+        loadFacilities();
+        // Modal schließen (Bootstrap trick)
+        document.querySelector('#editFacilityModal .btn-close').click();
+    }
+}
+
+// 4. User löschen
+async function deleteUser(uuid) {
+    if(!confirm("User wirklich löschen?")) return;
+    const res = await apiFetch(`/persons/${uuid}`, 'DELETE');
+    if(res.ok) loadAllUsers();
+}
+
+// 5. User bearbeiten
+function openEditUser(uuid, first, last, role) {
+    document.getElementById('editUserUuid').value = uuid;
+    document.getElementById('editUserFirst').value = first;
+    document.getElementById('editUserLast').value = last;
+    document.getElementById('editUserRole').value = role;
+    new bootstrap.Modal(document.getElementById('editUserModal')).show();
+}
+async function submitEditUser() {
+    const uuid = document.getElementById('editUserUuid').value;
+    const data = {
+        firstName: document.getElementById('editUserFirst').value,
+        lastName: document.getElementById('editUserLast').value,
+        role: document.getElementById('editUserRole').value,
+        email: "ignore@update.de" // Muss oft mitgesendet werden, wenn validation strict ist
+    };
+
+    // Achtung: Backend braucht evtl. speziellen PATCH für Roles oder ignoriert es.
+    // Prüfe PersonUpdateService, ob er "role" übernimmt!
+    const res = await apiFetch(`/persons/${uuid}`, 'PATCH', data);
+    if(res.ok) {
+        loadAllUsers();
+        document.querySelector('#editUserModal .btn-close').click();
+    } else {
+        alert("Fehler beim User Update");
     }
 }

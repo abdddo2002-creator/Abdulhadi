@@ -6,6 +6,7 @@ import de.unibremen.cs.swp.bokerfi.model.DBEntity;
 import de.unibremen.cs.swp.bokerfi.persistence.BaseRepository;
 import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
 import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
+import jakarta.transaction.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -36,5 +37,15 @@ public abstract class BaseService<E extends DBEntity, DTO, REP extends BaseRepos
             // Wir verpacken DTO + Version
             return new VersionedDTO<>(dto, optionalEntity.get().getVersion());
         }
+    }
+
+    @Transactional
+    public void delete(long uuid) {
+        final Optional<E> optionalEntity = repository.findByUuid(uuid);
+        if (optionalEntity.isEmpty()) {
+            // Wenn es schon weg ist, ist es auch okay (oder Fehler werfen, je nach Geschmack)
+            return;
+        }
+        repository.delete(optionalEntity.get());
     }
 }

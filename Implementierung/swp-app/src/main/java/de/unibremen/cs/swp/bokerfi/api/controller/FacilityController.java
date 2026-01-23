@@ -1,28 +1,50 @@
 package de.unibremen.cs.swp.bokerfi.api.controller;
 
+import de.unibremen.cs.swp.bokerfi.dto.FacilityCreateDTO;
+import de.unibremen.cs.swp.bokerfi.dto.FacilityDTO;
+import de.unibremen.cs.swp.bokerfi.service.FacilityCreateService;
+import de.unibremen.cs.swp.bokerfi.service.FacilityService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-import de.unibremen.cs.swp.bokerfi.model.Facility;
-import de.unibremen.cs.swp.bokerfi.persistence.FacilityRepository;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
+import java.net.URI;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/facilities")
-@CrossOrigin(origins = "*") // WICHTIG für das Frontend
 public class FacilityController {
 
-    private final FacilityRepository facilityRepository;
+    // WICHTIG: Hier müssen die Services stehen, NICHT das Repository!
+    private final FacilityService facilityService;
+    private final FacilityCreateService facilityCreateService;
 
-    public FacilityController(FacilityRepository facilityRepository) {
-        this.facilityRepository = facilityRepository;
+    // Konstruktor Injection für die Services
+    public FacilityController(FacilityService facilityService, FacilityCreateService facilityCreateService) {
+        this.facilityService = facilityService;
+        this.facilityCreateService = facilityCreateService;
     }
 
     @GetMapping
-    public List<Facility> getAllFacilities() {
-        return facilityRepository.findAll();
+    public List<FacilityDTO> getFacilities() {
+        return facilityService.findAll();
+    }
+
+    @PostMapping
+    public ResponseEntity<FacilityDTO> createFacility(@Valid @RequestBody FacilityCreateDTO dto) {
+        FacilityDTO saved = facilityCreateService.create(dto);
+        return ResponseEntity.created(URI.create("/api/facilities/" + saved.uuid())).body(saved);
+    }
+
+    @DeleteMapping("/{uuid}")
+    public ResponseEntity<Void> deleteFacility(@PathVariable Long uuid) {
+        facilityService.delete(uuid); // Jetzt kennt BaseService diese Methode!
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{uuid}")
+    public ResponseEntity<FacilityDTO> updateFacility(@PathVariable Long uuid, @RequestBody FacilityCreateDTO dto) {
+        FacilityDTO updated = facilityService.update(uuid, dto);
+        return ResponseEntity.ok(updated);
     }
 }
