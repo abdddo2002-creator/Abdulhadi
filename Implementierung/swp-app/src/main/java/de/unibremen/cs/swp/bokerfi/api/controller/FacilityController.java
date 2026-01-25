@@ -40,8 +40,10 @@ public class FacilityController {
     }
 
     @DeleteMapping("/{uuid}")
-    public ResponseEntity<Void> deleteFacility(@PathVariable Long uuid) {
-        facilityDeleteService.delete(uuid); // Jetzt funktioniert das!
+    public ResponseEntity<Void> deleteFacility( @PathVariable Long uuid,
+                                                @RequestHeader(value = "X-User-Uuid", required = false) Long userUuid
+    ) {
+        facilityDeleteService.delete(uuid, userUuid);
         return ResponseEntity.noContent().build();
     }
 
