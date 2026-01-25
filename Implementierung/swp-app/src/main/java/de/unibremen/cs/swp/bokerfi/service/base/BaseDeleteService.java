@@ -17,23 +17,28 @@ public abstract class BaseDeleteService<E extends DBEntity, REP extends BaseRepo
     }
 
     @Transactional
-    public void delete(Long uuid) {
-        // 1. Suchen
-        E entity = repository.findByUuid(uuid)
-                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
+    public void delete(long uuid) {
+        System.out.println("BaseDeleteService: Versuche UUID zu löschen: " + uuid);
 
-        // 2. Spezial-Logik prüfen (Hook für Unterklassen)
+        final Optional<E> optionalEntity = repository.findByUuid(uuid);
+
+        if (optionalEntity.isEmpty()) {
+            System.err.println("BaseDeleteService: UUID nicht gefunden! " + uuid);
+            // WICHTIG: Fehler werfen, damit das Frontend weiß, dass es schiefging
+            throw new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST);
+        }
+
+        E entity = optionalEntity.get();
+
+        // Hook für Prüfungen vor dem Löschen (z.B. letzter Admin)
         preDelete(entity);
 
-        // 3. Löschen
         repository.delete(entity);
+        repository.flush(); // Erzwingt das sofortige Schreiben in die DB
+
+        System.out.println("BaseDeleteService: Erfolgreich gelöscht: " + uuid);
     }
 
-    /**
-     * Kann von Unterklassen überschrieben werden, um Prüfungen VOR dem Löschen durchzuführen.
-     * (z.B. "Darf dieser Admin gelöscht werden?")
-     */
-    protected void preDelete(E entity) {
-        // Standardmäßig nichts tun
-    }
+    // Kann überschrieben werden
+    protected void preDelete(E entity) {}
 }

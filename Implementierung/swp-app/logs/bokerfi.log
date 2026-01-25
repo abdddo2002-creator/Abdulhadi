@@ -1,26 +1,21 @@
-2026-01-23 04:15:51 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
-2026-01-23 04:15:51 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
-2026-01-23 04:15:51 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:15:51 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
-2026-01-23 04:15:51 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
-2026-01-23 04:15:57 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 21.0.9 with PID 31192 (C:\Users\abddo\Documents\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\Documents\Projekt\Implementierung\swp-app)
-2026-01-23 04:15:57 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 04:15:57 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 04:15:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 04:15:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 41 ms. Found 3 JPA repository interfaces.
-2026-01-23 04:15:57 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 04:15:57 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 04:15:57 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 04:15:58 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 04:15:58 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 867 ms
-2026-01-23 04:15:58 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 04:15:58 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 04:15:58 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 04:15:58 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 04:15:58 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 04:15:58 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@1c011855
-2026-01-23 04:15:58 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 04:15:58 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
+2026-01-25 11:00:50 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 23.0.1 with PID 1840 (C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app)
+2026-01-25 11:00:50 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
+2026-01-25 11:00:50 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
+2026-01-25 11:00:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-25 11:00:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 86 ms. Found 3 JPA repository interfaces.
+2026-01-25 11:00:52 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
+2026-01-25 11:00:52 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
+2026-01-25 11:00:52 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-01-25 11:00:52 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
+2026-01-25 11:00:52 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 1844 ms
+2026-01-25 11:00:52 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-25 11:00:52 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
+2026-01-25 11:00:52 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
+2026-01-25 11:00:53 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-25 11:00:53 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
+2026-01-25 11:00:53 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@37d3aa8c
+2026-01-25 11:00:53 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
+2026-01-25 11:00:53 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 12.1.2
@@ -28,821 +23,10 @@
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-01-23 04:15:59 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 04:15:59 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1d5' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 04:15:59 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=469) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1d5' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=469) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1d5' (errno: 194 "Tablespace is missing for a table")]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
-	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
-	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createForeignKeys(SchemaCreatorImpl.java:307)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:253)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
-	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=469) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1d5' (errno: 194 "Tablespace is missing for a table")
-	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
-	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
-	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
-	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234)
-	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158)
-	at org.mariadb.jdbc.Statement.executeInternal(Statement.java:1003)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:1132)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:471)
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
-	... 38 common frames omitted
-2026-01-23 04:15:59 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:15:59 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 04:15:59 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 04:16:00 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
-
-Using generated security password: cbd7c28f-95ef-4b9a-81a5-297a8738a0b3
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-01-23 04:16:00 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 04:16:00 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 04:16:00 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 3.599 seconds (process running for 4.431)
-2026-01-23 04:16:10 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 04:16:10 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 04:16:10 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 1 ms
-2026-01-23 04:16:47 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
-2026-01-23 04:16:47 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
-2026-01-23 04:16:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:16:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
-2026-01-23 04:16:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
-2026-01-23 04:16:50 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 21.0.9 with PID 8748 (C:\Users\abddo\Documents\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\Documents\Projekt\Implementierung\swp-app)
-2026-01-23 04:16:50 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 04:16:50 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 04:16:50 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 04:16:50 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 39 ms. Found 3 JPA repository interfaces.
-2026-01-23 04:16:51 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 04:16:51 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 04:16:51 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 04:16:51 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 04:16:51 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 810 ms
-2026-01-23 04:16:51 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 04:16:51 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 04:16:51 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 04:16:51 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 04:16:51 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 04:16:51 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@6591f8ea
-2026-01-23 04:16:51 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 04:16:51 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 12.1.2
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-01-23 04:16:52 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 04:16:52 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1df' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 04:16:52 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=479) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1df' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=479) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1df' (errno: 194 "Tablespace is missing for a table")]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
-	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
-	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createForeignKeys(SchemaCreatorImpl.java:307)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:253)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
-	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=479) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1df' (errno: 194 "Tablespace is missing for a table")
-	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
-	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
-	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
-	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234)
-	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158)
-	at org.mariadb.jdbc.Statement.executeInternal(Statement.java:1003)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:1132)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:471)
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
-	... 38 common frames omitted
-2026-01-23 04:16:52 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:16:52 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 04:16:52 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 04:16:52 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
-
-Using generated security password: 42b8ddd5-9070-4b7d-b502-751e9bc00f2f
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-01-23 04:16:52 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 04:16:53 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 04:16:53 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 3.293 seconds (process running for 3.651)
-2026-01-23 04:17:28 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
-2026-01-23 04:17:28 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
-2026-01-23 04:17:28 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:17:28 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
-2026-01-23 04:17:28 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
-2026-01-23 04:17:29 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 21.0.9 with PID 8028 (C:\Users\abddo\Documents\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\Documents\Projekt\Implementierung\swp-app)
-2026-01-23 04:17:29 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 04:17:29 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 04:17:29 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 04:17:30 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 36 ms. Found 3 JPA repository interfaces.
-2026-01-23 04:17:30 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 04:17:30 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 04:17:30 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 04:17:30 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 04:17:30 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 741 ms
-2026-01-23 04:17:30 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 04:17:30 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 04:17:30 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 04:17:30 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 04:17:30 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 04:17:30 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@56478522
-2026-01-23 04:17:30 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 04:17:30 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 12.1.2
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-01-23 04:17:31 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 04:17:31 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1e9' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 04:17:31 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=489) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1e9' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=489) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1e9' (errno: 194 "Tablespace is missing for a table")]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
-	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
-	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createForeignKeys(SchemaCreatorImpl.java:307)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:253)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
-	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=489) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1e9' (errno: 194 "Tablespace is missing for a table")
-	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
-	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
-	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
-	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234)
-	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158)
-	at org.mariadb.jdbc.Statement.executeInternal(Statement.java:1003)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:1132)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:471)
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
-	... 38 common frames omitted
-2026-01-23 04:17:31 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:17:32 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 04:17:32 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 04:17:32 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
-
-Using generated security password: e4946deb-eb22-4259-9b65-b7544bf30c82
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-01-23 04:17:32 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 04:17:32 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 04:17:32 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 3.117 seconds (process running for 3.492)
-2026-01-23 04:17:37 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 04:17:37 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 04:17:37 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 0 ms
-2026-01-23 04:18:02 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
-2026-01-23 04:18:02 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
-2026-01-23 04:18:02 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:18:02 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
-2026-01-23 04:18:02 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
-2026-01-23 04:18:04 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 21.0.9 with PID 7992 (C:\Users\abddo\Documents\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\Documents\Projekt\Implementierung\swp-app)
-2026-01-23 04:18:04 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 04:18:04 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 04:18:04 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 04:18:04 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 35 ms. Found 3 JPA repository interfaces.
-2026-01-23 04:18:05 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 04:18:05 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 04:18:05 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 04:18:05 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 04:18:05 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 761 ms
-2026-01-23 04:18:05 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 04:18:05 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 04:18:05 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 04:18:05 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 04:18:05 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 04:18:05 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@6591f8ea
-2026-01-23 04:18:05 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 04:18:05 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 12.1.2
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-01-23 04:18:06 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 04:18:06 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1f3' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 04:18:06 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=499) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1f3' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=499) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1f3' (errno: 194 "Tablespace is missing for a table")]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
-	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
-	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createForeignKeys(SchemaCreatorImpl.java:307)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:253)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
-	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=499) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1f3' (errno: 194 "Tablespace is missing for a table")
-	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
-	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
-	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
-	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234)
-	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158)
-	at org.mariadb.jdbc.Statement.executeInternal(Statement.java:1003)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:1132)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:471)
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
-	... 38 common frames omitted
-2026-01-23 04:18:06 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:18:06 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 04:18:06 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 04:18:06 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
-
-Using generated security password: d42b245b-d206-4022-9ca4-ba2f9cdbdf78
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-01-23 04:18:06 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 04:18:07 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 04:18:07 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 3.231 seconds (process running for 3.653)
-2026-01-23 04:18:12 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 04:18:12 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 04:18:12 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 1 ms
-2026-01-23 04:41:31 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
-2026-01-23 04:41:31 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
-2026-01-23 04:41:31 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:41:31 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
-2026-01-23 04:41:31 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
-2026-01-23 04:41:33 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 21.0.9 with PID 12088 (C:\Users\abddo\Documents\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\Documents\Projekt\Implementierung\swp-app)
-2026-01-23 04:41:33 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 04:41:33 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 04:41:33 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 04:41:33 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 39 ms. Found 3 JPA repository interfaces.
-2026-01-23 04:41:34 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 04:41:34 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 04:41:34 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 04:41:34 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 04:41:34 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 795 ms
-2026-01-23 04:41:34 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 04:41:34 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 04:41:34 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 04:41:34 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 04:41:34 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 04:41:34 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@334b392d
-2026-01-23 04:41:34 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 04:41:34 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 12.1.2
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-01-23 04:41:35 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 04:41:35 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1ff' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 04:41:35 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=511) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1ff' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=511) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1ff' (errno: 194 "Tablespace is missing for a table")]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
-	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
-	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createForeignKeys(SchemaCreatorImpl.java:307)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:253)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
-	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=511) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-1ff' (errno: 194 "Tablespace is missing for a table")
-	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
-	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
-	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
-	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234)
-	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158)
-	at org.mariadb.jdbc.Statement.executeInternal(Statement.java:1003)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:1132)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:471)
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
-	... 38 common frames omitted
-2026-01-23 04:41:35 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 04:41:35 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 04:41:35 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 04:41:35 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
-
-Using generated security password: e997206c-363b-49c9-a577-7f3b168fc8b5
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-01-23 04:41:35 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 04:41:36 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 04:41:36 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 3.288 seconds (process running for 3.664)
-2026-01-23 04:41:42 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 04:41:42 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 04:41:42 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 1 ms
-2026-01-23 05:05:59 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
-2026-01-23 05:05:59 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
-2026-01-23 05:05:59 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 05:05:59 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
-2026-01-23 05:05:59 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
-2026-01-23 05:06:02 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 21.0.9 with PID 31688 (C:\Users\abddo\Documents\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\Documents\Projekt\Implementierung\swp-app)
-2026-01-23 05:06:02 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 05:06:02 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 05:06:03 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 05:06:03 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 35 ms. Found 3 JPA repository interfaces.
-2026-01-23 05:06:03 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 05:06:03 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 05:06:03 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 05:06:03 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 05:06:03 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 748 ms
-2026-01-23 05:06:03 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 05:06:03 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 05:06:03 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 05:06:04 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 05:06:04 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 05:06:04 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@37806be6
-2026-01-23 05:06:04 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 05:06:04 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 12.1.2
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-01-23 05:06:04 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 05:06:05 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-20b' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 05:06:05 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=523) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-20b' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=523) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-20b' (errno: 194 "Tablespace is missing for a table")]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
-	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
-	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createForeignKeys(SchemaCreatorImpl.java:307)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:253)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
-	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=523) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-20b' (errno: 194 "Tablespace is missing for a table")
-	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
-	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
-	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
-	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234)
-	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158)
-	at org.mariadb.jdbc.Statement.executeInternal(Statement.java:1003)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:1132)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:471)
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
-	... 38 common frames omitted
-2026-01-23 05:06:05 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 05:06:05 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 05:06:05 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 05:06:05 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
-
-Using generated security password: eec8c9bc-adec-4424-b88f-0b45e805ece2
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-01-23 05:06:05 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 05:06:05 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 05:06:05 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 3.171 seconds (process running for 3.528)
-2026-01-23 05:06:27 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 05:06:27 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 05:06:27 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 1 ms
-2026-01-23 15:06:28 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 21.0.9 with PID 30860 (C:\Users\abddo\Documents\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\Documents\Projekt\Implementierung\swp-app)
-2026-01-23 15:06:28 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 15:06:28 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 15:06:28 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 15:06:28 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 44 ms. Found 3 JPA repository interfaces.
-2026-01-23 15:06:29 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 15:06:29 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 15:06:29 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 15:06:29 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 15:06:29 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 972 ms
-2026-01-23 15:06:29 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 15:06:29 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 15:06:29 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 15:06:29 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 15:06:29 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 15:06:29 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@17003497
-2026-01-23 15:06:29 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 15:06:29 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 12.1.2
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-01-23 15:06:31 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 15:06:31 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-3' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 15:06:31 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=3) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-3' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=3) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-3' (errno: 194 "Tablespace is missing for a table")]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
-	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
-	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createForeignKeys(SchemaCreatorImpl.java:307)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:253)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
-	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=3) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-3' (errno: 194 "Tablespace is missing for a table")
-	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
-	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
-	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
-	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234)
-	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158)
-	at org.mariadb.jdbc.Statement.executeInternal(Statement.java:1003)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:1132)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:471)
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
-	... 38 common frames omitted
-2026-01-23 15:06:31 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 15:06:31 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 15:06:31 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 15:06:32 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
-
-Using generated security password: eaaf6fe8-ed9d-43a7-91c2-2f10f106f0a0
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-01-23 15:06:32 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 15:06:32 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 15:06:32 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 4.732 seconds (process running for 7.091)
-2026-01-23 15:17:00 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 15:17:00 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 15:17:00 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 0 ms
-2026-01-23 15:39:05 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
-2026-01-23 15:39:05 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
-2026-01-23 15:39:05 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 15:39:05 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
-2026-01-23 15:39:05 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
-2026-01-23 15:43:51 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 21.0.9 with PID 8932 (C:\Users\abddo\Documents\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\Documents\Projekt\Implementierung\swp-app)
-2026-01-23 15:43:51 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 15:43:51 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 15:43:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 15:43:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 37 ms. Found 3 JPA repository interfaces.
-2026-01-23 15:43:51 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 15:43:51 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 15:43:51 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 15:43:52 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 15:43:52 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 766 ms
-2026-01-23 15:43:52 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 15:43:52 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 15:43:52 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 15:43:52 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 15:43:52 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 15:43:52 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@23ec2bdc
-2026-01-23 15:43:52 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 15:43:52 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 12.1.2
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-01-23 15:43:53 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 15:43:53 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-17' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 15:43:53 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=23) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-17' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=23) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-17' (errno: 194 "Tablespace is missing for a table")]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
-	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
-	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createForeignKeys(SchemaCreatorImpl.java:307)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.createFromMetadata(SchemaCreatorImpl.java:253)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.performCreation(SchemaCreatorImpl.java:174)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:144)
-	at org.hibernate.tool.schema.internal.SchemaCreatorImpl.doCreation(SchemaCreatorImpl.java:120)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:250)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
-	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=23) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-17' (errno: 194 "Tablespace is missing for a table")
-	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
-	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
-	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
-	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315)
-	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234)
-	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158)
-	at org.mariadb.jdbc.Statement.executeInternal(Statement.java:1003)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:1132)
-	at org.mariadb.jdbc.Statement.execute(Statement.java:471)
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
-	... 38 common frames omitted
-2026-01-23 15:43:53 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 15:43:53 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 15:43:53 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 15:43:53 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
-
-Using generated security password: cf4ea03c-af84-49e3-8b33-104a950905f2
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-01-23 15:43:53 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 15:43:54 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 15:43:54 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 3.183 seconds (process running for 3.536)
-2026-01-23 15:44:11 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 15:44:11 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 15:44:11 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 1 ms
-2026-01-23 19:33:44 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 23.0.1 with PID 9924 (C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app)
-2026-01-23 19:33:44 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 19:33:44 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 19:33:44 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 19:33:44 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 49 ms. Found 3 JPA repository interfaces.
-2026-01-23 19:33:45 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 19:33:45 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 19:33:45 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 19:33:45 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 19:33:45 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 985 ms
-2026-01-23 19:33:45 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 19:33:45 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 19:33:45 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 19:33:45 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 19:33:45 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 19:33:45 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@3193e21d
-2026-01-23 19:33:45 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 19:33:45 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 12.1.2
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2026-01-23 19:33:46 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 19:33:46 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-5' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 19:33:46 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=5) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-5' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=5) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-5' (errno: 194 "Tablespace is missing for a table")]
+2026-01-25 11:00:54 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-25 11:00:55 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-84' (errno: 194 "Tablespace is missing for a table")
+2026-01-25 11:00:55 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=132) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-84' (errno: 194 "Tablespace is missing for a table")]
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=132) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-84' (errno: 194 "Tablespace is missing for a table")]
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
 	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
 	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
@@ -882,7 +66,7 @@ org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "a
 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
 	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=5) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-5' (errno: 194 "Tablespace is missing for a table")
+Caused by: java.sql.SQLException: (conn=132) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-84' (errno: 194 "Tablespace is missing for a table")
 	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
 	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
 	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
@@ -897,45 +81,44 @@ Caused by: java.sql.SQLException: (conn=5) Error on rename of './bokerfi/reserva
 	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
 	... 38 common frames omitted
-2026-01-23 19:33:46 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 19:33:47 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 19:33:47 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 19:33:47 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
+2026-01-25 11:00:55 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-25 11:00:55 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-25 11:00:56 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
+2026-01-25 11:00:56 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
 
-Using generated security password: 9b559f20-9f33-4a38-b8af-e7636e708bda
+Using generated security password: e00662d6-1eab-402e-9f3c-45ff77e842b0
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2026-01-23 19:33:47 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 19:33:53 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 19:33:53 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 9.244 seconds (process running for 9.808)
-2026-01-23 19:35:02 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 19:35:02 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 19:35:02 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 1 ms
-2026-01-23 19:37:44 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m28s263ms61µs).
-2026-01-23 20:11:58 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
-2026-01-23 20:11:58 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
-2026-01-23 20:11:58 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 20:11:58 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
-2026-01-23 20:11:58 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
-2026-01-23 20:12:02 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 23.0.1 with PID 8820 (C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app)
-2026-01-23 20:12:02 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
-2026-01-23 20:12:02 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
-2026-01-23 20:12:02 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-01-23 20:12:03 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 49 ms. Found 3 JPA repository interfaces.
-2026-01-23 20:12:03 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
-2026-01-23 20:12:03 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
-2026-01-23 20:12:03 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
-2026-01-23 20:12:03 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
-2026-01-23 20:12:03 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 978 ms
-2026-01-23 20:12:03 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-01-23 20:12:03 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
-2026-01-23 20:12:03 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
-2026-01-23 20:12:03 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-01-23 20:12:03 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
-2026-01-23 20:12:03 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@5b3755f4
-2026-01-23 20:12:03 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
-2026-01-23 20:12:03 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
+2026-01-25 11:00:56 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-01-25 11:01:01 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
+2026-01-25 11:01:01 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 12.045 seconds (process running for 12.938)
+2026-01-25 11:01:10 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-25 11:01:10 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
+2026-01-25 11:01:10 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 3 ms
+2026-01-25 11:13:14 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-25 11:13:14 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown- Graceful shutdown complete
+2026-01-25 11:13:14 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-25 11:13:14 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown initiated...
+2026-01-25 11:13:14 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Shutdown completed.
+2026-01-25 12:22:50 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Starting Bokerfi using Java 23.0.1 with PID 14772 (C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app\target\classes started by abddo in C:\Users\abddo\OneDrive\Documents\GitHub\Projekt\Implementierung\swp-app)
+2026-01-25 12:22:50 [main] DEBUG de.unibremen.cs.swp.bokerfi.Bokerfi- Running with Spring Boot v3.5.6, Spring v6.2.11
+2026-01-25 12:22:50 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- No active profile set, falling back to 1 default profile: "default"
+2026-01-25 12:22:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-25 12:22:51 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate- Finished Spring Data repository scanning in 80 ms. Found 3 JPA repository interfaces.
+2026-01-25 12:22:52 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat initialized with port 8080 (http)
+2026-01-25 12:22:52 [main] INFO  o.a.catalina.core.StandardService- Starting service [Tomcat]
+2026-01-25 12:22:52 [main] INFO  o.a.catalina.core.StandardEngine- Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-01-25 12:22:52 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring embedded WebApplicationContext
+2026-01-25 12:22:52 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext- Root WebApplicationContext: initialization completed in 1782 ms
+2026-01-25 12:22:52 [main] INFO  o.h.jpa.internal.util.LogHelper- HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-25 12:22:52 [main] INFO  org.hibernate.Version- HHH000412: Hibernate ORM core version 6.6.29.Final
+2026-01-25 12:22:52 [main] INFO  o.h.c.i.RegionFactoryInitiator- HHH000026: Second-level cache disabled
+2026-01-25 12:22:53 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo- No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-25 12:22:53 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Starting...
+2026-01-25 12:22:53 [main] INFO  com.zaxxer.hikari.pool.HikariPool- HikariPool-1 - Added connection org.mariadb.jdbc.Connection@3dfe59d7
+2026-01-25 12:22:53 [main] INFO  com.zaxxer.hikari.HikariDataSource- HikariPool-1 - Start completed.
+2026-01-25 12:22:53 [main] INFO  o.hibernate.orm.connections.pooling- HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 12.1.2
@@ -943,10 +126,10 @@ This generated password is for development use only. Your security configuration
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-01-23 20:12:04 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-01-23 20:12:04 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-19' (errno: 194 "Tablespace is missing for a table")
-2026-01-23 20:12:04 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=25) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-19' (errno: 194 "Tablespace is missing for a table")]
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=25) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-19' (errno: 194 "Tablespace is missing for a table")]
+2026-01-25 12:22:54 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-25 12:22:55 [main] WARN  o.m.jdbc.message.server.ErrorPacket- Error: 1025-HY000: Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-8e' (errno: 194 "Tablespace is missing for a table")
+2026-01-25 12:22:55 [main] WARN  o.h.t.s.i.ExceptionHandlerLoggedImpl- GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=142) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-8e' (errno: 194 "Tablespace is missing for a table")]
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists reservation add constraint FKif7cbbdjfxjdtu7dnqks3r8lt foreign key (person_id) references person (id)" via JDBC [(conn=142) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-8e' (errno: 194 "Tablespace is missing for a table")]
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
 	at org.hibernate.tool.schema.internal.Helper.applySqlString(Helper.java:233)
 	at org.hibernate.tool.schema.internal.Helper.applySqlStrings(Helper.java:217)
@@ -986,7 +169,7 @@ org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "a
 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
 	at de.unibremen.cs.swp.bokerfi.Bokerfi.main(Bokerfi.java:36)
-Caused by: java.sql.SQLException: (conn=25) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-19' (errno: 194 "Tablespace is missing for a table")
+Caused by: java.sql.SQLException: (conn=142) Error on rename of './bokerfi/reservation' to './bokerfi/#sql-backup-1-8e' (errno: 194 "Tablespace is missing for a table")
 	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:313)
 	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386)
 	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187)
@@ -1001,18 +184,18 @@ Caused by: java.sql.SQLException: (conn=25) Error on rename of './bokerfi/reserv
 	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
 	... 38 common frames omitted
-2026-01-23 20:12:04 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-01-23 20:12:05 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-01-23 20:12:05 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
-2026-01-23 20:12:05 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
+2026-01-25 12:22:55 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean- Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-25 12:22:55 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration- spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-25 12:22:55 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping- Adding welcome page: class path resource [static/index.html]
+2026-01-25 12:22:56 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration- 
 
-Using generated security password: 9aee443f-775c-4fbf-9d70-987b62237983
+Using generated security password: 6c9085e9-fb27-4102-86d6-e8df8b9522e6
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2026-01-23 20:12:05 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-01-23 20:12:10 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
-2026-01-23 20:12:10 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 8.817 seconds (process running for 9.289)
-2026-01-23 20:12:24 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-01-23 20:12:24 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
-2026-01-23 20:12:24 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 1 ms
+2026-01-25 12:22:56 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer- Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-01-25 12:23:02 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer- Tomcat started on port 8080 (http) with context path '/'
+2026-01-25 12:23:03 [main] INFO  de.unibremen.cs.swp.bokerfi.Bokerfi- Started Bokerfi in 13.505 seconds (process running for 14.539)
+2026-01-25 12:23:03 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]- Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-25 12:23:03 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Initializing Servlet 'dispatcherServlet'
+2026-01-25 12:23:03 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet- Completed initialization in 3 ms

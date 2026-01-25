@@ -41,7 +41,7 @@ public class FacilityController {
 
     @DeleteMapping("/{uuid}")
     public ResponseEntity<Void> deleteFacility(@PathVariable Long uuid) {
-        facilityService.delete(uuid); // Jetzt kennt BaseService diese Methode!
+        facilityDeleteService.delete(uuid); // Jetzt funktioniert das!
         return ResponseEntity.noContent().build();
     }
 

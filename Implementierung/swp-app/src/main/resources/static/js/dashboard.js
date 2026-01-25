@@ -165,17 +165,32 @@ async function loadAllUsers() {
 
 async function deleteReservation(uuid) {
     if(!confirm("Reservierung wirklich stornieren?")) return;
-    const res = await apiFetch(`/reservations/${uuid}`, 'DELETE');
-    if(res.ok) {
-        loadMyReservations();
-        const u = getCurrentUser();
-        if(u.role === 'ADMIN' || u.role === 'MANAGER') loadAllReservations();
 
-        if(document.getElementById('bookingDateInput').value) {
-            // Falls generateSlots verfügbar ist
-            if(typeof generateSlots === 'function') generateSlots(document.getElementById('bookingDateInput').value);
+    try {
+        const res = await apiFetch(`/reservations/${uuid}`, 'DELETE');
+
+        if (res.ok) { // 200-299 ist gut
+            console.log("Gelöscht.");
+            loadMyReservations();
+            const u = getCurrentUser();
+            if(u && (u.role === 'ADMIN' || u.role === 'MANAGER')) {
+                loadAllReservations();
+            }
+            // Slots neu laden
+            const dateInput = document.getElementById('bookingDateInput');
+            if(dateInput && dateInput.value && typeof generateSlots === 'function') {
+                generateSlots(dateInput.value);
+            }
+        } else {
+            // Fehler anzeigen
+            console.error("Löschen fehlgeschlagen", res.status);
+            alert("Fehler beim Löschen. Status: " + res.status);
         }
-    } else { alert("Fehler beim Stornieren (Backend Error?)."); }
+    } catch (e) {
+        console.error("Netzwerkfehler", e);
+        alert("Server nicht erreichbar.");
+    }
+
 }
 
 async function deleteFacility(uuid) {

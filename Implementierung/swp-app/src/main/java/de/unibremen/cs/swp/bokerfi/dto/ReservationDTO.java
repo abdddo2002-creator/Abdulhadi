@@ -1,12 +1,18 @@
 package de.unibremen.cs.swp.bokerfi.dto;
 
-import java.time.LocalDateTime;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 
 public record ReservationDTO(
+        @JsonSerialize(using = ToStringSerializer.class)
         Long uuid,
+
         String start,
         String end,
-        Long personUuid,     
+
+        @JsonSerialize(using = ToStringSerializer.class)
+        Long personUuid,
+
+        @JsonSerialize(using = ToStringSerializer.class)
         Long facilityUuid
 ) {}
-

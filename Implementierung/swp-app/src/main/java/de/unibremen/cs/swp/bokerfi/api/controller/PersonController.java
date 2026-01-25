@@ -74,7 +74,7 @@ public class PersonController {
     public ResponseEntity<Void> deletePerson(
             @PathVariable Long uuid,
             @RequestHeader(value = "X-Admin-Uuid", required = false) Long adminUuid) {
-        personDeleteService.deletePerson(uuid, adminUuid);
+        personDeleteService.delete(uuid, adminUuid);
         return ResponseEntity.noContent().build();
     }
 }
