@@ -16,9 +16,9 @@ public class PersonUpdateService extends BaseUpdateService<Person, PersonUpdateD
     private final PasswordEncoder passwordEncoder;
 
     public PersonUpdateService(PersonRepository repository,
-                               PersonUpdateMapper updateMapper,
-                               PersonMapper responseMapper,
-                               PasswordEncoder passwordEncoder) {
+            PersonUpdateMapper updateMapper,
+            PersonMapper responseMapper,
+            PasswordEncoder passwordEncoder) {
         super(repository, updateMapper, responseMapper);
         this.passwordEncoder = passwordEncoder;
     }
@@ -27,6 +27,12 @@ public class PersonUpdateService extends BaseUpdateService<Person, PersonUpdateD
     protected void validate(Person entity, PersonUpdateDTO updateDto) {
         if (updateDto.password() != null && !updateDto.password().isBlank()) {
             entity.setPasswordHash(passwordEncoder.encode(updateDto.password()));
+        }
+        if (updateDto.email() != null && !updateDto.email().equals(entity.getEmail())) {
+            if (repository.findByEmail(updateDto.email()).isPresent()) {
+                throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
+                        de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.EMAIL_ALREADY_EXISTS);
+            }
         }
     }
 }

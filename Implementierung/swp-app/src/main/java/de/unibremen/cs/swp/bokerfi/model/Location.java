@@ -13,4 +13,7 @@ public class Location extends DBEntity {
     private String name;
     @Column(nullable = false, unique = true)
     private String code;
+    public String getCode() {
+        return code;
+    }
 }

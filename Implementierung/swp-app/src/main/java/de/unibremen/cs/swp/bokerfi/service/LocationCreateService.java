@@ -26,5 +26,10 @@ public class LocationCreateService
                     de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.LOCATION_ALREADY_EXISTS);
         }
 
+        if (repository.existsByCode(createDto.code())) {
+            throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
+                    de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.LOCATION_ALREADY_EXISTS);
+        }
+
     }
 }

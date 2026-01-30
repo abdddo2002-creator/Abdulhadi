@@ -18,4 +18,14 @@ public class AssetTypeUpdateService
             AssetTypeMapper responseMapper) {
         super(repository, updateMapper, responseMapper);
     }
+
+    @Override
+    protected void validate(AssetType entity, AssetTypeUpdateDTO updateDto) {
+        if (updateDto.name() != null && !updateDto.name().equals(entity.getName())) {
+            if (repository.existsByName(updateDto.name())) {
+                throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
+                        de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.ASSET_TYPE_ALREADY_EXISTS);
+            }
+        }
+    }
 }

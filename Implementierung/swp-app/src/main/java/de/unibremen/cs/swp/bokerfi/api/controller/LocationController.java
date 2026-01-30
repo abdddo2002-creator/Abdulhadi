@@ -21,9 +21,9 @@ public class LocationController {
     private final LocationUpdateService locationUpdateService;
 
     public LocationController(LocationService locationService,
-                              LocationCreateService locationCreateService,
-                              LocationDeleteService locationDeleteService,
-                              LocationUpdateService locationUpdateService) {
+            LocationCreateService locationCreateService,
+            LocationDeleteService locationDeleteService,
+            LocationUpdateService locationUpdateService) {
         this.locationService = locationService;
         this.locationCreateService = locationCreateService;
         this.locationDeleteService = locationDeleteService;
@@ -48,24 +48,24 @@ public class LocationController {
         return ResponseEntity.created(location).body(saved);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<LocationDTO> getLocationById(@PathVariable Long id) {
-        VersionedDTO<LocationDTO> versionedDto = locationService.findById(id);
+    @GetMapping("/{uuid}")
+    public ResponseEntity<LocationDTO> getLocationById(@PathVariable Long uuid) {
+        VersionedDTO<LocationDTO> versionedDto = locationService.findByUuid(uuid);
         return ResponseEntity.ok()
                 .eTag("\"" + versionedDto.getVersion() + "\"")
                 .body(versionedDto.getDto());
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteLocation(@PathVariable Long id) {
-        locationDeleteService.delete(id);
+    @DeleteMapping("/{uuid}")
+    public ResponseEntity<Void> deleteLocation(@PathVariable Long uuid) {
+        locationDeleteService.delete(uuid);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/{id}")
     public ResponseEntity<LocationDTO> updateLocationPatch(@PathVariable Long id,
-                                                           @RequestBody @Valid LocationUpdateDTO dto,
-                                                           @RequestHeader(value = "If-Match", required = false) String ifMatch) {
+            @RequestBody @Valid LocationUpdateDTO dto,
+            @RequestHeader(value = "If-Match", required = false) String ifMatch) {
         VersionedDTO<LocationDTO> updated = locationUpdateService.applyUpdate(dto, id, ifMatch);
         return ResponseEntity.ok()
                 .eTag("\"" + updated.getVersion() + "\"")
@@ -74,8 +74,8 @@ public class LocationController {
 
     @PutMapping("/{id}")
     public ResponseEntity<LocationDTO> updateLocationPut(@PathVariable Long id,
-                                                         @RequestBody @Valid LocationUpdateDTO dto,
-                                                         @RequestHeader(value = "If-Match", required = false) String ifMatch) {
+            @RequestBody @Valid LocationUpdateDTO dto,
+            @RequestHeader(value = "If-Match", required = false) String ifMatch) {
         VersionedDTO<LocationDTO> updated = locationUpdateService.applyUpdate(dto, id, ifMatch);
         return ResponseEntity.ok()
                 .eTag("\"" + updated.getVersion() + "\"")

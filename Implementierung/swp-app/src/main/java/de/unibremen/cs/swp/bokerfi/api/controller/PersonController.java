@@ -25,9 +25,9 @@ public class PersonController {
     private final PersonDeleteService personDeleteService;
 
     public PersonController(PersonService personService,
-                            PersonCreateService personCreateService,
-                            PersonUpdateService personUpdateService,
-                            PersonDeleteService personDeleteService) {
+            PersonCreateService personCreateService,
+            PersonUpdateService personUpdateService,
+            PersonDeleteService personDeleteService) {
         this.personService = personService;
         this.personCreateService = personCreateService;
         this.personUpdateService = personUpdateService;
@@ -52,65 +52,65 @@ public class PersonController {
         return ResponseEntity.created(location).body(savedDto);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<PersonDTO> getPerson(@PathVariable("id") Long id) {
-        VersionedDTO<PersonDTO> versionedDto = personService.findById(id);
+    @GetMapping("/{uuid}")
+    public ResponseEntity<PersonDTO> getPerson(@PathVariable("uuid") Long uuid) {
+        VersionedDTO<PersonDTO> versionedDto = personService.findByUuid(uuid);
         String eTag = "\"" + versionedDto.getVersion() + "\"";
         return ResponseEntity.ok().eTag(eTag).body(versionedDto.getDto());
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/{uuid}")
     public ResponseEntity<PersonDTO> updatePersonPatch(
-            @PathVariable("id") Long id,
+            @PathVariable("uuid") Long uuid,
             @Valid @RequestBody PersonUpdateDTO dto,
             @RequestHeader(value = "If-Match", required = false) String ifMatch) {
 
-        VersionedDTO<PersonDTO> updated = personUpdateService.applyUpdate(dto, id, ifMatch);
+        VersionedDTO<PersonDTO> updated = personUpdateService.applyUpdate(dto, uuid, ifMatch);
         String newETag = "\"" + updated.getVersion() + "\"";
         return ResponseEntity.ok().eTag(newETag).body(updated.getDto());
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{uuid}")
     public ResponseEntity<PersonDTO> updatePersonPut(
-            @PathVariable("id") Long id,
+            @PathVariable("uuid") Long uuid,
             @Valid @RequestBody PersonUpdateDTO dto,
             @RequestHeader(value = "If-Match", required = false) String ifMatch) {
 
-        VersionedDTO<PersonDTO> updated = personUpdateService.applyUpdate(dto, id, ifMatch);
+        VersionedDTO<PersonDTO> updated = personUpdateService.applyUpdate(dto, uuid, ifMatch);
         String newETag = "\"" + updated.getVersion() + "\"";
         return ResponseEntity.ok().eTag(newETag).body(updated.getDto());
     }
 
-    @PutMapping("/{id}/activate")
-    public ResponseEntity<Void> activateUserPut(@PathVariable("id") Long id) {
-        personService.activate(id);
+    @PutMapping("/{uuid}/activate")
+    public ResponseEntity<Void> activateUserPut(@PathVariable("uuid") Long uuid) {
+        personService.activate(uuid);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/{id}/activate")
-    public ResponseEntity<Void> activateUserPatch(@PathVariable("id") Long id) {
-        personService.activate(id);
+    @PatchMapping("/{uuid}/activate")
+    public ResponseEntity<Void> activateUserPatch(@PathVariable("uuid") Long uuid) {
+        personService.activate(uuid);
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{id}/deactivate")
-    public ResponseEntity<Void> deactivateUserPut(@PathVariable("id") Long id) {
-        personService.deactivate(id);
+    @PutMapping("/{uuid}/deactivate")
+    public ResponseEntity<Void> deactivateUserPut(@PathVariable("uuid") Long uuid) {
+        personService.deactivate(uuid);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/{id}/deactivate")
-    public ResponseEntity<Void> deactivateUserPatch(@PathVariable("id") Long id) {
-        personService.deactivate(id);
+    @PatchMapping("/{uuid}/deactivate")
+    public ResponseEntity<Void> deactivateUserPatch(@PathVariable("uuid") Long uuid) {
+        personService.deactivate(uuid);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{uuid}")
     public ResponseEntity<Void> deletePerson(
-            @PathVariable("id") Long id,
+            @PathVariable("uuid") Long uuid,
             @RequestHeader(value = "X-Admin-Uuid", required = false) Long adminUuid) {
 
-        personDeleteService.delete(id, adminUuid);
+        personDeleteService.delete(uuid, adminUuid);
         return ResponseEntity.noContent().build();
     }
 }

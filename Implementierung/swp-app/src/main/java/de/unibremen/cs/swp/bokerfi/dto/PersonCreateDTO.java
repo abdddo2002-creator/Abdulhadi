@@ -10,14 +10,9 @@ import lombok.NonNull;
  * Enthält nur die notwendigen Nutzdaten.
  */
 public record PersonCreateDTO(
-        @NotBlank
-        String firstName,
-        @NotBlank
-        String lastName,
-        @NotNull @Email
-        String email,
-        @NotBlank String password // Hier kommt das Klartext-Passwort vom Frontend
-){}
-
-
-
+                @NotBlank String firstName,
+                @NotBlank String lastName,
+                @NotNull @Email String email,
+                @NotBlank String password, // Hier kommt das Klartext-Passwort vom Frontend
+                String role) {
+}

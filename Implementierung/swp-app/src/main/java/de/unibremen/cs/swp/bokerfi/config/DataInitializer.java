@@ -24,9 +24,9 @@ public class DataInitializer implements CommandLineRunner {
     private final FacilityRepository facilityRepository;
 
     public DataInitializer(PersonCreateService personCreateService,
-                           FacilityCreateService facilityCreateService,
-                           PersonRepository personRepository,
-                           FacilityRepository facilityRepository) {
+            FacilityCreateService facilityCreateService,
+            PersonRepository personRepository,
+            FacilityRepository facilityRepository) {
         this.personCreateService = personCreateService;
         this.facilityCreateService = facilityCreateService;
         this.personRepository = personRepository;
@@ -37,7 +37,7 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         createStaticUser("Admin", "User", "admin@test.de", "password", UserRole.ADMIN, 100L);
         createStaticUser("Manager", "User", "manager@test.de", "password", UserRole.MANAGER, 200L);
-        createStaticUser("Employee", "User", "employee@test.de", "password", UserRole.USER, 300L);
+        createStaticUser("Employee", "User", "employee@test.de", "password", UserRole.EMPLOYEE, 300L);
 
         createStaticFacility();
     }
@@ -46,7 +46,7 @@ public class DataInitializer implements CommandLineRunner {
         // Nur erstellen, wenn noch nicht da
         if (personRepository.findByEmail(email).isEmpty()) {
             // 1. Normal anlegen (Passwort wird hier gehasht)
-            PersonCreateDTO dto = new PersonCreateDTO(first, last, email, pwd);
+            PersonCreateDTO dto = new PersonCreateDTO(first, last, email, pwd, null);
             personCreateService.create(dto);
 
             // 2. Sofort wieder laden, um ID und Rolle zu erzwingen
@@ -55,7 +55,7 @@ public class DataInitializer implements CommandLineRunner {
                 Person p = optPerson.get();
 
                 p.setUuid(staticUuid); // Feste ID setzen (z.B. 100)
-                p.setRole(role);       // Rolle setzen (ADMIN, MANAGER, etc.)
+                p.setRole(role); // Rolle setzen (ADMIN, MANAGER, etc.)
 
                 personRepository.save(p); // Update speichern
 

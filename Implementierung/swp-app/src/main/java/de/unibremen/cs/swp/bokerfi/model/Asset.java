@@ -14,6 +14,7 @@ public class Asset extends DBEntity {
 
     private String name;
 
+    @jakarta.persistence.Column(unique = true)
     private String inventoryNumber;
 
     private java.time.LocalDate purchaseDate;
