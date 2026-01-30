@@ -1,6 +1,8 @@
 package de.unibremen.cs.swp.bokerfi.service.base;
 
+import de.unibremen.cs.swp.bokerfi.dto.AssetCreateDTO;
 import de.unibremen.cs.swp.bokerfi.mapper.DTOMapper;
+import de.unibremen.cs.swp.bokerfi.model.Asset;
 import de.unibremen.cs.swp.bokerfi.model.DBEntity;
 import de.unibremen.cs.swp.bokerfi.persistence.BaseRepository;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,12 +30,12 @@ public abstract class BaseCreateService<E extends DBEntity, CDTO, RDTO, REPO ext
     public RDTO create(final CDTO createDto) {
         E entity = createMapper.toEntity(createDto);
 
-        entity = beforeSave(entity);      // Hook 1
-        validate(entity, createDto);      // Hook 2
+        entity = beforeSave(entity); // Hook 1
+        validate(entity, createDto); // Hook 2
 
         E saved = repository.save(entity);
 
-        saved = afterSave(saved);         // Hook 3
+        saved = afterSave(saved); // Hook 3
 
         return responseMapper.toDto(saved);
     }
@@ -50,4 +52,5 @@ public abstract class BaseCreateService<E extends DBEntity, CDTO, RDTO, REPO ext
     protected E afterSave(final E entity) {
         return entity;
     }
+
 }

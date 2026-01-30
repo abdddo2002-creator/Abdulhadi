@@ -16,6 +16,7 @@ spring:
 
 server:
   servlet:
+    context-path: /api
     encoding:
       charset: UTF-8
       enabled: true
@@ -27,7 +28,9 @@ logging:
       unibremen:
         cs:
           swp:
-            bokerfi: TRACE
+            bokerfi: DEBUG
+    org.springframework.web.filter.CommonsRequestLoggingFilter: DEBUG
+    org.springframework.security: DEBUG
   file:
     name: logs/bokerfi.log
   logback:

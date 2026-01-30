@@ -2,6 +2,7 @@ package de.unibremen.cs.swp.bokerfi.api.controller;
 
 import de.unibremen.cs.swp.bokerfi.dto.ReservationCreateDTO;
 import de.unibremen.cs.swp.bokerfi.dto.ReservationDTO;
+import de.unibremen.cs.swp.bokerfi.dto.VersionedDTO;
 import de.unibremen.cs.swp.bokerfi.service.ReservationCreateService;
 import de.unibremen.cs.swp.bokerfi.service.ReservationDeleteService;
 import de.unibremen.cs.swp.bokerfi.service.ReservationService;
@@ -13,7 +14,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/reservations")
+@RequestMapping("/v1/reservations")
 public class ReservationController {
 
     private final ReservationService reservationService;
@@ -21,8 +22,8 @@ public class ReservationController {
     private final ReservationDeleteService reservationDeleteService;
 
     public ReservationController(ReservationService reservationService,
-                                 ReservationCreateService reservationCreateService,
-                                 ReservationDeleteService reservationDeleteService) {
+            ReservationCreateService reservationCreateService,
+            ReservationDeleteService reservationDeleteService) {
         this.reservationService = reservationService;
         this.reservationCreateService = reservationCreateService;
         this.reservationDeleteService = reservationDeleteService;
@@ -39,15 +40,22 @@ public class ReservationController {
         return ResponseEntity.created(URI.create("/api/reservations/" + saved.uuid())).body(saved);
     }
 
+    @GetMapping("/{uuid}")
+    public ResponseEntity<ReservationDTO> getReservationById(@PathVariable Long uuid) {
+        // BaseService.findByUuid returns VersionedDTO, we wrap it in ETag (though
+        // Reservation doesn't support update yet, it's good practice)
+        // Or if ReservationService just extends BaseService, findByUuid is there.
+        // Wait, BaseService definitions: public VersionedDTO<DTO> findByUuid(long uuid)
+        // So yes, we get VersionedDTO.
+        VersionedDTO<ReservationDTO> versionedDto = reservationService.findByUuid(uuid);
+        String eTag = "\"" + versionedDto.getVersion() + "\"";
+        return ResponseEntity.ok().eTag(eTag).body(versionedDto.getDto());
+    }
+
     @DeleteMapping("/{uuid}")
-    public ResponseEntity<Void> deleteReservation(@PathVariable Long uuid) { // Name korrigiert (war deleteFacility)
-
-        // HIER WAR DER FEHLER:
-        // Falsch: ReservationDeleteService.delete(uuid); (Großes R -> Statischer Aufruf)
-        // Richtig: reservationDeleteService.delete(uuid); (Kleines r -> Aufruf auf der Instanz)
-
-        reservationDeleteService.delete(uuid);
-
+    public ResponseEntity<Void> deleteReservation(@PathVariable Long uuid,
+            @RequestHeader(value = "X-User-Uuid", required = false) Long userUuid) {
+        reservationDeleteService.delete(uuid, userUuid);
         return ResponseEntity.noContent().build();
     }
 }

@@ -1,0 +1,726 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="JUnit Jupiter" tests="63" skipped="5" failures="22" errors="0" time="14.536" hostname="DESKTOP-JLR5MM9" timestamp="2026-01-30T03:27:25">
+<properties>
+<property name="api.url" value="http://localhost:8080/api/v1"/>
+<property name="file.encoding" value="UTF-8"/>
+<property name="file.separator" value="\"/>
+<property name="java.class.path" value="vswp-test-suite.jar"/>
+<property name="java.class.version" value="65.0"/>
+<property name="java.home" value="C:\Program Files\Java\jdk-21"/>
+<property name="java.io.tmpdir" value="C:\Users\abddo\AppData\Local\Temp\"/>
+<property name="java.library.path" value="C:\Program Files\Java\jdk-21\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Python312\Scripts\;C:\Program Files\Python312\;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Graphviz\bin;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Git LFS;C:\Program Files\Maven\apache-maven-3.9.6\bin;C:\Program Files\Python312\Scripts\;C:\Program Files\Python312\;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Graphviz\bin;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Git LFS;C:\Program Files\Maven\apache-maven-3.9.6\bin;;C:\Program Files\Java\jdk-21\bin;C:\Users\abddo\AppData\Local\Programs\Antigravity\bin;."/>
+<property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+<property name="java.runtime.version" value="21.0.5+9-LTS-239"/>
+<property name="java.specification.name" value="Java Platform API Specification"/>
+<property name="java.specification.vendor" value="Oracle Corporation"/>
+<property name="java.specification.version" value="21"/>
+<property name="java.vendor" value="Oracle Corporation"/>
+<property name="java.vendor.url" value="https://java.oracle.com/"/>
+<property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+<property name="java.version" value="21.0.5"/>
+<property name="java.version.date" value="2024-10-15"/>
+<property name="java.vm.compressedOopsMode" value="Zero based"/>
+<property name="java.vm.info" value="mixed mode, sharing"/>
+<property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+<property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+<property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+<property name="java.vm.specification.version" value="21"/>
+<property name="java.vm.vendor" value="Oracle Corporation"/>
+<property name="java.vm.version" value="21.0.5+9-LTS-239"/>
+<property name="jdk.debug" value="release"/>
+<property name="line.separator" value="
+"/>
+<property name="native.encoding" value="Cp1252"/>
+<property name="os.arch" value="amd64"/>
+<property name="os.name" value="Windows 11"/>
+<property name="os.version" value="10.0"/>
+<property name="path.separator" value=";"/>
+<property name="stderr.encoding" value="cp437"/>
+<property name="stdout.encoding" value="cp437"/>
+<property name="sun.arch.data.model" value="64"/>
+<property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-21\bin"/>
+<property name="sun.cpu.endian" value="little"/>
+<property name="sun.cpu.isalist" value="amd64"/>
+<property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+<property name="sun.java.command" value="vswp-test-suite.jar --url http://localhost:8080/api/v1"/>
+<property name="sun.java.launcher" value="SUN_STANDARD"/>
+<property name="sun.jnu.encoding" value="Cp1252"/>
+<property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+<property name="sun.os.patch.level" value=""/>
+<property name="user.country" value="DE"/>
+<property name="user.dir" value="C:\Users\abddo\OneDrive\Documents\Projekt\Implementierung\swp-app"/>
+<property name="user.home" value="C:\Users\abddo"/>
+<property name="user.language" value="de"/>
+<property name="user.name" value="abddo"/>
+<property name="user.script" value=""/>
+<property name="user.timezone" value="Europe/Berlin"/>
+<property name="user.variant" value=""/>
+</properties>
+<testcase name="shouldSee200AfterListAssetsByStatus()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0">
+<skipped><![CDATA[Not implemented yet]]></skipped>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByStatus()]
+display-name: shouldSee200AfterListAssetsByStatus()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee204AfterDeleteLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.142">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee204AfterDeleteLocation()]
+display-name: shouldSee204AfterDeleteLocation()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.344">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &lt;= 399 but got 404. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code <= 399 but got 404. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:322)
+	at de.unibremen.informatik.swp.tests.AssetsApiTest.shouldSee200AfterUpdateAsset(AssetsApiTest.java:192)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee200AfterUpdateAsset()]
+display-name: shouldSee200AfterUpdateAsset()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee409AfterCreateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.281">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee409AfterCreateAsset()]
+display-name: shouldSee409AfterCreateAsset()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByPurchaseDate()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="2.012">
+<failure message="Assets not in correct order by purchaseDate DESC. Asset list: 15 should come before 7 in descending order. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Assets not in correct order by purchaseDate DESC. Asset list: 15 should come before 7 in descending order. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at de.unibremen.informatik.swp.tests.AssetsListTest.shouldSee200AfterListAssetsByPurchaseDate(AssetsListTest.java:618)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByPurchaseDate()]
+display-name: shouldSee200AfterListAssetsByPurchaseDate()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListLocations()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.13">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee200AfterListLocations()]
+display-name: shouldSee200AfterListLocations()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterGetAssetById()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.044">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee404AfterGetAssetById()]
+display-name: shouldSee404AfterGetAssetById()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee409AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.101">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee409AfterUpdateAssetType()]
+display-name: shouldSee409AfterUpdateAssetType()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee204AfterDeactivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.157">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &lt;= 399 but got 404. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code <= 399 but got 404. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:254)
+	at de.unibremen.informatik.swp.tests.UsersApiTest.shouldSee204AfterDeactivateUser(UsersApiTest.java:195)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee204AfterDeactivateUser()]
+display-name: shouldSee204AfterDeactivateUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterActivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.036">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee404AfterActivateUser()]
+display-name: shouldSee404AfterActivateUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByPagination()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0">
+<skipped><![CDATA[Not implemented yet]]></skipped>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByPagination()]
+display-name: shouldSee200AfterListAssetsByPagination()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee204AfterDeleteAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.079">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &lt;= 399 but got 404. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code <= 399 but got 404. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:322)
+	at de.unibremen.informatik.swp.tests.AssetTypesApiTest.shouldSee204AfterDeleteAssetType(AssetTypesApiTest.java:165)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee204AfterDeleteAssetType()]
+display-name: shouldSee204AfterDeleteAssetType()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByWarrantyExpiringBefore()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.291">
+<failure message="Assets not in correct order by warrantyEnd DESC. Asset list: 46 should come before 39 in descending order. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Assets not in correct order by warrantyEnd DESC. Asset list: 46 should come before 39 in descending order. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at de.unibremen.informatik.swp.tests.AssetsListTest.shouldSee200AfterListAssetsByWarrantyExpiringBefore(AssetsListTest.java:678)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByWarrantyExpiringBefore()]
+display-name: shouldSee200AfterListAssetsByWarrantyExpiringBefore()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee201AfterCreateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.194">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee201AfterCreateAsset()]
+display-name: shouldSee201AfterCreateAsset()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee401AfterLogin()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.2">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee401AfterLogin()]
+display-name: shouldSee401AfterLogin()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterGetUserById()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.145">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee200AfterGetUserById()]
+display-name: shouldSee200AfterGetUserById()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByIsActive()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0">
+<skipped><![CDATA[Not implemented yet]]></skipped>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByIsActive()]
+display-name: shouldSee200AfterListAssetsByIsActive()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterGetAssetTypeById()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.067">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &lt;= 399 but got 404. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code <= 399 but got 404. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:322)
+	at de.unibremen.informatik.swp.tests.AssetTypesApiTest.shouldSee200AfterGetAssetTypeById(AssetTypesApiTest.java:230)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee200AfterGetAssetTypeById()]
+display-name: shouldSee200AfterGetAssetTypeById()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterUpdateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.165">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &lt;= 399 but got 404. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code <= 399 but got 404. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:254)
+	at de.unibremen.informatik.swp.tests.UsersApiTest.shouldSee200AfterUpdateUser(UsersApiTest.java:338)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee200AfterUpdateUser()]
+display-name: shouldSee200AfterUpdateUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterLogin()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.236">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee200AfterLogin()]
+display-name: shouldSee200AfterLogin()
+]]></system-out>
+</testcase>
+<testcase name="statefulTestAdminPathA()" classname="de.unibremen.informatik.swp.tests.AssetManagementApiTest" time="1.303">
+<failure message="Confirm handover returned HTTP status 404 but expected 409" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Confirm handover returned HTTP status 404 but expected 409
+	at de.unibremen.informatik.swp.tests.StatefulAssetCase.validateResponse(StatefulAssetCase.java:236)
+	at de.unibremen.informatik.swp.tests.StatefulAssetCase.confirm_handover(StatefulAssetCase.java:398)
+	at de.unibremen.informatik.swp.tests.StatefulAssetCase$Transition.execute(StatefulAssetCase.java:75)
+	at de.unibremen.informatik.swp.tests.StatefulAssetCase.step(StatefulAssetCase.java:458)
+	at de.unibremen.informatik.swp.tests.AssetManagementApiTest.statefulTestAdminPathA(AssetManagementApiTest.java:186)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetManagementApiTest]/[method:statefulTestAdminPathA()]
+display-name: statefulTestAdminPathA()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterDeactivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.032">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee404AfterDeactivateUser()]
+display-name: shouldSee404AfterDeactivateUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByAssigneeId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.527">
+<failure message="Failed to Assigning asset: shouldSee200AfterListAssetsByAssigneeId. Server replied with status code 404. Failed to assign asset: shouldSee200AfterListAssetsByAssigneeId ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Failed to Assigning asset: shouldSee200AfterListAssetsByAssigneeId. Server replied with status code 404. Failed to assign asset: shouldSee200AfterListAssetsByAssigneeId ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.callAsAdmin(AbstractApiTest.java:117)
+	at de.unibremen.informatik.swp.tests.AssetsListTest.shouldSee200AfterListAssetsByAssigneeId(AssetsListTest.java:517)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByAssigneeId()]
+display-name: shouldSee200AfterListAssetsByAssigneeId()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterDeleteAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.065">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee404AfterDeleteAsset()]
+display-name: shouldSee404AfterDeleteAsset()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterHealthCheck()" classname="de.unibremen.informatik.swp.tests.HealthApiTest" time="0.01">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.HealthApiTest]/[method:shouldSee200AfterHealthCheck()]
+display-name: shouldSee200AfterHealthCheck()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee400AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.356">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee400AfterChangePassword()]
+display-name: shouldSee400AfterChangePassword()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByName()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.267">
+<failure message="Assets not in correct order by name DESC. Asset list: ZZZ-8pG9xaa5MvizL7Za should come before AAA-M3UU9TtLyJewd52W in descending order. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Assets not in correct order by name DESC. Asset list: ZZZ-8pG9xaa5MvizL7Za should come before AAA-M3UU9TtLyJewd52W in descending order. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at de.unibremen.informatik.swp.tests.AssetsListTest.shouldSee200AfterListAssetsByName(AssetsListTest.java:162)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByName()]
+display-name: shouldSee200AfterListAssetsByName()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterGetAssetTypeById()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.04">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee404AfterGetAssetTypeById()]
+display-name: shouldSee404AfterGetAssetTypeById()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterDeleteLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.059">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee404AfterDeleteLocation()]
+display-name: shouldSee404AfterDeleteLocation()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByInventoryNumber()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.316">
+<failure message="Assets not in correct order by inventoryNumber DESC. Asset list: 999-G7WX3a4v7PnQnOyZ should come before 111-ZAjtKQXynKfAe7kK in descending order. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Assets not in correct order by inventoryNumber DESC. Asset list: 999-G7WX3a4v7PnQnOyZ should come before 111-ZAjtKQXynKfAe7kK in descending order. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at de.unibremen.informatik.swp.tests.AssetsListTest.shouldSee200AfterListAssetsByInventoryNumber(AssetsListTest.java:231)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByInventoryNumber()]
+display-name: shouldSee200AfterListAssetsByInventoryNumber()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterGetLocationById()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.046">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &lt;= 399 but got 404. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code <= 399 but got 404. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:254)
+	at de.unibremen.informatik.swp.tests.LocationsApiTest.shouldSee200AfterGetLocationById(LocationsApiTest.java:184)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee200AfterGetLocationById()]
+display-name: shouldSee200AfterGetLocationById()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee401AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.336">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee401AfterChangePassword()]
+display-name: shouldSee401AfterChangePassword()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee204AfterDeleteAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.284">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee204AfterDeleteAsset()]
+display-name: shouldSee204AfterDeleteAsset()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.049">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee200AfterUpdateAssetType()]
+display-name: shouldSee200AfterUpdateAssetType()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterDeleteAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.047">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee404AfterDeleteAssetType()]
+display-name: shouldSee404AfterDeleteAssetType()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee401AfterGetCurrentUser()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.018">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee401AfterGetCurrentUser()]
+display-name: shouldSee401AfterGetCurrentUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterUpdateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.053">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee404AfterUpdateLocation()]
+display-name: shouldSee404AfterUpdateLocation()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByFullTextSearch()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0">
+<skipped><![CDATA[Not implemented yet]]></skipped>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByFullTextSearch()]
+display-name: shouldSee200AfterListAssetsByFullTextSearch()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee409AfterUpdateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.352">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee409AfterUpdateUser()]
+display-name: shouldSee409AfterUpdateUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee201AfterCreateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.154">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee201AfterCreateUser()]
+display-name: shouldSee201AfterCreateUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee201AfterCreateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.057">
+<failure message="expected: not &lt;null&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: not <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
+	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
+	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:30)
+	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:304)
+	at de.unibremen.informatik.swp.tests.AssetTypesApiTest.lambda$4(AssetTypesApiTest.java:82)
+	at java.base/java.util.HashMap$Values.forEach(HashMap.java:1073)
+	at de.unibremen.informatik.swp.tests.AssetTypesApiTest.shouldSee201AfterCreateAssetType(AssetTypesApiTest.java:79)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee201AfterCreateAssetType()]
+display-name: shouldSee201AfterCreateAssetType()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee409AfterCreateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.104">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee409AfterCreateAssetType()]
+display-name: shouldSee409AfterCreateAssetType()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee204AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.313">
+<failure message="1 expectation failed.
+Expected status code &lt;204&gt; but was &lt;400&gt;.
+" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: 1 expectation failed.
+Expected status code <204> but was <400>.
+
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.codehaus.groovy.reflection.CachedConstructor.invoke(CachedConstructor.java:73)
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallConstructor(CallSiteArray.java:57)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:263)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:135)
+	at io.restassured.specification.ResponseSpecification$statusCode$0.callCurrent(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:143)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.statusCode(ValidatableResponseOptionsImpl.java:89)
+	at de.unibremen.informatik.swp.tests.AuthApiTest.shouldSee204AfterChangePassword(AuthApiTest.java:98)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee204AfterChangePassword()]
+display-name: shouldSee204AfterChangePassword()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.072">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee404AfterUpdateAsset()]
+display-name: shouldSee404AfterUpdateAsset()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByTypeId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.482">
+<failure message="Assets not in correct order by typeId DESC. Asset list: 69 should come before 68 in descending order. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Assets not in correct order by typeId DESC. Asset list: 69 should come before 68 in descending order. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at de.unibremen.informatik.swp.tests.AssetsListTest.shouldSee200AfterListAssetsByTypeId(AssetsListTest.java:393)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByTypeId()]
+display-name: shouldSee200AfterListAssetsByTypeId()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee409AfterCreateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.432">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &gt;= 400 but got 201. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code >= 400 but got 201. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:248)
+	at de.unibremen.informatik.swp.tests.UsersApiTest.shouldSee409AfterCreateUser(UsersApiTest.java:168)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee409AfterCreateUser()]
+display-name: shouldSee409AfterCreateUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByCondition()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.318">
+<failure message="Assets not in correct order by condition DESC. Asset list: ZZZ-WGf5oOzQM9pNiYKY should come before AAA-kPOpbUSGqMrhbatD in descending order. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Assets not in correct order by condition DESC. Asset list: ZZZ-WGf5oOzQM9pNiYKY should come before AAA-kPOpbUSGqMrhbatD in descending order. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at de.unibremen.informatik.swp.tests.AssetsListTest.shouldSee200AfterListAssetsByCondition(AssetsListTest.java:297)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByCondition()]
+display-name: shouldSee200AfterListAssetsByCondition()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByIsOverdue()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0">
+<skipped><![CDATA[Not implemented yet]]></skipped>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByIsOverdue()]
+display-name: shouldSee200AfterListAssetsByIsOverdue()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterGetAssetById()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.47">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee200AfterGetAssetById()]
+display-name: shouldSee200AfterGetAssetById()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee409AfterUpdateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.081">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &gt;= 400 but got 200. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code >= 400 but got 200. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:248)
+	at de.unibremen.informatik.swp.tests.LocationsApiTest.shouldSee409AfterUpdateLocation(LocationsApiTest.java:343)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee409AfterUpdateLocation()]
+display-name: shouldSee409AfterUpdateLocation()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetTypes()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.076">
+<failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at de.unibremen.informatik.swp.tests.AssetTypesApiTest.lambda$28(AssetTypesApiTest.java:292)
+	at java.base/java.util.HashMap$Values.forEach(HashMap.java:1073)
+	at de.unibremen.informatik.swp.tests.AssetTypesApiTest.shouldSee200AfterListAssetTypes(AssetTypesApiTest.java:288)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee200AfterListAssetTypes()]
+display-name: shouldSee200AfterListAssetTypes()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee204AfterActivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.153">
+<failure message="Server replied with wrong status code for ADMIN! Expected a status code &lt;= 399 but got 404. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code <= 399 but got 404. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:254)
+	at de.unibremen.informatik.swp.tests.UsersApiTest.shouldSee204AfterActivateUser(UsersApiTest.java:67)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee204AfterActivateUser()]
+display-name: shouldSee204AfterActivateUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListUsers()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.198">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee200AfterListUsers()]
+display-name: shouldSee200AfterListUsers()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.048">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee404AfterUpdateAssetType()]
+display-name: shouldSee404AfterUpdateAssetType()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee409AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.352">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee409AfterUpdateAsset()]
+display-name: shouldSee409AfterUpdateAsset()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterUpdateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.137">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee200AfterUpdateLocation()]
+display-name: shouldSee200AfterUpdateLocation()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterGetLocationById()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.054">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee404AfterGetLocationById()]
+display-name: shouldSee404AfterGetLocationById()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee409AfterCreateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.081">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee409AfterCreateLocation()]
+display-name: shouldSee409AfterCreateLocation()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404ForNoneExistingAsset()" classname="de.unibremen.informatik.swp.tests.AssetManagementApiTest" time="1.339">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetManagementApiTest]/[method:shouldSee404ForNoneExistingAsset()]
+display-name: shouldSee404ForNoneExistingAsset()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee404AfterGetUserById()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.033">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee404AfterGetUserById()]
+display-name: shouldSee404AfterGetUserById()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterGetCurrentUser()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.044">
+<failure message="User role MANAGER not found in user roles [] ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: User role MANAGER not found in user roles [] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at de.unibremen.informatik.swp.tests.AuthApiTest.lambda$12(AuthApiTest.java:222)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at de.unibremen.informatik.swp.tests.AuthApiTest.shouldSee200AfterGetCurrentUser(AuthApiTest.java:221)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee200AfterGetCurrentUser()]
+display-name: shouldSee200AfterGetCurrentUser()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee200AfterListAssetsByLocationId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.267">
+<failure message="Assets not in correct order by locationId DESC. Asset list: 804900501318628531 should come before 804900501209576564 in descending order. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Assets not in correct order by locationId DESC. Asset list: 804900501318628531 should come before 804900501209576564 in descending order. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at de.unibremen.informatik.swp.tests.AssetsListTest.shouldSee200AfterListAssetsByLocationId(AssetsListTest.java:466)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByLocationId()]
+display-name: shouldSee200AfterListAssetsByLocationId()
+]]></system-out>
+</testcase>
+<testcase name="shouldSee201AfterCreateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.063">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee201AfterCreateLocation()]
+display-name: shouldSee201AfterCreateLocation()
+]]></system-out>
+</testcase>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]
+display-name: JUnit Jupiter
+]]></system-out>
+</testsuite>

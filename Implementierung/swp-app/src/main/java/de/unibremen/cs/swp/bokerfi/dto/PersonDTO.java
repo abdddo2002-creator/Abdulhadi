@@ -4,13 +4,10 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 
 public record PersonDTO(
+        @JsonSerialize(using = ToStringSerializer.class) long id,
         String firstName,
         String lastName,
         String email,
-
-        // WICHTIG: Auch hier als String senden
-        @JsonSerialize(using = ToStringSerializer.class)
-        long uuid,
-
-       String role
-) {}
+        @JsonSerialize(using = ToStringSerializer.class) long uuid,
+        String role) {
+}

@@ -1,0 +1,18 @@
+package de.unibremen.cs.swp.bokerfi.model;
+
+public enum AssetStatus {
+    IN_STOCK,
+    READY_FOR_INITIAL_PICKUP,
+    ASSIGNED,
+    WAITING_FOR_FINAL_RETURN,
+    RETURNED_FINAL,
+    MAINTENANCE_FINAL,
+    RETIRED,
+    READY_FOR_REPAIR_PICKUP,
+    MAINTENANCE_REPAIR,
+    WAITING_FOR_REPAIR_RETURN,
+    RETURNED_REPAIR,
+    WAITING_FOR_LOST,
+    LOST,
+    MARKED_LOST
+}

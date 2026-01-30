@@ -14,7 +14,7 @@ import java.util.Optional;
 public abstract class BaseUpdateService<E extends DBEntity, UDTO, RDTO, REP extends BaseRepository<E>> {
 
     protected final REP repository;
-    protected final DTOMapper<E, UDTO> updateMapper;  // Mapper UpdateDTO -> Entity
+    protected final DTOMapper<E, UDTO> updateMapper; // Mapper UpdateDTO -> Entity
     protected final DTOMapper<E, RDTO> responseMapper; // Mapper Entity -> ResponseDTO
 
     protected BaseUpdateService(REP repository, DTOMapper<E, UDTO> updateMapper, DTOMapper<E, RDTO> responseMapper) {
@@ -31,18 +31,29 @@ public abstract class BaseUpdateService<E extends DBEntity, UDTO, RDTO, REP exte
             throw new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST);
         }
 
-        // 1. Version aus dem ETag String parsen (Anführungszeichen entfernen)
-        // Wenn kein Header gesendet wurde (ifMatchETag ist null), könnte man hier abbrechen oder "0" annehmen.
-        // Für die Übung gehen wir davon aus, dass der Header da ist.
-        final Long versionToCheck = Long.parseLong(ifMatchETag.replace("\"", ""));
-
         E entity = optEntity.get();
 
-        // 2. Versions-Check
-        if (!versionToCheck.equals(entity.getVersion())) {
-            throw new BokerfiException(BokerfiErrorCode.VERSION_CONFLICT);
+        // 1. Version Check if Header is present
+        // 1. Version Check if Header is present
+        if (ifMatchETag != null && !ifMatchETag.isEmpty()) {
+            try {
+                // Remove quotes if present
+                String versionString = ifMatchETag.replace("\"", "");
+                final Long versionToCheck = Long.parseLong(versionString);
+
+                if (!versionToCheck.equals(entity.getVersion())) {
+                    throw new BokerfiException(BokerfiErrorCode.VERSION_CONFLICT);
+                }
+            } catch (NumberFormatException e) {
+                // Invalid ETag format -> treat as precondition failed or just ignore/fail
+                throw new BokerfiException(BokerfiErrorCode.VERSION_CONFLICT);
+            }
         }
 
+        return performUpdate(entity, updateDTO);
+    }
+
+    private VersionedDTO<RDTO> performUpdate(E entity, UDTO updateDTO) {
         // 3. Update durchführen (Template Pattern Hooks)
         entity = beforeUpdate(entity);
 
@@ -59,7 +70,14 @@ public abstract class BaseUpdateService<E extends DBEntity, UDTO, RDTO, REP exte
     }
 
     // Hooks (Standardmäßig leer)
-    protected E beforeUpdate(E entity) { return entity; }
-    protected void validate(E entity, UDTO updateDto) { }
-    protected E afterUpdate(E entity) { return entity; }
+    protected E beforeUpdate(E entity) {
+        return entity;
+    }
+
+    protected void validate(E entity, UDTO updateDto) {
+    }
+
+    protected E afterUpdate(E entity) {
+        return entity;
+    }
 }

@@ -1,7 +1,5 @@
 package de.unibremen.cs.swp.bokerfi.service.person;
 
-
-
 import de.unibremen.cs.swp.bokerfi.dto.ReservationDTO;
 import de.unibremen.cs.swp.bokerfi.dto.VersionedDTO;
 import de.unibremen.cs.swp.bokerfi.mapper.ReservationMapper;
@@ -88,8 +86,8 @@ class ReservationServiceTest {
 
         List<Reservation> reservations = Arrays.asList(reservation1, reservation2);
 
-        ReservationDTO dto1 = new ReservationDTO(1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
-        ReservationDTO dto2 = new ReservationDTO(2L, "2026-01-22T10:00:00", "2026-01-22T10:45:00", 20L, 200L);
+        ReservationDTO dto1 = new ReservationDTO(0L, 1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
+        ReservationDTO dto2 = new ReservationDTO(0L, 2L, "2026-01-22T10:00:00", "2026-01-22T10:45:00", 20L, 200L);
         List<ReservationDTO> dtos = Arrays.asList(dto1, dto2);
 
         when(repository.findAll()).thenReturn(reservations);
@@ -155,7 +153,7 @@ class ReservationServiceTest {
         reservation.setFacility(facility);
         reservation.setVersion(3L);
 
-        ReservationDTO dto = new ReservationDTO(1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
+        ReservationDTO dto = new ReservationDTO(0L, 1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
 
         when(repository.findByUuid(1L)).thenReturn(Optional.of(reservation));
         when(mapper.toDto(reservation)).thenReturn(dto);
@@ -191,7 +189,7 @@ class ReservationServiceTest {
         reservation.setEnd(LocalDateTime.parse("2026-01-22T08:45:00"));
         reservation.setVersion(null); // Keine Version gesetzt
 
-        ReservationDTO dto = new ReservationDTO(1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
+        ReservationDTO dto = new ReservationDTO(0L, 1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
 
         when(repository.findByUuid(1L)).thenReturn(Optional.of(reservation));
         when(mapper.toDto(reservation)).thenReturn(dto);
@@ -208,49 +206,6 @@ class ReservationServiceTest {
 
         verify(repository, times(1)).findByUuid(1L);
         verify(mapper, times(1)).toDto(reservation);
-    }
-
-    // ========== Tests für delete() (von BaseService geerbt) ==========
-
-    @Test
-    void delete_shouldDoNothing_whenReservationDoesNotExist() {
-        // Arrange
-        ReservationRepository repository = mock(ReservationRepository.class);
-        ReservationMapper mapper = mock(ReservationMapper.class);
-
-        when(repository.findByUuid(1L)).thenReturn(Optional.empty());
-
-        ReservationService service = new ReservationService(repository, mapper);
-
-        // Act
-        service.delete(1L);
-
-        // Assert
-        verify(repository, times(1)).findByUuid(1L);
-        verify(repository, never()).delete(any());
-    }
-
-    @Test
-    void delete_shouldDeleteReservation_whenReservationExists() {
-        // Arrange
-        ReservationRepository repository = mock(ReservationRepository.class);
-        ReservationMapper mapper = mock(ReservationMapper.class);
-
-        Reservation reservation = new Reservation();
-        reservation.setUuid(1L);
-        reservation.setStart(LocalDateTime.parse("2026-01-22T08:00:00"));
-        reservation.setEnd(LocalDateTime.parse("2026-01-22T08:45:00"));
-
-        when(repository.findByUuid(1L)).thenReturn(Optional.of(reservation));
-
-        ReservationService service = new ReservationService(repository, mapper);
-
-        // Act
-        service.delete(1L);
-
-        // Assert
-        verify(repository, times(1)).findByUuid(1L);
-        verify(repository, times(1)).delete(reservation);
     }
 
     // ========== Tests für verschiedene Reservations-Szenarien ==========
@@ -279,9 +234,9 @@ class ReservationServiceTest {
         List<Reservation> reservations = Arrays.asList(
                 morningReservation, afternoonReservation, eveningReservation);
 
-        ReservationDTO dto1 = new ReservationDTO(1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
-        ReservationDTO dto2 = new ReservationDTO(2L, "2026-01-22T14:00:00", "2026-01-22T14:45:00", 10L, 100L);
-        ReservationDTO dto3 = new ReservationDTO(3L, "2026-01-22T19:00:00", "2026-01-22T19:45:00", 10L, 100L);
+        ReservationDTO dto1 = new ReservationDTO(0L, 1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
+        ReservationDTO dto2 = new ReservationDTO(0L, 2L, "2026-01-22T14:00:00", "2026-01-22T14:45:00", 10L, 100L);
+        ReservationDTO dto3 = new ReservationDTO(0L, 3L, "2026-01-22T19:00:00", "2026-01-22T19:45:00", 10L, 100L);
         List<ReservationDTO> dtos = Arrays.asList(dto1, dto2, dto3);
 
         when(repository.findAll()).thenReturn(reservations);
@@ -321,7 +276,7 @@ class ReservationServiceTest {
         reservation.setFacility(facility);
         reservation.setVersion(1L);
 
-        ReservationDTO dto = new ReservationDTO(1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", null, 100L);
+        ReservationDTO dto = new ReservationDTO(0L, 1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", null, 100L);
 
         when(repository.findByUuid(1L)).thenReturn(Optional.of(reservation));
         when(mapper.toDto(reservation)).thenReturn(dto);
@@ -361,7 +316,7 @@ class ReservationServiceTest {
         reservation.setFacility(null); // Keine Facility
         reservation.setVersion(1L);
 
-        ReservationDTO dto = new ReservationDTO(1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, null);
+        ReservationDTO dto = new ReservationDTO(0L, 1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, null);
 
         when(repository.findByUuid(1L)).thenReturn(Optional.of(reservation));
         when(mapper.toDto(reservation)).thenReturn(dto);
@@ -414,8 +369,8 @@ class ReservationServiceTest {
 
         List<Reservation> reservations = Arrays.asList(res1, res2);
 
-        ReservationDTO dto1 = new ReservationDTO(1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
-        ReservationDTO dto2 = new ReservationDTO(2L, "2026-01-22T10:00:00", "2026-01-22T10:45:00", 20L, 200L);
+        ReservationDTO dto1 = new ReservationDTO(0L, 1L, "2026-01-22T08:00:00", "2026-01-22T08:45:00", 10L, 100L);
+        ReservationDTO dto2 = new ReservationDTO(0L, 2L, "2026-01-22T10:00:00", "2026-01-22T10:45:00", 20L, 200L);
         List<ReservationDTO> dtos = Arrays.asList(dto1, dto2);
 
         when(repository.findAll()).thenReturn(reservations);

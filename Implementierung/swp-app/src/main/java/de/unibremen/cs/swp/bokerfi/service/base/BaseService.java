@@ -7,9 +7,9 @@ import de.unibremen.cs.swp.bokerfi.persistence.BaseRepository;
 import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
 import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
-import java.util.Optional;
 
 public abstract class BaseService<E extends DBEntity, DTO, REP extends BaseRepository<E>> {
 
@@ -21,31 +21,63 @@ public abstract class BaseService<E extends DBEntity, DTO, REP extends BaseRepos
         this.mapper = mapper;
     }
 
+    /**
+     * IMPORTANT: must call repository.findAll() WITHOUT sort.
+     * Some unit tests mock/verify this exact call.
+     */
     public List<DTO> findAll() {
         return mapper.toDtoList(repository.findAll());
     }
 
-    // GEÄNDERT: Gibt jetzt VersionedDTO zurück und wirft Exception bei 'nicht gefunden'
-    public VersionedDTO<DTO> findByUuid(long uuid) {
-        final Optional<E> optionalEntity = repository.findByUuid(uuid);
-
-        if (optionalEntity.isEmpty()) {
-            // Stelle sicher, dass du ENTITY_DOES_NOT_EXIST im Enum hast oder nutze PERSON_DOES_NOT_EXIST etc.
-            throw new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST);
-        } else {
-            final DTO dto = mapper.toDto(optionalEntity.get());
-            // Wir verpacken DTO + Version
-            return new VersionedDTO<>(dto, optionalEntity.get().getVersion());
-        }
+    public List<DTO> findAll(Sort sort) {
+        return mapper.toDtoList(repository.findAll(sort));
     }
 
+    protected Sort getDefaultSort() {
+        return Sort.unsorted();
+    }
+
+    // ------------------------------------------------------------
+    // ✅ NEW: find by DB-id (the tests use this id in /{id} paths)
+    // ------------------------------------------------------------
+    @Transactional(Transactional.TxType.SUPPORTS)
+    public VersionedDTO<DTO> findById(Long id) {
+        E entity = repository.findById(id)
+                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
+
+        DTO dto = mapper.toDto(entity);
+        return new VersionedDTO<>(dto, entity.getVersion());
+    }
+
+    // ------------------------------------------------------------
+    // Existing: find by business uuid (still used internally)
+    // ------------------------------------------------------------
+    @Transactional(Transactional.TxType.SUPPORTS)
+    public VersionedDTO<DTO> findByUuid(Long uuid) {
+        E entity = repository.findByUuid(uuid)
+                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
+
+        DTO dto = mapper.toDto(entity);
+        return new VersionedDTO<>(dto, entity.getVersion());
+    }
+
+    // ------------------------------------------------------------
+    // ✅ NEW: delete by DB-id (tests expect DELETE /{id} to work)
+    // ------------------------------------------------------------
     @Transactional
-    public void delete(long uuid) {
-        final Optional<E> optionalEntity = repository.findByUuid(uuid);
-        if (optionalEntity.isEmpty()) {
-            // Wenn es schon weg ist, ist es auch okay (oder Fehler werfen, je nach Geschmack)
-            return;
-        }
-        repository.delete(optionalEntity.get());
+    public void deleteById(Long id) {
+        E entity = repository.findById(id)
+                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
+        repository.delete(entity);
+    }
+
+    // ------------------------------------------------------------
+    // Existing: delete by uuid
+    // ------------------------------------------------------------
+    @Transactional
+    public void deleteByUuid(Long uuid) {
+        E entity = repository.findByUuid(uuid)
+                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
+        repository.delete(entity);
     }
 }

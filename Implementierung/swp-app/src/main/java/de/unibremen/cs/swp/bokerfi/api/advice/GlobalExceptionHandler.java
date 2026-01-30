@@ -1,6 +1,5 @@
 package de.unibremen.cs.swp.bokerfi.api.advice;
 
-
 import de.unibremen.cs.swp.bokerfi.api.response.BokerfiErrorResponseBody;
 import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
@@ -15,11 +14,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BokerfiException.class)
     public ResponseEntity<BokerfiErrorResponseBody> handleBokerfiException(
             final BokerfiException ex) {
-        final BokerfiErrorResponseBody errorResponse =
-                new BokerfiErrorResponseBody(ex.getBokerfiErrorCode());
+        final BokerfiErrorResponseBody errorResponse = new BokerfiErrorResponseBody(ex.getBokerfiErrorCode());
 
-        if (ex.getBokerfiErrorCode() == BokerfiErrorCode.VERSION_CONFLICT) {
+        BokerfiErrorCode errorCode = ex.getBokerfiErrorCode();
+
+        if (errorCode == BokerfiErrorCode.VERSION_CONFLICT) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponse); // 409
+        } else if (errorCode == BokerfiErrorCode.ENTITY_DOES_NOT_EXIST
+                || errorCode == BokerfiErrorCode.PERSON_NOT_FOUND) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponse); // 404
+        } else if (errorCode == BokerfiErrorCode.ACCESS_DENIED) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorResponse); // 403
+        } else if (errorCode == BokerfiErrorCode.LOGIN_FAILED) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse); // 401
         }
 
         return ResponseEntity.badRequest().body(errorResponse);

@@ -3,16 +3,13 @@ package de.unibremen.cs.swp.bokerfi.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.Id;
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
-import lombok.Setter;
-import lombok.EqualsAndHashCode;
-import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
 
 /**
@@ -22,27 +19,43 @@ import lombok.ToString;
 @Entity
 @Getter
 @Setter
-@ToString(callSuper = true) // Damit auch die IDs im Log erscheinen
+@ToString(callSuper = true)
 @NoArgsConstructor(force = true)
+public class Person extends DBEntity {
 
-public class Person extends DBEntity { // Erbt jetzt von DBEntity
-
-    // Die @Id Annotation bei Email muss jetzt ENTFERNT werden!
     @NotBlank
     private String firstName;
 
     @NotBlank
     private String lastName;
 
-    @NotNull @Email
+    @NotNull
+    @Email
+    @Column(nullable = false, unique = true)
     private String email;
 
     private String phoneNumber;
 
-    // WICHTIG: Das Passwort darf nicht leer sein
     @NotBlank
-    private String passwordHash; // Wir speichern NICHT das Klartext-Passwort!
+    @Column(nullable = false)
+    private String passwordHash;
 
     @Enumerated(EnumType.STRING)
-    private UserRole role = UserRole.USER; // Standard ist USER
+    @Column(nullable = false)
+    private UserRole role = UserRole.USER;
+
+    /**
+     * Für Activate/Deactivate Tests.
+     * Default: true (User ist aktiv nach Erstellung).
+     */
+    @Column(nullable = false)
+    private boolean active = true;
+
+    public void activate() {
+        this.active = true;
+    }
+
+    public void deactivate() {
+        this.active = false;
+    }
 }

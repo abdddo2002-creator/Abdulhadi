@@ -9,9 +9,11 @@ import java.util.Map;
 /**
  * REST-Controller, der einen einfachen "Hello World"-Endpunkt bereitstellt.
  * <p>
- * Diese Klasse stellt einen HTTP-GET-Endpunkt unter {@code /api/hello} zur Verfügung,
+ * Diese Klasse stellt einen HTTP-GET-Endpunkt unter {@code /api/hello} zur
+ * Verfügung,
  * der als JSON eine Begrüßungsnachricht zurückliefert.
  * </p>
+ * 
  * @author K. Hölscher
  * @author Abdulhadi
  * @author Alex
@@ -36,9 +38,10 @@ public class HelloController {
      * Gibt ein JSON-Objekt mit der Nachricht {@code "Hello SWP!"} zurück.
      * </p>
      *
-     * @return Eine Map mit dem Schlüssel {@code message} und dem Wert {@code Hello SWP!}.
+     * @return Eine Map mit dem Schlüssel {@code message} und dem Wert
+     *         {@code Hello SWP!}.
      */
-    @GetMapping("/api/hello")
+    @GetMapping("/hello")
     public Map<String, String> hello() {
         // 'log' ist jetzt dank @Slf4j verfügbar, ohne dass du es definieren musstest
         log.trace("Method hello has been called.");

@@ -13,4 +13,9 @@ public class ReservationService extends BaseService<Reservation, ReservationDTO,
     public ReservationService(ReservationRepository repository, ReservationMapper mapper) {
         super(repository, mapper);
     }
+
+    @Override
+    protected org.springframework.data.domain.Sort getDefaultSort() {
+        return org.springframework.data.domain.Sort.by("start");
+    }
 }

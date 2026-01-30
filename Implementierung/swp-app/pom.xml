@@ -17,23 +17,7 @@
     <description>REST Raumreservierungssystem</description>
 
     <!-- ========================================================= -->
-    <!-- Zentrale Properties                                       -->
-    <!-- ========================================================= -->
-    <properties>
-        <!-- Java-Version -->
-        <java.version>21</java.version>
-
-        <!-- Compiler-Einstellungen -->
-        <maven.compiler.source>${java.version}</maven.compiler.source>
-        <maven.compiler.target>${java.version}</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
-        <!-- Mockito-Version (zentral definiert!) -->
-        <mockito.version>5.20.0</mockito.version>
-    </properties>
-
-    <!-- ========================================================= -->
-    <!-- Spring Boot Parent                                        -->
+    <!-- Spring Boot Parent (verwaltet sehr viele Dependency-Versionen) -->
     <!-- ========================================================= -->
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -41,6 +25,32 @@
         <version>3.5.6</version>
         <relativePath/>
     </parent>
+
+    <!-- ========================================================= -->
+    <!-- Zentrale Properties                                        -->
+    <!-- ========================================================= -->
+    <properties>
+
+        <!-- ===================================================== -->
+        <!-- Java-Version: Falls euer Prof Java 17 verlangt, hier 17 -->
+        <!-- ===================================================== -->
+        <java.version>21</java.version>
+
+        <!-- ===================================================== -->
+        <!-- Compiler: release ist robuster als source/target        -->
+        <!-- ===================================================== -->
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- ===================================================== -->
+        <!-- Versions zentral halten                                -->
+        <!-- ===================================================== -->
+        <mockito.version>5.20.0</mockito.version>
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <lombok.version>1.18.42</lombok.version>
+        <lombok.mapstruct.binding.version>0.2.0</lombok.mapstruct.binding.version>
+
+    </properties>
 
     <!-- ========================================================= -->
     <!-- Abhängigkeiten                                            -->
@@ -75,10 +85,17 @@
             <artifactId>spring-boot-starter-mail</artifactId>
         </dependency>
 
+        <!-- Spring Security -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
         <!-- ===================================================== -->
         <!-- Datenbank                                             -->
         <!-- ===================================================== -->
 
+        <!-- MariaDB JDBC Driver (runtime, weil nur zur Laufzeit nötig) -->
         <dependency>
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
@@ -97,20 +114,61 @@
             <version>2.1.4</version>
         </dependency>
 
-        <!-- Lombok -->
+        <!-- ===================================================== -->
+        <!-- Lombok (nur compile-time, deshalb provided)           -->
+        <!-- ===================================================== -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.42</version>
+            <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
 
-        <!-- MapStruct -->
+        <!-- ===================================================== -->
+        <!-- MapStruct API (WICHTIG: compile-scope, NICHT provided) -->
+        <!-- ===================================================== -->
         <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
-            <version>1.6.3</version>
+            <version>${mapstruct.version}</version>
+        </dependency>
+
+        <!-- ===================================================== -->
+        <!-- Lombok + MapStruct Binding (hilft MapStruct, Lombok-   -->
+        <!-- generierte Methoden/Builder richtig zu verstehen)      -->
+        <!-- ===================================================== -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok-mapstruct-binding</artifactId>
+            <version>${lombok.mapstruct.binding.version}</version>
             <scope>provided</scope>
+        </dependency>
+
+        <!-- ===================================================== -->
+        <!-- JWT Token Authentication                              -->
+        <!-- ===================================================== -->
+
+        <!-- JWT API -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+
+        <!-- JWT Implementation (runtime) -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- JWT Jackson JSON Processor (runtime) -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
         </dependency>
 
         <!-- ===================================================== -->
@@ -140,15 +198,12 @@
             <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- (Optional/Legacy) JUnit 4 - nur drin lassen, wenn du es wirklich brauchst -->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <scope>test</scope>
-        </dependency>
-        <!-- Bibliothek für das Hashing Spring Security -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
     </dependencies>
@@ -163,33 +218,47 @@
         <plugins>
 
             <!-- ================================================= -->
-            <!-- Java Compiler                                     -->
+            <!-- Java Compiler Plugin                               -->
             <!-- ================================================= -->
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>${maven.compiler.source}</source>
-                    <target>${maven.compiler.target}</target>
+
+                    <!-- ================================================= -->
+                    <!-- release ist robuster als source/target            -->
+                    <!-- ================================================= -->
+                    <release>${maven.compiler.release}</release>
+
                     <encoding>${project.build.sourceEncoding}</encoding>
 
-                    <!-- Annotation Processing für Lombok & MapStruct -->
+                    <!-- ================================================= -->
+                    <!-- Annotation Processing für Lombok & MapStruct      -->
+                    <!-- MapStruct generiert z.B. AssetMapperImpl          -->
+                    <!-- ================================================= -->
                     <annotationProcessorPaths>
+
+                        <!-- Lombok Processor -->
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
-                            <version>1.18.42</version>
+                            <version>${lombok.version}</version>
                         </path>
+
+                        <!-- Lombok + MapStruct Binding -->
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok-mapstruct-binding</artifactId>
-                            <version>0.2.0</version>
+                            <version>${lombok.mapstruct.binding.version}</version>
                         </path>
+
+                        <!-- MapStruct Processor -->
                         <path>
                             <groupId>org.mapstruct</groupId>
                             <artifactId>mapstruct-processor</artifactId>
-                            <version>1.6.3</version>
+                            <version>${mapstruct.version}</version>
                         </path>
+
                     </annotationProcessorPaths>
                 </configuration>
             </plugin>
@@ -220,9 +289,8 @@
             </plugin>
 
             <!-- ================================================= -->
-            <!-- jacoco Plugin                                -->
+            <!-- JaCoCo Plugin: Code Coverage                       -->
             <!-- ================================================= -->
-
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>

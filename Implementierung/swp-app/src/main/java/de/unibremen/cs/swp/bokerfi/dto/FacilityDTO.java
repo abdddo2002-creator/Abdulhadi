@@ -4,9 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 
 public record FacilityDTO(
-        String name,
-
-        // WICHTIG: Das hier verhindert den ID-Fehler!
-        @JsonSerialize(using = ToStringSerializer.class)
-        long uuid
-) {}
+                @JsonSerialize(using = ToStringSerializer.class) long id,
+                String name,
+                @JsonSerialize(using = ToStringSerializer.class) long uuid) {
+}
