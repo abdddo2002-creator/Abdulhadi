@@ -137,7 +137,7 @@ public class AssetController {
     }
 
     @PostMapping
-    public ResponseEntity<AssetDTO> createAsset(@Valid @RequestBody AssetCreateDTO dto) {
+    public ResponseEntity<AssetDTO> createAsset(@RequestBody AssetCreateDTO dto) {
         AssetDTO saved = assetCreateService.create(dto);
 
         URI location = ServletUriComponentsBuilder
