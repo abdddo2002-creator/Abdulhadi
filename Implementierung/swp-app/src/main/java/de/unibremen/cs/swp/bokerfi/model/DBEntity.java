@@ -11,8 +11,7 @@ import lombok.EqualsAndHashCode;
 @Setter
 @NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@Entity
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@MappedSuperclass
 public abstract class DBEntity {
 
     @Id
@@ -24,5 +23,5 @@ public abstract class DBEntity {
     protected Long uuid = TSID.Factory.getTsid().toLong(); // Eindeutige ID für Java/Logik
 
     @Version
-    protected Long version;  // Versionsnummer für Optimistic Locking
+    protected Long version; // Versionsnummer für Optimistic Locking
 }

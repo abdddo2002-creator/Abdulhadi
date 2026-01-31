@@ -29,11 +29,11 @@ public class AssetCreateService extends BaseCreateService<Asset, AssetCreateDTO,
     private final PersonRepository personRepository;
 
     public AssetCreateService(AssetRepository repository,
-                              AssetCreateMapper createMapper,
-                              AssetMapper mapper,
-                              AssetTypeRepository assetTypeRepository,
-                              LocationRepository locationRepository,
-                              PersonRepository personRepository) {
+            AssetCreateMapper createMapper,
+            AssetMapper mapper,
+            AssetTypeRepository assetTypeRepository,
+            LocationRepository locationRepository,
+            PersonRepository personRepository) {
         super(repository, createMapper, mapper);
 
         // lokal speichern, damit wir garantiert NACH dem Save mappen können
@@ -55,12 +55,21 @@ public class AssetCreateService extends BaseCreateService<Asset, AssetCreateDTO,
     @Transactional
     public AssetDTO create(AssetCreateDTO dto) {
         Asset asset = assetCreateMapper.toEntity(dto);
+        org.slf4j.LoggerFactory.getLogger(AssetCreateService.class).info("DEBUG: Create DTO: {}", dto);
 
         // Validierung + Referenzen setzen
         validate(asset, dto);
 
         Asset saved = assetRepository.save(asset);
         assetRepository.flush();
+        if (saved.getLocation() != null) {
+            org.slf4j.LoggerFactory.getLogger(AssetCreateService.class).info(
+                    "DEBUG: AssetCreateService saved asset {} with Location {}", saved.getId(),
+                    saved.getLocation().getUuid());
+        } else {
+            org.slf4j.LoggerFactory.getLogger(AssetCreateService.class)
+                    .warn("DEBUG: AssetCreateService saved asset {} with Location NULL", saved.getId());
+        }
 
         return assetMapper.toDto(saved);
     }

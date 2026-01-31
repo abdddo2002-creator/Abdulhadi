@@ -43,10 +43,4 @@ public class LocationUpdateService
         }
     }
 
-    @Override
-    @org.springframework.transaction.annotation.Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
-    public synchronized de.unibremen.cs.swp.bokerfi.dto.VersionedDTO<LocationDTO> applyUpdate(
-            LocationUpdateDTO updateDto, Long uuid, String ifMatch) {
-        return super.applyUpdate(updateDto, uuid, ifMatch);
-    }
 }

@@ -21,15 +21,15 @@ public class AssetTypeCreateService
 
     @Override
     protected void validate(AssetType entity, AssetTypeCreateDTO createDto) {
-        if (repository.existsByName(createDto.name())) {
+        if (repository.existsByNameIgnoreCase(createDto.name())) {
             throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
                     de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.ASSET_TYPE_ALREADY_EXISTS);
         }
     }
 
     @Override
-    @org.springframework.transaction.annotation.Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
-    public synchronized AssetTypeDTO create(AssetTypeCreateDTO createDto) {
+    @org.springframework.transaction.annotation.Transactional
+    public AssetTypeDTO create(AssetTypeCreateDTO createDto) {
         AssetTypeDTO dto = super.create(createDto);
         repository.flush();
         return dto;

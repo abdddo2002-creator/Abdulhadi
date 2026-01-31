@@ -28,8 +28,10 @@ public class PersonUpdateService extends BaseUpdateService<Person, PersonUpdateD
         if (updateDto.password() != null && !updateDto.password().isBlank()) {
             entity.setPasswordHash(passwordEncoder.encode(updateDto.password()));
         }
-        if (updateDto.email() != null && !updateDto.email().equals(entity.getEmail())) {
+        if (updateDto.email() != null && !updateDto.email().equalsIgnoreCase(entity.getEmail())) {
             boolean exists = repository.existsByEmailIgnoreCase(updateDto.email());
+            org.slf4j.LoggerFactory.getLogger(PersonUpdateService.class)
+                    .info("DEBUG: Checking email duplication for '{}': exists={}", updateDto.email(), exists);
             if (exists) {
                 throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
                         de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.EMAIL_ALREADY_EXISTS);
@@ -37,10 +39,4 @@ public class PersonUpdateService extends BaseUpdateService<Person, PersonUpdateD
         }
     }
 
-    @Override
-    @org.springframework.transaction.annotation.Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
-    public synchronized de.unibremen.cs.swp.bokerfi.dto.VersionedDTO<PersonDTO> applyUpdate(PersonUpdateDTO updateDto,
-            Long uuid, String ifMatch) {
-        return super.applyUpdate(updateDto, uuid, ifMatch);
-    }
 }

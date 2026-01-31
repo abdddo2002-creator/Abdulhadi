@@ -21,12 +21,12 @@ public class LocationCreateService
 
     @Override
     protected void validate(Location entity, LocationCreateDTO createDto) {
-        if (repository.existsByName(createDto.name())) {
+        if (repository.existsByNameIgnoreCase(createDto.name())) {
             throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
                     de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.LOCATION_ALREADY_EXISTS);
         }
 
-        if (repository.existsByCode(createDto.code())) {
+        if (repository.existsByCodeIgnoreCase(createDto.code())) {
             throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
                     de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.LOCATION_ALREADY_EXISTS);
         }

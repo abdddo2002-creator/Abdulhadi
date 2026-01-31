@@ -64,47 +64,38 @@ public class AuthController {
         // 1) Rolle aus dem DTO (DB) – das ist die wichtigste Quelle
         // 1) Rolle aus dem DTO (DB) – das ist die wichtigste Quelle
         String r = person.role();
+        log.info("DEBUG: User {} has role raw: '{}'", person.email(), r);
         if (r == null || r.isBlank()) {
             r = de.unibremen.cs.swp.bokerfi.model.UserRole.EMPLOYEE.name();
+            log.info("DEBUG: Role was null/blank, defaulted to: '{}'", r);
         }
 
         if (r != null && !r.isBlank()) {
             r = r.trim();
-
-            // Plain Enum-Wert (darauf testet der Prof "EMPLOYEE"/"ADMIN")
+            if (r.startsWith("ROLE_")) {
+                r = r.substring(5);
+            }
             roles.add(r);
 
-            // Zusätzlich Variante mit Prefix, falls nützlich
-            if (!r.startsWith("ROLE_")) {
-                roles.add("ROLE_" + r); // -> "ROLE_EMPLOYEE"
-            } else {
-                // falls jemand "ROLE_EMPLOYEE" speichert, noch "EMPLOYEE" ergänzen
-                roles.add(r.substring("ROLE_".length()));
-            }
+            log.info("DEBUG: Added roles from DB: {}", roles);
         }
 
         // 2) Rollen aus dem Security-Kontext (falls du da irgendwann was reinsteckst)
         if (authentication.getAuthorities() != null) {
             authentication.getAuthorities().forEach(granted -> {
                 String auth = granted.getAuthority();
-                if (auth == null || auth.isBlank()) {
-                    return;
-                }
-                roles.add(auth);
-                if (auth.startsWith("ROLE_")) {
-                    roles.add(auth.substring("ROLE_".length()));
-                } else {
-                    roles.add("ROLE_" + auth);
+                if (auth != null && !auth.isBlank()) {
+                    if (auth.startsWith("ROLE_")) {
+                        roles.add(auth.substring(5));
+                    } else {
+                        roles.add(auth);
+                    }
                 }
             });
         }
 
         // Jetzt sollte mindestens "EMPLOYEE" bzw. "ADMIN" in roles drin sein
-        return ResponseEntity.ok(
-                new CurrentUserResponse(
-                        person.uuid(),
-                        person.email(),
-                        List.copyOf(roles)));
+        return ResponseEntity.ok(new CurrentUserResponse(person.uuid(), person.email(), List.copyOf(roles)));
     }
 
     /**
@@ -141,6 +132,6 @@ public class AuthController {
         }
     }
 
-    public record CurrentUserResponse(Long uuid, String email, List<String> userRoles) {
+    public record CurrentUserResponse(Long uuid, String email, List<String> roles) {
     }
 }

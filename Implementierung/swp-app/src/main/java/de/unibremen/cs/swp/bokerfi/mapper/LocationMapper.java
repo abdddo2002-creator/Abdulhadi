@@ -9,6 +9,7 @@ public interface LocationMapper extends DTOMapper<Location, LocationDTO> {
 
     @Override
     @Mapping(source = "uuid", target = "id")
+    @Mapping(source = "uuid", target = "uuid")
     LocationDTO toDto(Location entity);
 
     @Override

@@ -9,5 +9,8 @@ import lombok.Setter;
 @Entity
 public class AssetType extends DBEntity {
 
+    @jakarta.persistence.Column(unique = true)
     private String name;
+
+    private String description;
 }

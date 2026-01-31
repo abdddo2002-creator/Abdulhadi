@@ -6,13 +6,16 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record AssetCreateDTO(
-                @NotBlank String name,
-                String inventoryNumber,
-                LocalDate purchaseDate,
-                LocalDate warrantyEnd,
-                String condition,
-                List<AssetAttributeDTO> attributes,
-                @com.fasterxml.jackson.annotation.JsonAlias("assetTypeId") @Positive Long assetTypeUuid,
-                @com.fasterxml.jackson.annotation.JsonAlias("locationId") @Positive Long locationUuid,
-                @com.fasterxml.jackson.annotation.JsonAlias("assigneeId") @Positive Long assigneeUuid) {
+        @NotBlank String name,
+        String inventoryNumber,
+        LocalDate purchaseDate,
+        LocalDate warrantyEnd,
+        String condition,
+        List<AssetAttributeDTO> attributes,
+        @com.fasterxml.jackson.annotation.JsonAlias({
+                "assetTypeId", "assetType", "asset_type_id", "asset_type" }) @Positive Long assetTypeUuid,
+        @com.fasterxml.jackson.annotation.JsonAlias({ "locationId", "location",
+                "location_id" }) @Positive Long locationUuid,
+        @com.fasterxml.jackson.annotation.JsonAlias({ "assigneeId", "assignee",
+                "assignee_id" }) @Positive Long assigneeUuid) {
 }
