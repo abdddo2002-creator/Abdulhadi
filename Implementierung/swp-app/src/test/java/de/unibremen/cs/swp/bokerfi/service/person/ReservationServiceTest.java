@@ -345,7 +345,7 @@ class ReservationServiceTest {
 
         Person user = new Person();
         user.setUuid(10L);
-        user.setRole(UserRole.USER);
+        user.setRole(UserRole.EMPLOYEE);
 
         Person admin = new Person();
         admin.setUuid(20L);

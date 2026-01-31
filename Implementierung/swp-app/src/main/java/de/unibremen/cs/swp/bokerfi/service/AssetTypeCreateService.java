@@ -26,4 +26,12 @@ public class AssetTypeCreateService
                     de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.ASSET_TYPE_ALREADY_EXISTS);
         }
     }
+
+    @Override
+    @org.springframework.transaction.annotation.Transactional
+    public AssetTypeDTO create(AssetTypeCreateDTO createDto) {
+        AssetTypeDTO dto = super.create(createDto);
+        repository.flush();
+        return dto;
+    }
 }

@@ -10,5 +10,6 @@ import org.mapstruct.ReportingPolicy;
 public interface PersonCreateMapper extends DTOMapper<Person, PersonCreateDTO> {
     // Auch hier leer oder mit spezifischen Mappings, falls nötig.
     @Mapping(target = "passwordHash", source = "password")
+    @Mapping(target = "role", expression = "java(dto.role() != null ? de.unibremen.cs.swp.bokerfi.model.UserRole.valueOf(dto.role()) : de.unibremen.cs.swp.bokerfi.model.UserRole.EMPLOYEE)")
     Person toEntity(PersonCreateDTO dto);
 }

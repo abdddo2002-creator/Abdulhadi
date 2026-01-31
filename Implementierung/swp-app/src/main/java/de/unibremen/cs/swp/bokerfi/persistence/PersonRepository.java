@@ -10,5 +10,6 @@ import java.util.Optional;
 public interface PersonRepository extends BaseRepository<Person> {
     // findByUuid und deleteByUuid kommen jetzt automatisch aus BaseRepository!
     Optional<Person> findByEmail(String email);
-}
 
+    boolean existsByEmailIgnoreCase(String email);
+}

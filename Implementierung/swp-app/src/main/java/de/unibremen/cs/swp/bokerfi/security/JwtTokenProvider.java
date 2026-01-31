@@ -78,6 +78,9 @@ public class JwtTokenProvider {
             getClaims(token);
             return true;
         } catch (Exception e) {
+            // log.error("Invalid JWT token: {}", e.getMessage());
+            System.err.println("Invalid JWT token: " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
     }

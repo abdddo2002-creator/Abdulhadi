@@ -32,4 +32,13 @@ public class LocationCreateService
         }
 
     }
+
+    @Override
+    @org.springframework.transaction.annotation.Transactional
+    public de.unibremen.cs.swp.bokerfi.dto.LocationDTO create(
+            de.unibremen.cs.swp.bokerfi.dto.LocationCreateDTO createDto) {
+        de.unibremen.cs.swp.bokerfi.dto.LocationDTO dto = super.create(createDto);
+        repository.flush();
+        return dto;
+    }
 }

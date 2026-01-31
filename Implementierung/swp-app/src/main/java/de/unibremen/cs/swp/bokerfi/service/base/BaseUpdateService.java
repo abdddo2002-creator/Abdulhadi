@@ -63,6 +63,7 @@ public abstract class BaseUpdateService<E extends DBEntity, UDTO, RDTO, REP exte
         validate(entity, updateDTO);
 
         E savedEntity = repository.save(entity);
+        repository.flush();
         savedEntity = afterUpdate(savedEntity);
 
         // 4. Rückgabe mit NEUER Version (automatisch von JPA hochgezählt)

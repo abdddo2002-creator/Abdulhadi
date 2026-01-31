@@ -10,10 +10,10 @@ import org.mapstruct.ReportingPolicy;
 public interface PersonMapper extends DTOMapper<Person, PersonDTO> {
 
     @Override
-    @Mapping(target = "id",   source = "uuid") // <--- API-id = uuid
+    @Mapping(target = "id", source = "uuid") // <--- API-id = uuid
     @Mapping(target = "uuid", source = "uuid") // <--- explizit gesetzt
-    @Mapping(target = "role",
-            expression = "java(entity.getRole() != null ? entity.getRole().name() : null)")
-        // firstName, lastName, email, active werden automatisch gemappt
+    @Mapping(target = "role", expression = "java(entity.getRole() != null ? entity.getRole().name() : null)")
+    @Mapping(target = "roles", expression = "java(entity.getRole() != null ? java.util.Collections.singletonList(entity.getRole().name()) : java.util.Collections.emptyList())")
+    // firstName, lastName, email, active werden automatisch gemappt
     PersonDTO toDto(Person entity);
 }

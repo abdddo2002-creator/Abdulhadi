@@ -42,7 +42,7 @@ public class Person extends DBEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private UserRole role = UserRole.USER;
+    private UserRole role = UserRole.EMPLOYEE;
 
     /**
      * Für Activate/Deactivate Tests.

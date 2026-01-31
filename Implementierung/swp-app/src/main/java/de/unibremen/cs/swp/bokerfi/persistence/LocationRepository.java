@@ -12,6 +12,10 @@ public interface LocationRepository extends BaseRepository<Location> {
 
     boolean existsByName(String name);
 
+    boolean existsByNameIgnoreCase(String name);
+
     boolean existsByCode(String code);
+
+    boolean existsByCodeIgnoreCase(String code);
 
 }

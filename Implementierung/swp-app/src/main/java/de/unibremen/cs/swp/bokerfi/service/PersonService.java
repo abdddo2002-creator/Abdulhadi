@@ -19,7 +19,8 @@ public class PersonService extends BaseService<Person, PersonDTO, PersonReposito
     private final PasswordEncoder passwordEncoder;
     private final PersonRepository personRepository;
 
-    public PersonService(PersonRepository repository, PersonMapper mapper, PasswordEncoder passwordEncoder, PersonRepository personRepository) {
+    public PersonService(PersonRepository repository, PersonMapper mapper, PasswordEncoder passwordEncoder,
+            PersonRepository personRepository) {
         super(repository, mapper);
         this.passwordEncoder = passwordEncoder;
         this.personRepository = personRepository;
@@ -53,7 +54,7 @@ public class PersonService extends BaseService<Person, PersonDTO, PersonReposito
 
         // 1. Altes Passwort prüfen
         if (!passwordEncoder.matches(oldPassword, person.getPasswordHash())) {
-            throw new IllegalArgumentException("Old password does not match");
+            throw new BokerfiException(BokerfiErrorCode.LOGIN_FAILED);
         }
 
         // 2. Neues Passwort grob validieren (Min-Länge o.Ä. – aber nicht zu streng)

@@ -35,6 +35,15 @@ public class AssetUpdateService extends BaseUpdateService<Asset, AssetUpdateDTO,
     }
 
     @Override
+    protected Asset afterUpdate(Asset entity) {
+        // Force reload to ensure all relationships (Location, etc.) are fully
+        // populated/initialized
+        // This prevents NPE in the Controller/Mapper if Hibernate proxies are
+        // uninitialized
+        return repository.findById(entity.getId()).orElse(entity);
+    }
+
+    @Override
     protected void validate(Asset entity, AssetUpdateDTO updateDto) {
         if (updateDto.assetTypeUuid() != null) {
             AssetType assetType = assetTypeRepository.findByUuid(updateDto.assetTypeUuid())

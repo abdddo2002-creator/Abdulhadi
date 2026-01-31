@@ -14,7 +14,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
-class eservationDeleteServiceTest {
+class ReservationDeleteServiceTest {
 
     @Test
     void delete_shouldThrowException_whenUserUuidIsNull() {
@@ -60,7 +60,7 @@ class eservationDeleteServiceTest {
 
         Person owner = new Person();
         owner.setUuid(10L);
-        owner.setRole(UserRole.USER);
+        owner.setRole(UserRole.EMPLOYEE);
 
         Reservation reservation = new Reservation();
         reservation.setUuid(1L);
@@ -83,7 +83,7 @@ class eservationDeleteServiceTest {
 
         Person owner = new Person();
         owner.setUuid(10L);
-        owner.setRole(UserRole.USER);
+        owner.setRole(UserRole.EMPLOYEE);
 
         Person admin = new Person();
         admin.setUuid(99L);
@@ -112,7 +112,7 @@ class eservationDeleteServiceTest {
 
         Person stranger = new Person();
         stranger.setUuid(20L);
-        stranger.setRole(UserRole.USER);
+        stranger.setRole(UserRole.EMPLOYEE);
 
         Reservation reservation = new Reservation();
         reservation.setUuid(1L);

@@ -34,8 +34,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // Token aus Authorization-Header extrahieren
         String token = extractTokenFromRequest(request);
 
+        if (token != null) {
+            System.out.println("Processing JWT Token: " + token.substring(0, Math.min(token.length(), 10)) + "...");
+        } else {
+            System.out.println("No JWT Token found in request");
+        }
+
         // Wenn Token vorhanden und gültig ist, SecurityContext setzen
         if (token != null && jwtTokenProvider.validateToken(token)) {
+            System.out.println("JWT Token valid.");
             String email = jwtTokenProvider.getEmailFromToken(token);
             UserRole role = jwtTokenProvider.getRoleFromToken(token);
 
