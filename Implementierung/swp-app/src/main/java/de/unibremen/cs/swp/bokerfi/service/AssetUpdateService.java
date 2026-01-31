@@ -38,9 +38,11 @@ public class AssetUpdateService extends BaseUpdateService<Asset, AssetUpdateDTO,
     protected Asset afterUpdate(Asset entity) {
         // Force reload to ensure all relationships (Location, etc.) are fully
         // populated/initialized
-        // This prevents NPE in the Controller/Mapper if Hibernate proxies are
-        // uninitialized
-        return repository.findById(entity.getId()).orElse(entity);
+        Asset loaded = repository.findById(entity.getId()).orElse(entity);
+        if (loaded.getLocation() != null) {
+            org.hibernate.Hibernate.initialize(loaded.getLocation());
+        }
+        return loaded;
     }
 
     @Override

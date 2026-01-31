@@ -8,7 +8,8 @@ public record AssetUpdateDTO(
         @Size(min = 1, max = 255) String name,
         @Size(min = 1, max = 255) String inventoryNumber,
         AssetStatus status,
-        @Positive Long locationUuid,
-        @Positive Long assetTypeUuid,
-        @Positive Long assigneeUuid) {
+        @com.fasterxml.jackson.annotation.JsonAlias("locationId") @Positive Long locationUuid,
+        @com.fasterxml.jackson.annotation.JsonAlias("assetTypeId") @Positive Long assetTypeUuid,
+        @com.fasterxml.jackson.annotation.JsonAlias({
+                "assigneeId", "assignee" }) @Positive Long assigneeUuid) {
 }

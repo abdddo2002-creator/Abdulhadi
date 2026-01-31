@@ -31,7 +31,8 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> login(@RequestBody @Valid LoginDTO loginDTO) {
-        // wirft BokerfiException(LOGIN_FAILED) bei falschen Credentials oder inaktivem User
+        // wirft BokerfiException(LOGIN_FAILED) bei falschen Credentials oder inaktivem
+        // User
         PersonDTO person = personService.login(loginDTO.email(), loginDTO.password());
 
         var userRole = de.unibremen.cs.swp.bokerfi.model.UserRole.valueOf(person.role());
@@ -61,15 +62,21 @@ public class AuthController {
         Set<String> roles = new LinkedHashSet<>();
 
         // 1) Rolle aus dem DTO (DB) – das ist die wichtigste Quelle
-        if (person.role() != null && !person.role().isBlank()) {
-            String r = person.role().trim(); // z.B. "EMPLOYEE" oder "ADMIN"
+        // 1) Rolle aus dem DTO (DB) – das ist die wichtigste Quelle
+        String r = person.role();
+        if (r == null || r.isBlank()) {
+            r = de.unibremen.cs.swp.bokerfi.model.UserRole.EMPLOYEE.name();
+        }
+
+        if (r != null && !r.isBlank()) {
+            r = r.trim();
 
             // Plain Enum-Wert (darauf testet der Prof "EMPLOYEE"/"ADMIN")
             roles.add(r);
 
             // Zusätzlich Variante mit Prefix, falls nützlich
             if (!r.startsWith("ROLE_")) {
-                roles.add("ROLE_" + r);   // -> "ROLE_EMPLOYEE"
+                roles.add("ROLE_" + r); // -> "ROLE_EMPLOYEE"
             } else {
                 // falls jemand "ROLE_EMPLOYEE" speichert, noch "EMPLOYEE" ergänzen
                 roles.add(r.substring("ROLE_".length()));
@@ -97,17 +104,16 @@ public class AuthController {
                 new CurrentUserResponse(
                         person.uuid(),
                         person.email(),
-                        List.copyOf(roles)
-                )
-        );
+                        List.copyOf(roles)));
     }
 
     /**
-     * Prof-Test: erwartet 204 bei Erfolg, 401 ohne Login, 400 bei falschem oldPassword.
+     * Prof-Test: erwartet 204 bei Erfolg, 401 ohne Login, 400 bei falschem
+     * oldPassword.
      */
     @PatchMapping("/password")
     public ResponseEntity<Void> changePassword(Authentication authentication,
-                                               @RequestBody @Valid ChangePasswordDTO dto) {
+            @RequestBody @Valid ChangePasswordDTO dto) {
         // 401: kein oder unbekannter Benutzer
         if (authentication == null || authentication.getName() == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -129,10 +135,12 @@ public class AuthController {
             if (ex.getBokerfiErrorCode() == BokerfiErrorCode.LOGIN_FAILED) {
                 return ResponseEntity.badRequest().build();
             }
-            // andere BokerfiException (z.B. PERSON_NOT_FOUND) dem GlobalExceptionHandler überlassen
+            // andere BokerfiException (z.B. PERSON_NOT_FOUND) dem GlobalExceptionHandler
+            // überlassen
             throw ex;
         }
     }
 
-    public record CurrentUserResponse(Long uuid, String email, List<String> userRoles) {}
+    public record CurrentUserResponse(Long uuid, String email, List<String> userRoles) {
+    }
 }

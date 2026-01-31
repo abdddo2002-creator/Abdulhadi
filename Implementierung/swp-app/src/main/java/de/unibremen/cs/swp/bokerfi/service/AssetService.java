@@ -10,8 +10,46 @@ import org.springframework.stereotype.Service;
 @Service
 public class AssetService extends BaseService<Asset, AssetDTO, AssetRepository> {
 
-    public AssetService(AssetRepository repository, AssetMapper mapper) {
+    private final de.unibremen.cs.swp.bokerfi.persistence.PersonRepository personRepository;
+
+    public AssetService(AssetRepository repository, AssetMapper mapper,
+            de.unibremen.cs.swp.bokerfi.persistence.PersonRepository personRepository) {
         super(repository, mapper);
+        this.personRepository = personRepository;
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public de.unibremen.cs.swp.bokerfi.dto.VersionedDTO<AssetDTO> assign(Long assetUuid, Long assigneeUuid) {
+        Asset asset = repository.findByUuid(assetUuid)
+                .orElseThrow(() -> new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
+                        de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
+
+        de.unibremen.cs.swp.bokerfi.model.Person assignee = personRepository.findByUuid(assigneeUuid)
+                .orElseThrow(() -> new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
+                        de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
+
+        asset.setAssignee(assignee);
+        asset.setStatus(de.unibremen.cs.swp.bokerfi.model.AssetStatus.READY_FOR_INITIAL_PICKUP);
+        repository.save(asset);
+
+        return new de.unibremen.cs.swp.bokerfi.dto.VersionedDTO<>(mapper.toDto(asset), asset.getVersion());
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public de.unibremen.cs.swp.bokerfi.dto.VersionedDTO<AssetDTO> confirmHandover(Long assetUuid) {
+        Asset asset = repository.findByUuid(assetUuid)
+                .orElseThrow(() -> new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
+                        de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
+
+        if (asset.getStatus() == de.unibremen.cs.swp.bokerfi.model.AssetStatus.READY_FOR_INITIAL_PICKUP) {
+            asset.setStatus(de.unibremen.cs.swp.bokerfi.model.AssetStatus.ASSIGNED);
+        } else if (asset.getStatus() != de.unibremen.cs.swp.bokerfi.model.AssetStatus.ASSIGNED) {
+            throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
+                    de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.STATUS_CONFLICT);
+        }
+
+        repository.save(asset);
+        return new de.unibremen.cs.swp.bokerfi.dto.VersionedDTO<>(mapper.toDto(asset), asset.getVersion());
     }
 
     @Override

@@ -12,4 +12,6 @@ public interface PersonRepository extends BaseRepository<Person> {
     Optional<Person> findByEmail(String email);
 
     boolean existsByEmailIgnoreCase(String email);
+
+    Optional<Person> findByEmailIgnoreCase(String email);
 }

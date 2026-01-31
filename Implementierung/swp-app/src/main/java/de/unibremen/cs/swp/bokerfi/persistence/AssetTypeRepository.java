@@ -11,4 +11,6 @@ public interface AssetTypeRepository extends BaseRepository<AssetType> {
     Optional<AssetType> findByUuid(Long uuid);
 
     boolean existsByName(String name);
+
+    boolean existsByNameIgnoreCase(String name);
 }

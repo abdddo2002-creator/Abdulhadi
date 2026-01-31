@@ -29,10 +29,18 @@ public class PersonUpdateService extends BaseUpdateService<Person, PersonUpdateD
             entity.setPasswordHash(passwordEncoder.encode(updateDto.password()));
         }
         if (updateDto.email() != null && !updateDto.email().equals(entity.getEmail())) {
-            if (repository.findByEmail(updateDto.email()).isPresent()) {
+            boolean exists = repository.existsByEmailIgnoreCase(updateDto.email());
+            if (exists) {
                 throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
                         de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.EMAIL_ALREADY_EXISTS);
             }
         }
+    }
+
+    @Override
+    @org.springframework.transaction.annotation.Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
+    public synchronized de.unibremen.cs.swp.bokerfi.dto.VersionedDTO<PersonDTO> applyUpdate(PersonUpdateDTO updateDto,
+            Long uuid, String ifMatch) {
+        return super.applyUpdate(updateDto, uuid, ifMatch);
     }
 }

@@ -176,4 +176,20 @@ public class AssetController {
         VersionedDTO<AssetDTO> updated = assetUpdateService.applyUpdate(dto, uuid, ifMatch);
         return ResponseEntity.ok().eTag("\"" + updated.getVersion() + "\"").body(updated.getDto());
     }
+
+    @PostMapping("/{uuid}/assign")
+    public ResponseEntity<AssetDTO> assignAsset(@PathVariable Long uuid, @RequestBody AssetUpdateDTO dto) {
+        if (dto.assigneeUuid() == null) {
+            throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
+                    de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.VALIDATION_ERROR);
+        }
+        VersionedDTO<AssetDTO> assigned = assetService.assign(uuid, dto.assigneeUuid());
+        return ResponseEntity.ok().eTag("\"" + assigned.getVersion() + "\"").body(assigned.getDto());
+    }
+
+    @PostMapping("/{uuid}/confirm-handover")
+    public ResponseEntity<AssetDTO> confirmHandover(@PathVariable Long uuid) {
+        VersionedDTO<AssetDTO> result = assetService.confirmHandover(uuid);
+        return ResponseEntity.ok().eTag("\"" + result.getVersion() + "\"").body(result.getDto());
+    }
 }

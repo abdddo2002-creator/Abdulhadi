@@ -24,6 +24,7 @@ public class GlobalExceptionHandler {
                 || errorCode == BokerfiErrorCode.LOCATION_ALREADY_EXISTS
                 || errorCode == BokerfiErrorCode.ASSET_ALREADY_EXISTS
                 || errorCode == BokerfiErrorCode.ASSET_TYPE_ALREADY_EXISTS
+                || errorCode == BokerfiErrorCode.STATUS_CONFLICT
                 || errorCode == BokerfiErrorCode.RESERVATION_CONFLICT) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponse); // 409
         } else if (errorCode == BokerfiErrorCode.ENTITY_DOES_NOT_EXIST

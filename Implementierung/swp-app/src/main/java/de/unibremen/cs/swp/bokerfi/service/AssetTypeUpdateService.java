@@ -22,10 +22,17 @@ public class AssetTypeUpdateService
     @Override
     protected void validate(AssetType entity, AssetTypeUpdateDTO updateDto) {
         if (updateDto.name() != null && !updateDto.name().equals(entity.getName())) {
-            if (repository.existsByName(updateDto.name())) {
+            if (repository.existsByNameIgnoreCase(updateDto.name())) {
                 throw new de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException(
                         de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode.ASSET_TYPE_ALREADY_EXISTS);
             }
         }
+    }
+
+    @Override
+    @org.springframework.transaction.annotation.Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
+    public synchronized de.unibremen.cs.swp.bokerfi.dto.VersionedDTO<AssetTypeDTO> applyUpdate(
+            AssetTypeUpdateDTO updateDto, Long uuid, String ifMatch) {
+        return super.applyUpdate(updateDto, uuid, ifMatch);
     }
 }
