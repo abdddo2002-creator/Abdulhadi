@@ -6,6 +6,8 @@ import de.unibremen.cs.swp.bokerfi.dto.LoginResponseDTO;
 import de.unibremen.cs.swp.bokerfi.dto.PersonDTO;
 import de.unibremen.cs.swp.bokerfi.security.JwtTokenProvider;
 import de.unibremen.cs.swp.bokerfi.service.PersonService;
+import de.unibremen.cs.swp.bokerfi.service.error.BokerfiErrorCode;
+import de.unibremen.cs.swp.bokerfi.service.exception.BokerfiException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +31,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> login(@RequestBody @Valid LoginDTO loginDTO) {
+        // wirft BokerfiException(LOGIN_FAILED) bei falschen Credentials oder inaktivem User
         PersonDTO person = personService.login(loginDTO.email(), loginDTO.password());
 
         var userRole = de.unibremen.cs.swp.bokerfi.model.UserRole.valueOf(person.role());
@@ -46,6 +49,7 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
+        // Benutzer aus der DB als DTO holen
         var opt = personService.findByEmail(authentication.getName());
         if (opt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -53,16 +57,49 @@ public class AuthController {
 
         PersonDTO person = opt.get();
 
-        // robust: falls role "ROLE_EMPLOYEE" wäre, liefern wir beide Varianten (Suite sucht meist "EMPLOYEE")
+        // Rollen-Liste, die in JSON zurückgegeben wird
         Set<String> roles = new LinkedHashSet<>();
+
+        // 1) Rolle aus dem DTO (DB) – das ist die wichtigste Quelle
         if (person.role() != null && !person.role().isBlank()) {
-            roles.add(person.role());
-            if (person.role().startsWith("ROLE_")) {
-                roles.add(person.role().substring("ROLE_".length()));
+            String r = person.role().trim(); // z.B. "EMPLOYEE" oder "ADMIN"
+
+            // Plain Enum-Wert (darauf testet der Prof "EMPLOYEE"/"ADMIN")
+            roles.add(r);
+
+            // Zusätzlich Variante mit Prefix, falls nützlich
+            if (!r.startsWith("ROLE_")) {
+                roles.add("ROLE_" + r);   // -> "ROLE_EMPLOYEE"
+            } else {
+                // falls jemand "ROLE_EMPLOYEE" speichert, noch "EMPLOYEE" ergänzen
+                roles.add(r.substring("ROLE_".length()));
             }
         }
 
-        return ResponseEntity.ok(new CurrentUserResponse(person.uuid(), person.email(), List.copyOf(roles)));
+        // 2) Rollen aus dem Security-Kontext (falls du da irgendwann was reinsteckst)
+        if (authentication.getAuthorities() != null) {
+            authentication.getAuthorities().forEach(granted -> {
+                String auth = granted.getAuthority();
+                if (auth == null || auth.isBlank()) {
+                    return;
+                }
+                roles.add(auth);
+                if (auth.startsWith("ROLE_")) {
+                    roles.add(auth.substring("ROLE_".length()));
+                } else {
+                    roles.add("ROLE_" + auth);
+                }
+            });
+        }
+
+        // Jetzt sollte mindestens "EMPLOYEE" bzw. "ADMIN" in roles drin sein
+        return ResponseEntity.ok(
+                new CurrentUserResponse(
+                        person.uuid(),
+                        person.email(),
+                        List.copyOf(roles)
+                )
+        );
     }
 
     /**
@@ -71,6 +108,7 @@ public class AuthController {
     @PatchMapping("/password")
     public ResponseEntity<Void> changePassword(Authentication authentication,
                                                @RequestBody @Valid ChangePasswordDTO dto) {
+        // 401: kein oder unbekannter Benutzer
         if (authentication == null || authentication.getName() == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
@@ -84,10 +122,15 @@ public class AuthController {
 
         try {
             personService.changePassword(currentUser.uuid(), dto.oldPassword(), dto.newPassword());
+            // Erfolg → 204 No Content
             return ResponseEntity.noContent().build();
-        } catch (IllegalArgumentException ex) {
-            // z.B. falsches oldPassword / neues Passwort invalid
-            return ResponseEntity.badRequest().build();
+        } catch (BokerfiException ex) {
+            // Prof-Test: falsches oldPassword ⇒ 400 Bad Request
+            if (ex.getBokerfiErrorCode() == BokerfiErrorCode.LOGIN_FAILED) {
+                return ResponseEntity.badRequest().build();
+            }
+            // andere BokerfiException (z.B. PERSON_NOT_FOUND) dem GlobalExceptionHandler überlassen
+            throw ex;
         }
     }
 

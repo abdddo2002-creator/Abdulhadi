@@ -9,5 +9,6 @@ public record PersonDTO(
         String lastName,
         String email,
         @JsonSerialize(using = ToStringSerializer.class) long uuid,
-        String role) {
-}
+        String role,
+        Boolean active
+) { }

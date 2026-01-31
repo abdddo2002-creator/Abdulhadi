@@ -6,12 +6,14 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
-// WICHTIG: unmappedTargetPolicy = ReportingPolicy.IGNORE sorgt dafür,
-// dass MapStruct nicht meckert, wenn 'phoneNumber' oder 'rolle' im DTO fehlen.
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface PersonMapper extends DTOMapper<Person, PersonDTO> {
+
     @Override
-    @Mapping(target = "id", source = "uuid")
-    @Mapping(target = "role", expression = "java(entity.getRole() != null ? entity.getRole().name() : null)")
+    @Mapping(target = "id",   source = "uuid") // <--- API-id = uuid
+    @Mapping(target = "uuid", source = "uuid") // <--- explizit gesetzt
+    @Mapping(target = "role",
+            expression = "java(entity.getRole() != null ? entity.getRole().name() : null)")
+        // firstName, lastName, email, active werden automatisch gemappt
     PersonDTO toDto(Person entity);
 }

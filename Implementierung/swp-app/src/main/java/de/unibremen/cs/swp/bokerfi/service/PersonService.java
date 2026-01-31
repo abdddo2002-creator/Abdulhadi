@@ -17,10 +17,12 @@ import java.util.Optional;
 public class PersonService extends BaseService<Person, PersonDTO, PersonRepository> {
 
     private final PasswordEncoder passwordEncoder;
+    private final PersonRepository personRepository;
 
-    public PersonService(PersonRepository repository, PersonMapper mapper, PasswordEncoder passwordEncoder) {
+    public PersonService(PersonRepository repository, PersonMapper mapper, PasswordEncoder passwordEncoder, PersonRepository personRepository) {
         super(repository, mapper);
         this.passwordEncoder = passwordEncoder;
+        this.personRepository = personRepository;
     }
 
     public Optional<PersonDTO> findByEmail(String email) {
@@ -45,16 +47,23 @@ public class PersonService extends BaseService<Person, PersonDTO, PersonReposito
     }
 
     @Transactional
-    public void changePassword(Long uuid, String oldPassword, String newPassword) {
-        Person person = repository.findByUuid(uuid)
-                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.PERSON_NOT_FOUND));
+    public void changePassword(Long personUuid, String oldPassword, String newPassword) {
+        Person person = personRepository.findByUuid(personUuid)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
+        // 1. Altes Passwort prüfen
         if (!passwordEncoder.matches(oldPassword, person.getPasswordHash())) {
-            throw new BokerfiException(BokerfiErrorCode.LOGIN_FAILED);
+            throw new IllegalArgumentException("Old password does not match");
         }
 
+        // 2. Neues Passwort grob validieren (Min-Länge o.Ä. – aber nicht zu streng)
+        if (newPassword == null || newPassword.length() < 6) {
+            throw new IllegalArgumentException("New password too short");
+        }
+
+        // 3. Neues Passwort setzen
         person.setPasswordHash(passwordEncoder.encode(newPassword));
-        repository.save(person);
+        personRepository.save(person);
     }
 
     @Override

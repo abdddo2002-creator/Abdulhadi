@@ -59,6 +59,7 @@ public class PersonController {
         return ResponseEntity.ok().eTag(eTag).body(versionedDto.getDto());
     }
 
+
     @PatchMapping("/{uuid}")
     public ResponseEntity<PersonDTO> updatePersonPatch(
             @PathVariable("uuid") Long uuid,
