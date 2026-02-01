@@ -10,6 +10,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
+@jakarta.persistence.Table(name = "assets")
 public class Asset extends DBEntity {
 
     private String name;

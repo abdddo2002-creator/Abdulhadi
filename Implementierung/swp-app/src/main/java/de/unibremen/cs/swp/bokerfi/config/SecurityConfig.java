@@ -52,8 +52,9 @@ public class SecurityConfig {
                                                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                                                 .requestMatchers("/", "/index.html", "/css/**", "/js/**",
                                                                 "/favicon.ico")
-                                                .permitAll() // <--- HERE
+                                                .permitAll()
                                                 .requestMatchers("/v1/auth/**").permitAll()
+                                                .requestMatchers(HttpMethod.POST, "/v1/users").permitAll() // Registration
                                                 .requestMatchers("/v1/health").permitAll()
                                                 .requestMatchers("/error").permitAll()
 

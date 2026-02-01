@@ -8,6 +8,7 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
+@jakarta.persistence.Table(name = "reservations")
 @Getter
 @Setter
 public class Reservation extends DBEntity { // <--- WICHTIG: "extends DBEntity" hat gefehlt!

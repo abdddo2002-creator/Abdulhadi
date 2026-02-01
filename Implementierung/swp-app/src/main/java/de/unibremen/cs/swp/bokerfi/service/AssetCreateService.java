@@ -58,6 +58,11 @@ public class AssetCreateService extends BaseCreateService<Asset, AssetCreateDTO,
         org.slf4j.LoggerFactory.getLogger(AssetCreateService.class).info("DEBUG: Create DTO: {}", dto);
 
         // Validierung + Referenzen setzen
+        if (dto.inventoryNumber() == null || dto.inventoryNumber().isBlank()) {
+            String generated = "INV-" + System.currentTimeMillis() % 1000000;
+            asset.setInventoryNumber(generated);
+        }
+
         validate(asset, dto);
 
         Asset saved = assetRepository.save(asset);
@@ -81,30 +86,43 @@ public class AssetCreateService extends BaseCreateService<Asset, AssetCreateDTO,
             throw new BokerfiException(BokerfiErrorCode.ASSET_ALREADY_EXISTS);
         }
 
-        // AssetType setzen (hier bleiben wir bei uuid – Tests funktionieren)
+        // AssetType setzen – uuid ODER id akzeptieren
         if (dto.assetTypeUuid() != null) {
             AssetType assetType = assetTypeRepository.findByUuid(dto.assetTypeUuid())
-                    .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
-            asset.setAssetType(assetType);
+                    .orElseGet(() -> assetTypeRepository.findById(dto.assetTypeUuid()).orElse(null));
+
+            if (assetType != null) {
+                asset.setAssetType(assetType);
+            } else {
+                org.slf4j.LoggerFactory.getLogger(AssetCreateService.class)
+                        .warn("DEBUG: Could not resolve AssetType for {}", dto.assetTypeUuid());
+            }
         }
 
-        // Location setzen – jetzt uuid ODER id akzeptieren
+        // Location setzen – uuid ODER id akzeptieren
         if (dto.locationUuid() != null) {
             Location location = locationRepository.findByUuid(dto.locationUuid())
-                    .orElseGet(() -> locationRepository.findById(dto.locationUuid())
-                            .orElse(null)); // <- WICHTIG: kein Throw mehr hier
+                    .orElseGet(() -> locationRepository.findById(dto.locationUuid()).orElse(null));
 
             if (location != null) {
                 asset.setLocation(location);
+            } else {
+                org.slf4j.LoggerFactory.getLogger(AssetCreateService.class)
+                        .warn("DEBUG: Could not resolve Location for {}", dto.locationUuid());
             }
-            // Falls nicht gefunden: Location bleibt null, aber wir brechen den Create NICHT mit 404 ab.
         }
 
-        // Assignee setzen (hier ebenfalls wie gehabt, Tests sind grün)
+        // Assignee setzen – uuid ODER id akzeptieren
         if (dto.assigneeUuid() != null) {
             var person = personRepository.findByUuid(dto.assigneeUuid())
-                    .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.ENTITY_DOES_NOT_EXIST));
-            asset.setAssignee(person);
+                    .orElseGet(() -> personRepository.findById(dto.assigneeUuid()).orElse(null));
+
+            if (person != null) {
+                asset.setAssignee(person);
+            } else {
+                org.slf4j.LoggerFactory.getLogger(AssetCreateService.class)
+                        .warn("DEBUG: Could not resolve Assignee for {}", dto.assigneeUuid());
+            }
         }
 
         // Attribute-FK setzen

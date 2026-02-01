@@ -17,6 +17,7 @@ import lombok.ToString;
  * Markiert als JPA-Entität für die Datenbankabbildung.
  */
 @Entity
+@jakarta.persistence.Table(name = "persons")
 @Getter
 @Setter
 @ToString(callSuper = true)

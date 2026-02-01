@@ -69,34 +69,53 @@ function toggleDarkMode() {
 
 // ====== ASSETS (GERÄTE) ======
 async function loadAssets() {
-    const res = await apiFetch('/assets');
-    if (!res.ok) return console.error("Fehler beim Laden der Assets");
-    const assets = await res.json();
+    const list = document.getElementById('assetList');
+    if (!list) return;
 
-    const container = document.getElementById('assetList');
-    if (!container) return;
+    try {
+        const res = await apiFetch('/assets');
+        if (!res.ok) throw new Error("Assets konnten nicht geladen werden");
+        const assets = await res.json();
+        list.innerHTML = '';
 
-    container.innerHTML = assets.map(asset => {
-        const typeName = assetTypeMap[asset.assetTypeId] || "Unbekannt";
-        const locName = locationMap[asset.locationId] || "Unbekannt";
-        const statusBadge = asset.isActive
-            ? '<span class="badge bg-success bg-opacity-10 text-success">Aktiv</span>'
-            : '<span class="badge bg-secondary bg-opacity-10 text-secondary">Inaktiv</span>';
+        assets.forEach(asset => {
+            const tr = document.createElement('tr');
 
-        return `
-        <tr>
-            <td class="fw-medium">${asset.name}</td>
-            <td class="text-muted"><small>${asset.inventoryNumber}</small></td>
-            <td><span class="badge bg-primary bg-opacity-10 text-primary">${typeName}</span></td>
-            <td>${locName}</td>
-            <td>${statusBadge}</td>
-            <td>
-                <button class="btn btn-sm btn-icon text-danger" onclick="deleteAsset('${asset.id}')" title="Löschen">
-                    <i class="bi bi-trash"></i>
-                </button>
-            </td>
-        </tr>`;
-    }).join('');
+            // Map values safely
+            const typeName = asset.type ? asset.type.name : 'Unbekannt';
+            const locName = asset.location ? asset.location.name : 'Unbekannt';
+
+            let statusClass = 'bg-secondary-subtle';
+            let statusText = asset.status || 'UNBEKANNT';
+
+            if (statusText === 'AVAILABLE' || statusText === 'FREI') {
+                statusClass = 'bg-success-subtle';
+                statusText = 'Verfügbar';
+            } else if (statusText === 'IN_USE' || statusText === 'BESETZT') {
+                statusClass = 'bg-primary-subtle';
+                statusText = 'In Benutzung';
+            }
+
+            tr.innerHTML = `
+                <td class="ps-4">
+                    <div class="fw-bold text-main">${asset.name}</div>
+                    <div class="text-muted extra-small">${asset.uuid || ''}</div>
+                </td>
+                <td><code class="text-accent-secondary">${asset.inventoryNumber || '-'}</code></td>
+                <td><span class="badge bg-light text-dark border">${typeName}</span></td>
+                <td><span class="text-muted"><i class="bi bi-geo-alt small me-1"></i>${locName}</span></td>
+                <td><span class="badge ${statusClass}">${statusText}</span></td>
+                <td class="text-end pe-4">
+                    <button class="btn btn-sm btn-light-premium" onclick="deleteAsset('${asset.uuid}')">
+                        <i class="bi bi-trash text-danger"></i>
+                    </button>
+                </td>
+            `;
+            list.appendChild(tr);
+        });
+    } catch (err) {
+        console.error('Failed to load assets:', err);
+    }
 }
 
 async function createAsset() {
@@ -105,33 +124,59 @@ async function createAsset() {
 }
 
 async function submitCreateAsset() {
-    // Inventory Number wird vom Backend generiert
-    const data = {
-        name: document.getElementById('newAssetName').value,
-        // inventoryNumber: removed as requested (auto-generated)
-        purchaseDate: document.getElementById('newAssetDate').value,
-        assetTypeId: document.getElementById('newAssetType').value,
-        locationId: document.getElementById('newAssetLoc').value,
-        isActive: true
-    };
+    const name = document.getElementById('newAssetName').value;
+    const purchaseDate = document.getElementById('newAssetDate').value;
+    const assetTypeId = document.getElementById('newAssetType').value;
+    const locationId = document.getElementById('newAssetLoc').value;
 
-    const res = await apiFetch('/assets', 'POST', data);
-    if (res.ok) {
+    if (!name || !purchaseDate || !assetTypeId || !locationId) {
+        showMessage('Bitte alle Pflichtfelder ausfüllen.', 'danger');
+        return;
+    }
+
+    try {
+        const payload = {
+            name,
+            purchaseDate,
+            assetTypeId: parseInt(assetTypeId),
+            locationId: parseInt(locationId)
+        };
+
+        console.log('Creating asset with payload:', payload);
+        const res = await apiFetch('/assets', {
+            method: 'POST',
+            body: payload
+        });
+
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || "Fehler beim Erstellen");
+        }
+
+        const result = await res.json();
         bootstrap.Modal.getInstance(document.getElementById('createAssetModal')).hide();
-        await loadAssets();
-        showMessage("Gerät erfolgreich erstellt", "success");
-    } else {
-        const err = await res.json().catch(() => ({}));
-        const msg = err.message || `Fehler ${res.status}: ${res.statusText}`;
-        showMessage(msg, "danger");
+        showMessage(`Asset "${result.name}" erfolgreich erstellt.`, 'success');
+        loadAssets();
+    } catch (err) {
+        console.error('Create asset failed:', err);
+        showMessage('Fehler beim Erstellen des Assets. Bitte Eingaben prüfen.', 'danger');
     }
 }
 
 async function deleteAsset(id) {
     if (!confirm("Gerät wirklich löschen?")) return;
-    const res = await apiFetch(`/assets/${id}`, 'DELETE');
-    if (res.ok) await loadAssets();
-    else showMessage("Löschen fehlgeschlagen", "danger");
+    try {
+        const res = await apiFetch(`/assets/${id}`, 'DELETE');
+        if (res.ok) {
+            await loadAssets();
+            showMessage("Gerät gelöscht", "success");
+        } else {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.message || "Löschen fehlgeschlagen");
+        }
+    } catch (err) {
+        showMessage(err.message || "Löschen fehlgeschlagen", "danger");
+    }
 }
 
 // ====== FACILITIES (RÄUME) ======
@@ -176,22 +221,40 @@ async function loadFacilities() {
 }
 
 async function createFacility() {
-    const name = prompt("Name des neuen Raums:");
+    document.getElementById('createFacilityForm').reset();
+    new bootstrap.Modal(document.getElementById('createFacilityModal')).show();
+}
+
+async function submitCreateFacility(event) {
+    if (event) event.preventDefault();
+    const name = document.getElementById('newFacName').value;
+
     if (!name) return;
-    const res = await apiFetch('/facilities', 'POST', { name });
-    if (res.ok) {
+
+    try {
+        const res = await apiFetch('/facilities', {
+            method: 'POST',
+            body: { name }
+        });
+
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || "Fehler beim Erstellen");
+        }
+
+        bootstrap.Modal.getInstance(document.getElementById('createFacilityModal')).hide();
         await loadFacilities();
-        await loadFacilitiesList(); // refresh dropdowns
-        showMessage("Raum erstellt", "success");
-    } else {
-        const err = await res.json().catch(() => ({}));
+        await loadFacilitiesList();
+        showMessage("Raum erfolgreich erstellt", "success");
+    } catch (err) {
+        console.error('Create facility failed:', err);
         showMessage(err.message || "Fehler beim Erstellen des Raums", "danger");
     }
 }
 
 async function deleteFacility(uuid) {
     if (!confirm("Raum löschen?")) return;
-    const res = await apiFetch(`/facilities/${uuid}`, 'DELETE');
+    const res = await apiFetch(`/facilities/${uuid}`, { method: 'DELETE' });
     if (res.ok) {
         await loadFacilities();
         await loadFacilitiesList();
@@ -275,53 +338,83 @@ async function deleteReservation(uuid) {
     if (res.ok) {
         await loadReservations();
         showMessage("Reservierung storniert", "success");
-    } else showMessage("Fehler beim Stornieren", "danger");
+    } else {
+        const err = await res.json().catch(() => ({}));
+        showMessage(err.message || "Fehler beim Stornieren", "danger");
+    }
 }
 
 // ====== METADATA (TYPES & LOCATIONS) ======
 async function loadAssetTypes() {
-    const res = await apiFetch('/asset-types');
-    if (!res.ok) return;
-    const types = await res.json();
+    try {
+        const res = await apiFetch('/assets/types');
+        if (!res.ok) throw new Error("Typen konnten nicht geladen werden");
+        const types = await res.json();
+        assetTypeMap = {};
+        const select = document.getElementById('newAssetType');
+        if (select) select.innerHTML = '<option value="">Typ wählen...</option>';
 
-    assetTypeMap = {};
-    const select = document.getElementById('newAssetType');
-    if (select) select.innerHTML = '<option value="">Typ wählen...</option>';
+        types.forEach(t => {
+            assetTypeMap[t.id] = t.name;
+            if (select) select.innerHTML += `<option value="${t.id}">${t.name}</option>`;
+        });
 
-    types.forEach(t => {
-        assetTypeMap[t.id] = t.name;
-        if (select) select.innerHTML += `<option value="${t.id}">${t.name}</option>`;
-    });
-
-    // Render side list if visible
-    const list = document.getElementById('typeList');
-    if (list) {
-        list.innerHTML = types.map(t => `
-            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-0">
-                <span>${t.name}</span>
-                <button class="btn btn-sm text-danger" onclick="deleteAssetType('${t.id}')">&times;</button>
-            </li>
-        `).join('');
+        const list = document.getElementById('typeList');
+        if (list) {
+            list.innerHTML = types.map(t => `
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-0">
+                    <span class="text-main">${t.name}</span>
+                    <button class="btn btn-sm btn-light-premium rounded-circle" onclick="deleteAssetType('${t.uuid || t.id}')">
+                        <i class="bi bi-x small text-danger"></i>
+                    </button>
+                </li>
+            `).join('');
+        }
+    } catch (err) {
+        console.error('Failed to load asset types:', err);
     }
 }
 
 async function createAssetType() {
-    const name = prompt("Name des neuen Typs:");
+    document.getElementById('createTypeForm').reset();
+    new bootstrap.Modal(document.getElementById('createTypeModal')).show();
+}
+
+async function submitCreateAssetType(event) {
+    if (event) event.preventDefault();
+    const name = document.getElementById('newTypeName').value;
+    const description = document.getElementById('newTypeDesc').value;
+
     if (!name) return;
-    const res = await apiFetch('/asset-types', 'POST', { name });
-    if (res.ok) {
+
+    try {
+        const res = await apiFetch('/assets/types', {
+            method: 'POST',
+            body: { name, description }
+        });
+
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || "Fehler beim Erstellen");
+        }
+
+        bootstrap.Modal.getInstance(document.getElementById('createTypeModal')).hide();
         await loadAssetTypes();
-        showMessage("Kategorie erstellt", "success");
-    } else {
-        const err = await res.json().catch(() => ({}));
+        showMessage("Kategorie erfolgreich erstellt", "success");
+    } catch (err) {
+        console.error('Create type failed:', err);
         showMessage(err.message || "Fehler beim Erstellen der Kategorie", "danger");
     }
 }
 
 async function deleteAssetType(id) {
-    if (!confirm("Löschen?")) return;
-    const res = await apiFetch(`/asset-types/${id}`, 'DELETE');
-    if (res.ok) await loadAssetTypes();
+    if (!confirm("Kategorie wirklich löschen?")) return;
+    try {
+        const res = await apiFetch(`/assets/types/${id}`, { method: 'DELETE' });
+        await loadAssetTypes();
+    } catch (err) {
+        showMessage("Löschen fehlgeschlagen", "danger");
+    }
 }
 
 async function loadLocations() {
@@ -342,61 +435,100 @@ async function loadLocations() {
     if (list) {
         list.innerHTML = locs.map(l => `
             <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-0">
-                <span>${l.name}</span>
-                <button class="btn btn-sm text-danger" onclick="deleteLocation('${l.id}')">&times;</button>
+                <span class="text-main">${l.name} <small class="text-muted ms-1">(${l.code})</small></span>
+                <button class="btn btn-sm btn-light-premium rounded-circle" onclick="deleteLocation('${l.uuid || l.id}')">
+                    <i class="bi bi-x small text-danger"></i>
+                </button>
             </li>
         `).join('');
     }
 }
 
 async function createLocation() {
-    const name = prompt("Name des neuen Orts:");
-    if (!name) return;
+    document.getElementById('createLocationForm').reset();
+    new bootstrap.Modal(document.getElementById('createLocationModal')).show();
+}
 
-    // Backend requires 'code' (LocationCreateDTO). Auto-generate or asking user.
-    // Simple auto-gen: Uppercase first 3 chars or "LOC"
-    const code = (name.length >= 3 ? name.substring(0, 3) : name + "X").toUpperCase();
+async function submitCreateLocation(event) {
+    if (event) event.preventDefault();
+    const name = document.getElementById('newLocName').value;
+    const code = document.getElementById('newLocCode').value;
 
-    const res = await apiFetch('/locations', 'POST', { name, code });
-    if (res.ok) {
+    if (!name || !code) return;
+
+    try {
+        const res = await apiFetch('/locations', {
+            method: 'POST',
+            body: { name, code }
+        });
+
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || "Fehler beim Erstellen");
+        }
+
+        bootstrap.Modal.getInstance(document.getElementById('createLocationModal')).hide();
         await loadLocations();
-        showMessage("Standort erstellt", "success");
-    } else {
-        const err = await res.json().catch(() => ({}));
+        showMessage("Standort erfolgreich erstellt", "success");
+    } catch (err) {
+        console.error('Create location failed:', err);
         showMessage(err.message || "Fehler beim Erstellen des Standorts", "danger");
     }
 }
 
 async function deleteLocation(id) {
-    if (!confirm("Löschen?")) return;
-    const res = await apiFetch(`/locations/${id}`, 'DELETE');
-    if (res.ok) await loadLocations();
+    if (!confirm("Standort wirklich löschen?")) return;
+    try {
+        await apiFetch(`/locations/${id}`, { method: 'DELETE' });
+        await loadLocations();
+    } catch (err) {
+        showMessage("Löschen fehlgeschlagen", "danger");
+    }
 }
 
 // ====== USERS ======
 async function loadUsers() {
-    const res = await apiFetch('/users');
-    if (!res.ok) return;
-    const users = await res.json();
-    const tbody = document.getElementById('userList');
-    if (!tbody) return;
-    tbody.innerHTML = users.map(u => `
-        <tr>
-            <td class="fw-medium">${u.email}</td> <!-- Using Email as primary -->
-            <td>${u.firstName || '-'} ${u.lastName || '-'}</td>
-            <td><span class="badge bg-secondary bg-opacity-10 text-secondary">${u.role}</span></td>
-            <td>
-                <button class="btn btn-sm btn-icon text-danger" onclick="deleteUser('${u.id}')"><i class="bi bi-trash"></i></button>
-            </td>
-        </tr>
-    `).join('');
+    try {
+        const res = await apiFetch('/users');
+        if (!res.ok) throw new Error("Benutzer konnten nicht geladen werden");
+        const users = await res.json();
+        const tbody = document.getElementById('userList');
+        if (!tbody) return;
+
+        if (users.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Keine Benutzer gefunden.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = users.map(u => `
+            <tr>
+                <td class="ps-4">
+                    <div class="fw-bold text-main">${u.email}</div>
+                    <div class="text-muted extra-small">${u.uuid || ''}</div>
+                </td>
+                <td>${u.firstName || '-'} ${u.lastName || '-'}</td>
+                <td><span class="badge bg-light text-dark border">${u.role}</span></td>
+                <td class="text-end pe-4">
+                    <button class="btn btn-sm btn-light-premium" onclick="deleteUser('${u.uuid || u.id}')">
+                        <i class="bi bi-trash text-danger"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    } catch (err) {
+        console.error('Failed to load users:', err);
+    }
 }
 
 async function deleteUser(id) {
-    if (!confirm("Löschen?")) return;
-    const res = await apiFetch(`/users/${id}`, 'DELETE');
-    if (res.ok) await loadUsers();
-    else alert("Fehler");
+    if (!confirm("Benutzer wirklich löschen?")) return;
+    try {
+        await apiFetch(`/users/${id}`, { method: 'DELETE' });
+        await loadUsers();
+    } catch (err) {
+        console.error('Delete user failed:', err);
+        showMessage("Fehler beim Löschen des Benutzers", "danger");
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -21,16 +21,17 @@ import java.time.LocalTime;
 import java.util.UUID;
 
 @Service
-public class ReservationCreateService extends BaseCreateService<Reservation, ReservationCreateDTO, ReservationDTO, ReservationRepository> {
+public class ReservationCreateService
+        extends BaseCreateService<Reservation, ReservationCreateDTO, ReservationDTO, ReservationRepository> {
 
     private final PersonRepository personRepository;
     private final FacilityRepository facilityRepository;
 
     public ReservationCreateService(ReservationRepository repository,
-                                    ReservationCreateMapper createMapper,
-                                    ReservationMapper responseMapper,
-                                    PersonRepository personRepository,
-                                    FacilityRepository facilityRepository) {
+            ReservationCreateMapper createMapper,
+            ReservationMapper responseMapper,
+            PersonRepository personRepository,
+            FacilityRepository facilityRepository) {
         super(repository, createMapper, responseMapper);
         this.personRepository = personRepository;
         this.facilityRepository = facilityRepository;
@@ -78,12 +79,16 @@ public class ReservationCreateService extends BaseCreateService<Reservation, Res
             throw new BokerfiException(BokerfiErrorCode.RESERVATION_CONFLICT);
         }
 
-        // 5. Verknüpfungen laden
+        // 5. Verknüpfungen laden (uuid ODER id)
         Person person = personRepository.findByUuid(createDto.personUuid())
-                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.PERSON_DOES_NOT_EXIST));
+                .orElseGet(() -> personRepository.findById(createDto.personUuid()).orElse(null));
+        if (person == null)
+            throw new BokerfiException(BokerfiErrorCode.PERSON_DOES_NOT_EXIST);
 
         Facility facility = facilityRepository.findByUuid(createDto.facilityUuid())
-                .orElseThrow(() -> new BokerfiException(BokerfiErrorCode.FACILITY_DOES_NOT_EXIST));
+                .orElseGet(() -> facilityRepository.findById(createDto.facilityUuid()).orElse(null));
+        if (facility == null)
+            throw new BokerfiException(BokerfiErrorCode.FACILITY_DOES_NOT_EXIST);
 
         // 6. Alles in die Entity schreiben
         entity.setStart(start);

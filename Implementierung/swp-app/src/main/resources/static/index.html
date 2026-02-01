@@ -3,390 +3,582 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Bokerfi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapzarap | Smart Inventory Management</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <!-- Custom CSS -->
     <link href="css/style.css" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Dark Mode Toggle -->
-    <div style="position: absolute; top: 1rem; right: 1rem; z-index: 1050;">
-        <button class="btn btn-outline-secondary btn-sm rounded-circle shadow-sm" onclick="toggleDarkMode()">
-            <i id="darkModeIcon" class="bi bi-moon-fill"></i>
-        </button>
-    </div>
+<!-- Background Decoration -->
+<div class="bg-decoration"></div>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg sticky-top mb-4 d-none" id="mainNav">
-        <div class="container">
+<!-- Dark Mode Toggle -->
+<div class="top-actions">
+    <button class="btn-theme-toggle" onclick="toggleDarkMode()" title="Design umschalten">
+        <i id="darkModeIcon" class="bi bi-moon-stars-fill"></i>
+    </button>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top d-none" id="mainNav">
+    <div class="container">
             <span class="navbar-brand d-flex align-items-center gap-2" onclick="showView('view-dashboard')">
-                <i class="bi bi-grid-1x2-fill"></i> Bokerfi
+                <div class="brand-logo">
+                    <i class="bi bi-intersect"></i>
+                </div>
+                <span class="brand-text">Zapzarap</span>
             </span>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#" data-tab="assets" onclick="switchTab('assets')">Geräte</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-secondary" href="#" data-tab="facilities"
-                            onclick="switchTab('facilities')">Räume</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-secondary" href="#" data-tab="reservations"
-                            onclick="switchTab('reservations')">Buchungen</a>
-                    </li>
-                    <li class="nav-item" id="nav-users">
-                        <a class="nav-link text-secondary" href="#" data-tab="users"
-                            onclick="switchTab('users')">Benutzer</a>
-                    </li>
-                </ul>
-            </div>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" data-tab="assets" onclick="switchTab('assets')">
+                        <i class="bi bi-laptop me-2"></i>Geräte
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-tab="facilities" onclick="switchTab('facilities')">
+                        <i class="bi bi-door-open me-2"></i>Räume
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-tab="reservations" onclick="switchTab('reservations')">
+                        <i class="bi bi-calendar-event me-2"></i>Buchungen
+                    </a>
+                </li>
+                <li class="nav-item d-none" id="nav-users">
+                    <a class="nav-link" href="#" data-tab="users" onclick="switchTab('users')">
+                        <i class="bi bi-people me-2"></i>Benutzer
+                    </a>
+                </li>
+            </ul>
 
             <div class="d-flex align-items-center gap-3">
-                <span class="fw-bold text-primary small" id="userDisplay"></span>
-                <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="logout()">
-                    Logout
+                <div class="user-profile d-flex align-items-center gap-2">
+                    <div class="avatar-sm" id="userAvatar">Z</div>
+                    <span id="userDisplay" class="fw-semibold small"></span>
+                </div>
+                <button class="btn btn-logout" onclick="logout()" title="Abmelden">
+                    <i class="bi bi-box-arrow-right"></i>
                 </button>
             </div>
         </div>
-    </nav>
+    </div>
+</nav>
 
-    <div class="container py-3">
-        <div id="messageBox" class="alert d-none shadow-sm border-0"></div>
+<div class="container py-4">
+    <div id="messageBox" class="alert d-none shadow-sm border-0 animate-slide-in"></div>
 
-        <!-- LANDING / LOGIN -->
-        <section id="view-home" class="text-center view-section" style="margin-top: 10vh;">
-            <div class="mb-4">
-                <i class="bi bi-grid-1x2-fill text-primary" style="font-size: 4rem;"></i>
+    <!-- LANDING / LOGIN -->
+    <section id="view-home" class="text-center view-section min-vh-75 d-flex flex-column justify-content-center">
+        <div class="hero-content">
+            <div class="hero-logo mb-4 animate-bounce">
+                <i class="bi bi-intersect text-gradient" style="font-size: 5rem;"></i>
             </div>
-            <h1 class="display-5 fw-bold mb-3">Willkommen bei Bokerfi</h1>
-            <p class="lead text-muted mb-5">
-                Professionelle Verwaltung für Inventar und Räumlichkeiten.
+            <h1 class="display-3 fw-bold mb-3 tracking-tight">Zapzarap</h1>
+            <p class="lead text-secondary mb-5 mx-auto" style="max-width: 600px;">
+                Die intuitivste Art, dein Inventar und deine Räumlichkeiten zu verwalten.
+                Schnell, effizient und modern.
             </p>
             <div class="d-flex gap-3 justify-content-center">
-                <button class="btn btn-primary btn-lg px-5 shadow-sm" onclick="showView('view-login')">Anmelden</button>
-                <button class="btn btn-outline-primary btn-lg px-5"
-                    onclick="showView('view-register')">Registrieren</button>
+                <button class="btn btn-primary-premium btn-lg px-5 shadow-lg" onclick="showView('view-login')">
+                    Anmelden <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+                <button class="btn btn-secondary-premium btn-lg px-5" onclick="showView('view-register')">
+                    Registrieren
+                </button>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- LOGIN FORM -->
-        <section id="view-login" class="view-section d-none">
-            <div class="row justify-content-center">
-                <div class="col-md-5 col-lg-4">
-                    <div class="card border-0 shadow-lg">
-                        <div class="card-body p-4 p-md-5">
-                            <div class="text-center mb-4">
-                                <h3 class="fw-bold">Login</h3>
-                                <p class="text-muted small">Bitte melden Sie sich an</p>
-                            </div>
-                            <form onsubmit="handleLogin(event)">
-                                <div class="mb-3">
-                                    <label class="form-label small fw-bold text-muted">E-MAIL</label>
-                                    <input type="email" id="loginEmail" class="form-control"
-                                        placeholder="name@example.com" required>
-                                </div>
-                                <div class="mb-4">
-                                    <label class="form-label small fw-bold text-muted">PASSWORT</label>
-                                    <input type="password" id="loginPassword" class="form-control"
-                                        placeholder="••••••••" required>
-                                </div>
-                                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Einloggen</button>
-                            </form>
-                            <hr class="my-4 text-muted opacity-25">
-                            <div class="text-center">
-                                <button class="btn btn-link text-decoration-none text-muted"
-                                    onclick="showView('view-register')">Konto erstellen</button>
-                                <br>
-                                <button class="btn btn-link text-decoration-none text-muted small mt-2"
-                                    onclick="showView('view-home')">Zurück</button>
-                            </div>
+    <!-- LOGIN FORM -->
+    <section id="view-login" class="view-section d-none">
+        <div class="row justify-content-center align-items-center min-vh-75">
+            <div class="col-md-5 col-lg-4">
+                <div class="glass-card p-4 p-md-5">
+                    <div class="text-center mb-5">
+                        <div class="brand-logo mx-auto mb-3">
+                            <i class="bi bi-lock-fill"></i>
+                        </div>
+                        <h3 class="fw-bold h2 mb-2">Willkommen zurück</h3>
+                        <p class="text-secondary small">Logge dich in deinen Account ein</p>
+                    </div>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-floating mb-3">
+                            <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com"
+                                   required>
+                            <label for="loginEmail">E-Mail Adresse</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Passwort"
+                                   required>
+                            <label for="loginPassword">Passwort</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary-premium w-100 py-3 fw-bold mt-2">
+                            Einloggen
+                        </button>
+                    </form>
+                    <div class="text-center mt-5 pt-3 border-top border-light-subtle">
+                        <p class="text-secondary small mb-2">Noch kein Konto?</p>
+                        <button class="btn btn-link link-primary fw-semibold p-0"
+                                onclick="showView('view-register')">
+                            Jetzt registrieren
+                        </button>
+                        <div class="mt-4">
+                            <button class="btn btn-sm btn-light rounded-pill px-3" onclick="showView('view-home')">
+                                <i class="bi bi-chevron-left small"></i> Zurück
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- REGISTER FORM -->
-        <section id="view-register" class="view-section d-none">
-            <div class="row justify-content-center">
-                <div class="col-md-6 col-lg-5">
-                    <div class="card border-0 shadow-lg">
-                        <div class="card-body p-4 p-md-5">
-                            <div class="text-center mb-4">
-                                <h3 class="fw-bold">Registrieren</h3>
-                            </div>
-                            <form onsubmit="handleRegister(event)">
-                                <div class="row g-2 mb-3">
-                                    <div class="col-6">
-                                        <label class="form-label small fw-bold text-muted">VORNAME</label>
-                                        <input type="text" id="regFirst" class="form-control" required>
-                                    </div>
-                                    <div class="col-6">
-                                        <label class="form-label small fw-bold text-muted">NACHNAME</label>
-                                        <input type="text" id="regLast" class="form-control" required>
-                                    </div>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label small fw-bold text-muted">E-MAIL</label>
-                                    <input type="email" id="regEmail" class="form-control" required>
-                                </div>
-                                <div class="mb-4">
-                                    <label class="form-label small fw-bold text-muted">PASSWORT</label>
-                                    <input type="password" id="regPassword" class="form-control" required>
-                                </div>
-                                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Absenden</button>
-                            </form>
-                            <div class="text-center mt-3">
-                                <button class="btn btn-link text-decoration-none text-muted"
-                                    onclick="showView('view-home')">Abbrechen</button>
-                            </div>
+    <!-- REGISTER FORM -->
+    <section id="view-register" class="view-section d-none">
+        <div class="row justify-content-center align-items-center min-vh-75">
+            <div class="col-md-6 col-lg-5">
+                <div class="glass-card p-4 p-md-5">
+                    <div class="text-center mb-5">
+                        <div class="brand-logo-alt mx-auto mb-3">
+                            <i class="bi bi-person-plus-fill"></i>
                         </div>
+                        <h3 class="fw-bold h2 mb-2">Registrierung</h3>
+                        <p class="text-secondary small">Erstelle ein neues Zapzarap Konto</p>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- DASHBOARD -->
-        <section id="view-dashboard" class="view-section d-none">
-
-            <!-- TAB 1: ASSETS (GERÄTE) -->
-            <div id="tab-assets" class="dashboard-tab">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div>
-                        <h2 class="h4 fw-bold mb-1">Geräteverwaltung</h2>
-                        <p class="text-muted small mb-0">Übersicht aller Assets</p>
-                    </div>
-                    <button class="btn btn-primary shadow-sm" onclick="createAsset()">
-                        <i class="bi bi-plus-lg me-1"></i> Neues Gerät
-                    </button>
-                </div>
-
-                <div class="card border-0 shadow-sm mb-4">
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead class="bg-light">
-                                    <tr>
-                                        <th>Name</th>
-                                        <th>Inventar-Nr.</th>
-                                        <th>Typ</th>
-                                        <th>Standort</th>
-                                        <th>Status</th>
-                                        <th class="text-end">Aktion</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="assetList"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row g-4">
-                    <!-- Asset Types -->
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
-                                <span class="text-muted small text-uppercase fw-bold ls-1">Kategorien</span>
-                                <button class="btn btn-sm btn-light text-primary fw-bold" onclick="createAssetType()">+
-                                    Neu</button>
-                            </div>
-                            <div class="card-body">
-                                <ul class="list-group list-group-flush" id="typeList"></ul>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Locations -->
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
-                                <span class="text-muted small text-uppercase fw-bold ls-1">Standorte</span>
-                                <button class="btn btn-sm btn-light text-primary fw-bold" onclick="createLocation()">+
-                                    Neu</button>
-                            </div>
-                            <div class="card-body">
-                                <ul class="list-group list-group-flush" id="locationList"></ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 2: FACILITIES (RÄUME) -->
-            <div id="tab-facilities" class="dashboard-tab d-none">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div>
-                        <h2 class="h4 fw-bold mb-1">Raumverwaltung</h2>
-                        <p class="text-muted small mb-0">Übersicht aller verfügbaren Räume</p>
-                    </div>
-                    <button class="btn btn-primary shadow-sm" onclick="createFacility()">
-                        <i class="bi bi-plus-lg me-1"></i> Neuer Raum
-                    </button>
-                </div>
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body p-0">
-                        <table class="table table-hover align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Bezeichnung</th>
-                                    <th class="text-end">Aktion</th>
-                                </tr>
-                            </thead>
-                            <tbody id="facilityListTable"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 3: RESERVATIONS (BUCHUNGEN) -->
-            <div id="tab-reservations" class="dashboard-tab d-none">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div>
-                        <h2 class="h4 fw-bold mb-1">Buchungsübersicht</h2>
-                        <p class="text-muted small mb-0">Alle Reservierungen im System</p>
-                    </div>
-                    <button class="btn btn-primary shadow-sm" onclick="createReservation()">
-                        <i class="bi bi-calendar-plus me-1"></i> Buchen
-                    </button>
-                </div>
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body p-0">
-                        <table class="table table-hover align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Zeitraum</th>
-                                    <th>Raum</th>
-                                    <th class="text-end">Aktion</th>
-                                </tr>
-                            </thead>
-                            <tbody id="reservationListTable"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 4: USERS (BENUTZER) -->
-            <div id="tab-users" class="dashboard-tab d-none">
-                <div class="mb-4">
-                    <h2 class="h4 fw-bold mb-1">Benutzerverwaltung</h2>
-                    <p class="text-muted small mb-0">Zugriff und Rollen verwalten (Admin)</p>
-                </div>
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body p-0">
-                        <table class="table table-hover align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>E-Mail</th>
-                                    <th>Name</th>
-                                    <th>Rolle</th>
-                                    <th class="text-end">Aktion</th>
-                                </tr>
-                            </thead>
-                            <tbody id="userList"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-    </div>
-
-    <!-- CREATE ASSET MODAL -->
-    <div class="modal fade" id="createAssetModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold">Neues Gerät anlegen</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="createAssetForm">
-                        <div class="mb-3"><label class="form-label text-muted small fw-bold">NAME</label><input
-                                type="text" id="newAssetName" class="form-control" placeholder="z.B. Laptop X1"
-                                required></div>
-                        <!-- Inventory Nr auto-generated -->
-                        <div class="mb-3"><label class="form-label text-muted small fw-bold">KAUFDATUM</label><input
-                                type="date" id="newAssetDate" class="form-control" required></div>
-                        <div class="row g-2">
+                    <form onsubmit="handleRegister(event)">
+                        <div class="row g-3 mb-3">
                             <div class="col-6">
-                                <label class="form-label text-muted small fw-bold">TYP</label>
+                                <div class="form-floating">
+                                    <input type="text" id="regFirst" class="form-control" placeholder="Vorname"
+                                           required>
+                                    <label for="regFirst">Vorname</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" id="regLast" class="form-control" placeholder="Nachname"
+                                           required>
+                                    <label for="regLast">Nachname</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" id="regEmail" class="form-control" placeholder="name@example.com"
+                                   required>
+                            <label for="regEmail">E-Mail Adresse</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <input type="password" id="regPassword" class="form-control" placeholder="Passwort"
+                                   required>
+                            <label for="regPassword">Passwort</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary-premium w-100 py-3 fw-bold">
+                            Konto erstellen
+                        </button>
+                    </form>
+                    <div class="text-center mt-4">
+                        <button class="btn btn-link link-secondary text-decoration-none small"
+                                onclick="showView('view-home')">
+                            Abbrechen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view-section d-none">
+
+        <!-- TAB 1: ASSETS -->
+        <div id="tab-assets" class="dashboard-tab">
+            <!-- Header mit Suchleiste + Button -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Gerätepark</h2>
+                    <p class="text-secondary small mb-0">Übersicht und Verwaltung aller Assets</p>
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row align-items-stretch gap-2">
+                    <!-- Suchleiste -->
+                    <div class="input-group" style="max-width: 320px;">
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+                        <input
+                                type="text"
+                                id="assetSearchInput"
+                                class="form-control"
+                                placeholder="Geräte, Inventar-Nr. oder Standort suchen..."
+                        >
+                    </div>
+
+                    <!-- Neues Gerät -->
+                    <button class="btn btn-primary-premium btn-icon-start shadow" onclick="createAsset()">
+                        <i class="bi bi-plus-lg"></i> Neues Gerät
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card overflow-hidden mb-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th class="ps-4">Gerätename</th>
+                            <th>Inventar-Nr.</th>
+                            <th>Kategorie</th>
+                            <th>Standort</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Aktionen</th>
+                        </tr>
+                        </thead>
+                        <tbody id="assetList">
+                        <!-- Assets will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card mb-0 h-100">
+                        <div class="card-header-premium border-0 d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-tags-fill text-primary"></i>
+                                <span class="fw-bold small text-uppercase ls-1">Kategorien</span>
+                            </div>
+                            <button class="btn btn-sm btn-light-premium" onclick="createAssetType()">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-3">
+                            <ul class="list-group list-group-flush list-premium" id="typeList"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card mb-0 h-100">
+                        <div class="card-header-premium border-0 d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-geo-alt-fill text-primary"></i>
+                                <span class="fw-bold small text-uppercase ls-1">Standorte</span>
+                            </div>
+                            <button class="btn btn-sm btn-light-premium" onclick="createLocation()">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-3">
+                            <ul class="list-group list-group-flush list-premium" id="locationList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: FACILITIES -->
+        <div id="tab-facilities" class="dashboard-tab d-none">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Raumverwaltung</h2>
+                    <p class="text-secondary small mb-0">Verfügbare Räume und Ressourcen</p>
+                </div>
+                <button class="btn btn-primary-premium btn-icon-start shadow" onclick="createFacility()">
+                    <i class="bi bi-house-add"></i> Raum anlegen
+                </button>
+            </div>
+            <div class="glass-card overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th class="ps-4">Raumbezeichnung</th>
+                            <th class="text-end pe-4">Aktionen</th>
+                        </tr>
+                        </thead>
+                        <tbody id="facilityListTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: RESERVATIONS -->
+        <div id="tab-reservations" class="dashboard-tab d-none">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <h2 class="h3 fw-bold mb-1">Buchungssystem</h2>
+                    <p class="text-secondary small mb-0">Belegungsplan und neue Reservierungen</p>
+                </div>
+                <button class="btn btn-primary-premium btn-icon-start shadow" onclick="createReservation()">
+                    <i class="bi bi-calendar-check"></i> Neue Buchung
+                </button>
+            </div>
+            <div class="glass-card overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th class="ps-4">Zeitraum</th>
+                            <th>Raum</th>
+                            <th class="text-end pe-4">Aktionen</th>
+                        </tr>
+                        </thead>
+                        <tbody id="reservationListTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: USERS -->
+        <div id="tab-users" class="dashboard-tab d-none">
+            <div class="mb-4">
+                <h2 class="h3 fw-bold mb-1">Benutzerkonten</h2>
+                <p class="text-secondary small mb-0">Administration von Profilen und Rechten</p>
+            </div>
+            <div class="glass-card overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th class="ps-4">E-Mail</th>
+                            <th>Vollständiger Name</th>
+                            <th>Rolle</th>
+                            <th class="text-end pe-4">Aktionen</th>
+                        </tr>
+                        </thead>
+                        <tbody id="userList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- CREATE ASSET MODAL -->
+<div class="modal fade" id="createAssetModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Neues Asset hinzufügen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body pt-4">
+                <form id="createAssetForm">
+                    <div class="form-floating mb-3">
+                        <input type="text" id="newAssetName" class="form-control" placeholder="Gerätename" required>
+                        <label for="newAssetName">Gerätename (z.B. MacBook Pro 16)</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="date" id="newAssetDate" class="form-control" required>
+                        <label for="newAssetDate">Kaufdatum</label>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="form-floating">
                                 <select id="newAssetType" class="form-select" required></select>
+                                <label for="newAssetType">Kategorie</label>
                             </div>
-                            <div class="col-6">
-                                <label class="form-label text-muted small fw-bold">STANDORT</label>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-floating">
                                 <select id="newAssetLoc" class="form-select" required></select>
+                                <label for="newAssetLoc">Standort</label>
                             </div>
                         </div>
-                    </form>
-                </div>
-                <div class="modal-footer border-0 pt-0">
-                    <button type="button" class="btn btn-link text-muted text-decoration-none"
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-3">
+                <button type="button" class="btn btn-link text-secondary text-decoration-none"
                         data-bs-dismiss="modal">Abbrechen</button>
-                    <button type="button" class="btn btn-primary px-4" onclick="submitCreateAsset()">Erstellen</button>
-                </div>
+                <button type="button" class="btn btn-primary-premium px-4"
+                        onclick="submitCreateAsset()">Speichern</button>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- CREATE RESERVATION MODAL -->
-    <div class="modal fade" id="createReservationModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold">Raum buchen</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="createReservationForm">
-                        <div class="mb-3">
-                            <label class="form-label text-muted small fw-bold">RAUM</label>
-                            <select id="resFacility" class="form-select" required></select>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label text-muted small fw-bold">DATUM</label>
-                            <input type="date" id="resDate" class="form-control" required>
-                        </div>
-                        <div class="row g-2">
-                            <div class="col-6">
-                                <label class="form-label text-muted small fw-bold">START</label>
+<!-- CREATE RESERVATION MODAL -->
+<div class="modal fade" id="createReservationModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Termin reservieren</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body pt-4">
+                <form id="createReservationForm">
+                    <div class="form-floating mb-3">
+                        <select id="resFacility" class="form-select" required></select>
+                        <label for="resFacility">Raum / Facility</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="date" id="resDate" class="form-control" required>
+                        <label for="resDate">Datum</label>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="form-floating">
                                 <input type="time" id="resStart" class="form-control" required>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label text-muted small fw-bold">ENDE</label>
-                                <input type="time" id="resEnd" class="form-control" required>
+                                <label for="resStart">Startzeit</label>
                             </div>
                         </div>
-                    </form>
-                </div>
-                <div class="modal-footer border-0 pt-0">
-                    <button type="button" class="btn btn-link text-muted text-decoration-none"
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input type="time" id="resEnd" class="form-control" required>
+                                <label for="resEnd">Endzeit</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-3">
+                <button type="button" class="btn btn-link text-secondary text-decoration-none"
                         data-bs-dismiss="modal">Abbrechen</button>
-                    <button type="button" class="btn btn-primary px-4"
+                <button type="button" class="btn btn-primary-premium px-4"
                         onclick="submitCreateReservation()">Buchen</button>
-                </div>
             </div>
         </div>
     </div>
-    <link href="css/style.css?v=2" rel="stylesheet">
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/api.js?v=2"></script>
-    <script src="js/auth.js?v=2"></script>
-    <script src="js/dashboard.js?v=2"></script>
-    <script>
-        function showView(viewId) {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.add('d-none'));
-            document.getElementById(viewId).classList.remove('d-none');
-            document.getElementById('messageBox').classList.add('d-none');
-        }
-    </script>
+<!-- Create Type Modal -->
+<div class="modal fade" id="createTypeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Neue Kategorie</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createTypeForm" onsubmit="submitCreateAssetType(event)">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="newTypeName" placeholder="Name" required>
+                        <label for="newTypeName">Kategoriename (z.B. Hardware)</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                            <textarea class="form-control" id="newTypeDesc" placeholder="Beschreibung"
+                                      style="height: 100px"></textarea>
+                        <label for="newTypeDesc">Beschreibung (optional)</label>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-link text-secondary text-decoration-none"
+                                data-bs-dismiss="modal">Abbrechen</button>
+                        <button type="submit" class="btn btn-primary-premium px-4 border-0">Speichern</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Location Modal -->
+<div class="modal fade" id="createLocationModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Neuer Standort</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createLocationForm" onsubmit="submitCreateLocation(event)">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="newLocName" placeholder="Name" required>
+                        <label for="newLocName">Standortname (z.B. Campus Bremen)</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="newLocCode" placeholder="Code" required>
+                        <label for="newLocCode">Kürzel (z.B. HB-01)</label>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-link text-secondary text-decoration-none"
+                                data-bs-dismiss="modal">Abbrechen</button>
+                        <button type="submit" class="btn btn-primary-premium px-4 border-0">Speichern</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Facility Modal -->
+<div class="modal fade" id="createFacilityModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Neuer Raum</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createFacilityForm" onsubmit="submitCreateFacility(event)">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="newFacName" placeholder="Name" required>
+                        <label for="newFacName">Raumnummer/Name (z.B. Raum 101)</label>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-link text-secondary text-decoration-none"
+                                data-bs-dismiss="modal">Abbrechen</button>
+                        <button type="submit" class="btn btn-primary-premium px-4 border-0">Speichern</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js?v=3"></script>
+<script src="js/auth.js?v=3"></script>
+<script src="js/dashboard.js?v=3"></script>
+<script>
+    function showView(viewId) {
+        document.querySelectorAll('.view-section').forEach(el => {
+            el.classList.add('d-none');
+        });
+        const target = document.getElementById(viewId);
+        target.classList.remove('d-none');
+
+        // Re-trigger animation
+        target.style.animation = 'none';
+        target.offsetHeight; /* trigger reflow */
+        target.style.animation = null;
+
+        document.getElementById('messageBox').classList.add('d-none');
+    }
+</script>
+
+<!-- Live-Suche für Geräte-Tabelle -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('assetSearchInput');
+        if (!searchInput) return;
+
+        searchInput.addEventListener('input', function () {
+            const query = searchInput.value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#assetList tr');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (!query || text.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
 </body>
 
 </html>
