@@ -25,7 +25,7 @@ async function handleRegister(e) {
         email: document.getElementById('regEmail').value,
         password: document.getElementById('regPassword').value
     };
-    const res = await apiFetch('/persons', 'POST', data);
+    const res = await apiFetch('/users', 'POST', data);
     if (res.ok) {
         showMessage("Registriert! Bitte einloggen.", "success");
         showView('view-login');
@@ -41,9 +41,26 @@ function logout() {
     showView('view-home');
 }
 
-function onLoginSuccess() {
+async function onLoginSuccess() {
     document.getElementById('mainNav').classList.remove('d-none');
-    document.getElementById('userDisplay').textContent = `Hallo, ${currentUser.firstName}`;
+
+    // AuthController returns partial data. Fetch full profile for Name.
+    try {
+        const res = await apiFetch(`/users/${currentUser.uuid}`);
+        if (res.ok) {
+            const fullUser = await res.json();
+            // Update current user object with full details
+            currentUser = { ...currentUser, ...fullUser };
+        }
+    } catch (e) {
+        console.warn("Could not fetch full user profile", e);
+    }
+
+    const displayName = currentUser.firstName
+        ? `${currentUser.firstName} ${currentUser.lastName || ''}`
+        : (currentUser.email || "Benutzer");
+
+    document.getElementById('userDisplay').textContent = `Hallo, ${displayName}`;
 
     // UI Anpassen je nach Rolle
     renderDashboardByRole();

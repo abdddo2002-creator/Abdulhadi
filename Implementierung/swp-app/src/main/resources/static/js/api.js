@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api";
+const API_URL = "http://localhost:8080/api/v1";
 
 async function apiFetch(endpoint, method = 'GET', body = null, etag = null) {
     const headers = { 'Content-Type': 'application/json' };

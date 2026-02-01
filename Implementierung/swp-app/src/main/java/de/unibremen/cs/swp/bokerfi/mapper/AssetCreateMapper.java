@@ -13,10 +13,12 @@ public interface AssetCreateMapper extends DTOMapper<Asset, AssetCreateDTO> {
     @Mapping(target = "status", constant = "IN_STOCK")
     @Mapping(target = "assetType", ignore = true)
     @Mapping(target = "location", ignore = true)
+    @Mapping(target = "assignee", ignore = true)
     Asset toEntity(AssetCreateDTO dto);
 
     @Mapping(source = "location.uuid", target = "locationUuid")
     @Mapping(source = "assetType.uuid", target = "assetTypeUuid")
+    @Mapping(target = "assigneeUuid", ignore = true)
     AssetCreateDTO toDto(Asset entity);
 
     @Mapping(target = "id", ignore = true)
@@ -25,5 +27,6 @@ public interface AssetCreateMapper extends DTOMapper<Asset, AssetCreateDTO> {
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "assetType", ignore = true)
     @Mapping(target = "location", ignore = true)
+    @Mapping(target = "assignee", ignore = true)
     Asset applyUpdate(AssetCreateDTO dto, @org.mapstruct.MappingTarget Asset entity);
 }

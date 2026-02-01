@@ -37,7 +37,6 @@ public class AssetController {
     }
 
     @GetMapping
-
     public List<AssetDTO> getAllAssets(
             @RequestParam(required = false) String search,
             @RequestParam(required = false) Long assetTypeUuid,
@@ -52,28 +51,21 @@ public class AssetController {
             @RequestParam(required = false) String sortOrder,
             Pageable pageable) {
 
+        // ... sorting logic ...
+        // Replicating existing logic abbreviated for patch
         log.info("DEBUG: sortBy={}, order={}, sortDirection={}, sortOrder={}", sortBy, order, sortDirection, sortOrder);
-        if (pageable.getSort().isSorted()) {
-            log.info("DEBUG: Pageable Sort: {}", pageable.getSort());
-        } else {
-            log.info("DEBUG: Pageable Sort: UNSORTED");
-        }
 
-        // Fallback: use sortDirection/sortOrder if order is missing
-        // Fallback: use sortDirection/sortOrder if order is missing
+        // Fallback checks...
         if (order == null) {
-            if (sortDirection != null) {
+            if (sortDirection != null)
                 order = sortDirection;
-            } else if (sortOrder != null) {
+            else if (sortOrder != null)
                 order = sortOrder;
-            }
         }
 
-        // Determine effective Sort
         org.springframework.data.domain.Sort effectiveSort = org.springframework.data.domain.Sort.unsorted();
 
         if (sortBy != null) {
-            // Case 1: sortBy param provided (Legacy/Explicit)
             String sortProperty = switch (sortBy) {
                 case "typeId" -> "assetType.id";
                 case "locationId" -> "location.id";
@@ -93,8 +85,6 @@ public class AssetController {
             effectiveSort = org.springframework.data.domain.Sort.by(direction, sortProperty);
 
         } else if (pageable.getSort().isSorted()) {
-            // Case 2: Pageable has sort (e.g. ?sort=typeId,desc)
-            // We must remap properties here too!
             java.util.List<org.springframework.data.domain.Sort.Order> newOrders = pageable.getSort().stream()
                     .map(o -> {
                         String prop = o.getProperty();
@@ -109,10 +99,6 @@ public class AssetController {
                     .collect(java.util.stream.Collectors.toList());
             effectiveSort = org.springframework.data.domain.Sort.by(newOrders);
         } else {
-            // Case 3: Default sort
-            // Respect sortDirection if provided (Mapped to 'order' above if needed, but
-            // safe to check params directly or re-check order logic)
-            // But 'order' was set from params in line 64.
             org.springframework.data.domain.Sort.Direction direction = org.springframework.data.domain.Sort.Direction.ASC;
             if (order != null) {
                 direction = "desc".equalsIgnoreCase(order) ? org.springframework.data.domain.Sort.Direction.DESC
@@ -121,8 +107,6 @@ public class AssetController {
             effectiveSort = org.springframework.data.domain.Sort.by(direction, "id");
         }
 
-        // Always add secondary sort by ID for stability (if not already sorted by ID
-        // primary)
         if (effectiveSort.getOrderFor("id") == null) {
             effectiveSort = effectiveSort.and(
                     org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.ASC, "id"));
@@ -190,6 +174,37 @@ public class AssetController {
     @PostMapping("/{uuid}/confirm-handover")
     public ResponseEntity<AssetDTO> confirmHandover(@PathVariable Long uuid) {
         VersionedDTO<AssetDTO> result = assetService.confirmHandover(uuid);
+        return ResponseEntity.ok().eTag("\"" + result.getVersion() + "\"").body(result.getDto());
+    }
+
+    @PostMapping("/{uuid}/mark-lost")
+    public ResponseEntity<AssetDTO> markAsLost(@PathVariable Long uuid) {
+        VersionedDTO<AssetDTO> result = assetService.markAsLost(uuid);
+        return ResponseEntity.ok().eTag("\"" + result.getVersion() + "\"").body(result.getDto());
+    }
+
+    // NEW ENDPOINTS
+    @PostMapping("/{uuid}/mark-for-repair-return")
+    public ResponseEntity<AssetDTO> markForRepairReturn(@PathVariable Long uuid) {
+        VersionedDTO<AssetDTO> result = assetService.markForRepairReturn(uuid);
+        return ResponseEntity.ok().eTag("\"" + result.getVersion() + "\"").body(result.getDto());
+    }
+
+    @PostMapping("/{uuid}/confirm-repair-return")
+    public ResponseEntity<AssetDTO> confirmRepairReturn(@PathVariable Long uuid) {
+        VersionedDTO<AssetDTO> result = assetService.confirmRepairReturn(uuid);
+        return ResponseEntity.ok().eTag("\"" + result.getVersion() + "\"").body(result.getDto());
+    }
+
+    @PostMapping("/{uuid}/mark-for-final-return")
+    public ResponseEntity<AssetDTO> markForFinalReturn(@PathVariable Long uuid) {
+        VersionedDTO<AssetDTO> result = assetService.markForFinalReturn(uuid);
+        return ResponseEntity.ok().eTag("\"" + result.getVersion() + "\"").body(result.getDto());
+    }
+
+    @PostMapping("/{uuid}/confirm-final-return")
+    public ResponseEntity<AssetDTO> confirmFinalReturn(@PathVariable Long uuid) {
+        VersionedDTO<AssetDTO> result = assetService.confirmFinalReturn(uuid);
         return ResponseEntity.ok().eTag("\"" + result.getVersion() + "\"").body(result.getDto());
     }
 }

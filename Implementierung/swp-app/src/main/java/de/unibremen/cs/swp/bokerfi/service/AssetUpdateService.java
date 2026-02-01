@@ -44,29 +44,18 @@ public class AssetUpdateService extends BaseUpdateService<Asset, AssetUpdateDTO,
 
     @Override
     protected Asset afterUpdate(Asset entity) {
-        // Force reload to ensure all relationships (Location, etc.) are fully
-        // populated/initialized
-        Asset loaded = repository.findById(entity.getId()).orElse(entity);
-        if (loaded.getLocation() != null) {
-            // Ensure location is initialized
-            try {
-                loaded.getLocation().getId(); // Access ID to force load
-                org.hibernate.Hibernate.initialize(loaded.getLocation());
-                log.info("DEBUG: Asset {} location loaded: {}", loaded.getId(), loaded.getLocation().getUuid());
-            } catch (Exception e) {
-                log.warn("DEBUG: Failed to initialize location for asset {}: {}", loaded.getId(), e.getMessage());
-            }
-        } else {
-            log.info("DEBUG: Asset {} location is NULL", loaded.getId());
-        }
+        log.info("DEBUG: afterUpdate - Asset ID: {}, UUID: {}", entity.getId(), entity.getUuid());
 
-        // Debug Mapper result
-        try {
-            AssetDTO debugDto = responseMapper.toDto(loaded);
-            log.info("DEBUG: Mapped DTO location: {}", debugDto.location());
-        } catch (Exception e) {
-            log.info("DEBUG: Mapper failed: {}", e.getMessage());
-        }
+        // 1. Force flush to write changes to DB
+        repository.flush();
+
+        // 2. Reload to ensure full state (including relationships)
+        Asset loaded = repository.findById(entity.getId()).orElse(entity);
+        log.info("DEBUG: Reloaded Asset ID: {}, UUID: {}, Version: {}, Location: {}",
+                loaded.getId(),
+                loaded.getUuid(),
+                loaded.getVersion(),
+                loaded.getLocation() != null ? loaded.getLocation().getUuid() : "null");
 
         return loaded;
     }

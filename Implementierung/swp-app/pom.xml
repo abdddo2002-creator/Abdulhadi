@@ -175,13 +175,7 @@
         <!-- Test-Abhängigkeiten                                   -->
         <!-- ===================================================== -->
 
-        <!-- JUnit 5 -->
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>5.10.3</version>
-            <scope>test</scope>
-        </dependency>
+
 
         <!-- Mockito Core -->
         <dependency>
@@ -206,7 +200,33 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Spring Boot Starter Test (Essential for @SpringBootTest, MockMvc) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.junit.jupiter</groupId>
+                    <artifactId>junit-jupiter</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- ===================================================== -->
+        <!-- Externe Test-Suite (vom Prof/User bereitgestellt)     -->
+        <!-- ===================================================== -->
+        <dependency>
+            <groupId>de.unibremen.informatik.swp</groupId>
+            <artifactId>vswp-test-suite</artifactId>
+            <version>1.0.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/vswp-test-suite.jar</systemPath>
+        </dependency>
+
     </dependencies>
+
+
 
     <!-- ========================================================= -->
     <!-- Build / Plugins                                          -->

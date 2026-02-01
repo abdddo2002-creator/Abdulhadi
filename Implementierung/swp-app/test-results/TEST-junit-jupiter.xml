@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="JUnit Jupiter" tests="63" skipped="5" failures="5" errors="0" time="12.145" hostname="BeQuiet" timestamp="2026-01-31T19:23:07">
+<testsuite name="JUnit Jupiter" tests="63" skipped="5" failures="4" errors="0" time="19.425" hostname="BeQuiet" timestamp="2026-02-01T14:15:06">
 <properties>
 <property name="api.url" value="http://localhost:8080/api/v1"/>
 <property name="file.encoding" value="UTF-8"/>
 <property name="file.separator" value="\"/>
 <property name="java.class.path" value="vswp-test-suite.jar"/>
-<property name="java.class.version" value="65.0"/>
-<property name="java.home" value="C:\Program Files\Java\jdk-21.0.10"/>
+<property name="java.class.version" value="69.0"/>
+<property name="java.home" value="C:\Program Files\Java\jdk-25.0.2"/>
 <property name="java.io.tmpdir" value="C:\Users\abddo\AppData\Local\Temp\"/>
-<property name="java.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Java\jdk-21.0.10\bin;C:\Program Files\Java\jdk-21\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Git\cmd;C:\Program Files\Git LFS;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Java\jdk-21\bin;C:\Users\abddo\AppData\Local\Programs\Antigravity\bin;."/>
+<property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Git\cmd;C:\Program Files\Git LFS;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Java\jdk-21\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Git\cmd;C:\Program Files\Git LFS;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Java\jdk-21\bin;;C:\Program Files\Java\jdk-21\bin;."/>
 <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
-<property name="java.runtime.version" value="21.0.10+8-LTS-217"/>
+<property name="java.runtime.version" value="25.0.2+10-LTS-69"/>
 <property name="java.specification.name" value="Java Platform API Specification"/>
 <property name="java.specification.vendor" value="Oracle Corporation"/>
-<property name="java.specification.version" value="21"/>
+<property name="java.specification.version" value="25"/>
 <property name="java.vendor" value="Oracle Corporation"/>
 <property name="java.vendor.url" value="https://java.oracle.com/"/>
 <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
-<property name="java.version" value="21.0.10"/>
+<property name="java.version" value="25.0.2"/>
 <property name="java.version.date" value="2026-01-20"/>
 <property name="java.vm.compressedOopsMode" value="Zero based"/>
 <property name="java.vm.info" value="mixed mode, sharing"/>
 <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
 <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
 <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
-<property name="java.vm.specification.version" value="21"/>
+<property name="java.vm.specification.version" value="25"/>
 <property name="java.vm.vendor" value="Oracle Corporation"/>
-<property name="java.vm.version" value="21.0.10+8-LTS-217"/>
+<property name="java.vm.version" value="25.0.2+10-LTS-69"/>
 <property name="jdk.debug" value="release"/>
 <property name="line.separator" value="
 "/>
@@ -36,9 +36,10 @@
 <property name="os.version" value="10.0"/>
 <property name="path.separator" value=";"/>
 <property name="stderr.encoding" value="cp850"/>
+<property name="stdin.encoding" value="cp850"/>
 <property name="stdout.encoding" value="cp850"/>
 <property name="sun.arch.data.model" value="64"/>
-<property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin"/>
+<property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin"/>
 <property name="sun.cpu.endian" value="little"/>
 <property name="sun.cpu.isalist" value="amd64"/>
 <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
@@ -63,39 +64,25 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.Asset
 display-name: shouldSee200AfterListAssetsByStatus()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee204AfterDeleteLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.078">
+<testcase name="shouldSee204AfterDeleteLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.066">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee204AfterDeleteLocation()]
 display-name: shouldSee204AfterDeleteLocation()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.212">
-<failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
-	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
-	at de.unibremen.informatik.swp.tests.AssetsApiTest.lambda$19(AssetsApiTest.java:217)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
-	at de.unibremen.informatik.swp.tests.AssetsApiTest.shouldSee200AfterUpdateAsset(AssetsApiTest.java:215)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-]]></failure>
+<testcase name="shouldSee200AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.18">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee200AfterUpdateAsset()]
 display-name: shouldSee200AfterUpdateAsset()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee409AfterCreateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.155">
+<testcase name="shouldSee409AfterCreateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.137">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee409AfterCreateAsset()]
 display-name: shouldSee409AfterCreateAsset()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetsByPurchaseDate()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="1.793">
+<testcase name="shouldSee200AfterListAssetsByPurchaseDate()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="2.437">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByPurchaseDate()]
 display-name: shouldSee200AfterListAssetsByPurchaseDate()
@@ -107,25 +94,25 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.Locat
 display-name: shouldSee200AfterListLocations()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterGetAssetById()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.017">
+<testcase name="shouldSee404AfterGetAssetById()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.015">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee404AfterGetAssetById()]
 display-name: shouldSee404AfterGetAssetById()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee409AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.06">
+<testcase name="shouldSee409AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.056">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee409AfterUpdateAssetType()]
 display-name: shouldSee409AfterUpdateAssetType()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee204AfterDeactivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.103">
+<testcase name="shouldSee204AfterDeactivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.097">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee204AfterDeactivateUser()]
 display-name: shouldSee204AfterDeactivateUser()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterActivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.019">
+<testcase name="shouldSee404AfterActivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.032">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee404AfterActivateUser()]
 display-name: shouldSee404AfterActivateUser()
@@ -138,31 +125,31 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.Asset
 display-name: shouldSee200AfterListAssetsByPagination()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee204AfterDeleteAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.072">
+<testcase name="shouldSee204AfterDeleteAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.058">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee204AfterDeleteAssetType()]
 display-name: shouldSee204AfterDeleteAssetType()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetsByWarrantyExpiringBefore()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.586">
+<testcase name="shouldSee200AfterListAssetsByWarrantyExpiringBefore()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="1.599">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByWarrantyExpiringBefore()]
 display-name: shouldSee200AfterListAssetsByWarrantyExpiringBefore()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee201AfterCreateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.137">
+<testcase name="shouldSee201AfterCreateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.147">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee201AfterCreateAsset()]
 display-name: shouldSee201AfterCreateAsset()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee401AfterLogin()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.133">
+<testcase name="shouldSee401AfterLogin()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.132">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee401AfterLogin()]
 display-name: shouldSee401AfterLogin()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterGetUserById()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.086">
+<testcase name="shouldSee200AfterGetUserById()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.088">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee200AfterGetUserById()]
 display-name: shouldSee200AfterGetUserById()
@@ -175,89 +162,89 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.Asset
 display-name: shouldSee200AfterListAssetsByIsActive()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterGetAssetTypeById()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.047">
+<testcase name="shouldSee200AfterGetAssetTypeById()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.042">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee200AfterGetAssetTypeById()]
 display-name: shouldSee200AfterGetAssetTypeById()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterUpdateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.099">
+<testcase name="shouldSee200AfterUpdateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.097">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee200AfterUpdateUser()]
 display-name: shouldSee200AfterUpdateUser()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterLogin()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.128">
+<testcase name="shouldSee200AfterLogin()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.126">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee200AfterLogin()]
 display-name: shouldSee200AfterLogin()
 ]]></system-out>
 </testcase>
-<testcase name="statefulTestAdminPathA()" classname="de.unibremen.informatik.swp.tests.AssetManagementApiTest" time="0.769">
-<failure message="Mark as lost returned HTTP status 404 but expected 409" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Mark as lost returned HTTP status 404 but expected 409
+<testcase name="statefulTestAdminPathA()" classname="de.unibremen.informatik.swp.tests.AssetManagementApiTest" time="0.737">
+<failure message="Confirm lost returned HTTP status 404 but expected 409" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Confirm lost returned HTTP status 404 but expected 409
 	at de.unibremen.informatik.swp.tests.StatefulAssetCase.validateResponse(StatefulAssetCase.java:236)
-	at de.unibremen.informatik.swp.tests.StatefulAssetCase.mark_lost(StatefulAssetCase.java:310)
+	at de.unibremen.informatik.swp.tests.StatefulAssetCase.confirm_lost(StatefulAssetCase.java:343)
 	at de.unibremen.informatik.swp.tests.StatefulAssetCase$Transition.execute(StatefulAssetCase.java:75)
 	at de.unibremen.informatik.swp.tests.StatefulAssetCase.step(StatefulAssetCase.java:458)
 	at de.unibremen.informatik.swp.tests.AssetManagementApiTest.statefulTestAdminPathA(AssetManagementApiTest.java:186)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 ]]></failure>
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetManagementApiTest]/[method:statefulTestAdminPathA()]
 display-name: statefulTestAdminPathA()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterDeactivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.019">
+<testcase name="shouldSee404AfterDeactivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.018">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee404AfterDeactivateUser()]
 display-name: shouldSee404AfterDeactivateUser()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetsByAssigneeId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.792">
+<testcase name="shouldSee200AfterListAssetsByAssigneeId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="1.815">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByAssigneeId()]
 display-name: shouldSee200AfterListAssetsByAssigneeId()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterDeleteAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.019">
+<testcase name="shouldSee404AfterDeleteAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.018">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee404AfterDeleteAsset()]
 display-name: shouldSee404AfterDeleteAsset()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterHealthCheck()" classname="de.unibremen.informatik.swp.tests.HealthApiTest" time="0.004">
+<testcase name="shouldSee200AfterHealthCheck()" classname="de.unibremen.informatik.swp.tests.HealthApiTest" time="0.005">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.HealthApiTest]/[method:shouldSee200AfterHealthCheck()]
 display-name: shouldSee200AfterHealthCheck()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee400AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.391">
+<testcase name="shouldSee400AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.389">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee400AfterChangePassword()]
 display-name: shouldSee400AfterChangePassword()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetsByName()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.603">
+<testcase name="shouldSee200AfterListAssetsByName()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="1.495">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByName()]
 display-name: shouldSee200AfterListAssetsByName()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterGetAssetTypeById()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.016">
+<testcase name="shouldSee404AfterGetAssetTypeById()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.014">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee404AfterGetAssetTypeById()]
 display-name: shouldSee404AfterGetAssetTypeById()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterDeleteLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.023">
+<testcase name="shouldSee404AfterDeleteLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.024">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee404AfterDeleteLocation()]
 display-name: shouldSee404AfterDeleteLocation()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetsByInventoryNumber()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.559">
+<testcase name="shouldSee200AfterListAssetsByInventoryNumber()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="1.548">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByInventoryNumber()]
 display-name: shouldSee200AfterListAssetsByInventoryNumber()
@@ -269,25 +256,25 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.Locat
 display-name: shouldSee200AfterGetLocationById()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee401AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.204">
+<testcase name="shouldSee401AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.197">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee401AfterChangePassword()]
 display-name: shouldSee401AfterChangePassword()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee204AfterDeleteAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.185">
+<testcase name="shouldSee204AfterDeleteAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.153">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee204AfterDeleteAsset()]
 display-name: shouldSee204AfterDeleteAsset()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.03">
+<testcase name="shouldSee200AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.028">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee200AfterUpdateAssetType()]
 display-name: shouldSee200AfterUpdateAssetType()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterDeleteAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.018">
+<testcase name="shouldSee404AfterDeleteAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.02">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee404AfterDeleteAssetType()]
 display-name: shouldSee404AfterDeleteAssetType()
@@ -312,7 +299,7 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.Asset
 display-name: shouldSee200AfterListAssetsByFullTextSearch()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee409AfterUpdateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.178">
+<testcase name="shouldSee409AfterUpdateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.173">
 <failure message="Server replied with wrong status code for ADMIN! Expected a status code &gt;= 400 but got 200. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code >= 400 but got 200. ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -321,52 +308,52 @@ display-name: shouldSee200AfterListAssetsByFullTextSearch()
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
 	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:248)
 	at de.unibremen.informatik.swp.tests.UsersApiTest.shouldSee409AfterUpdateUser(UsersApiTest.java:404)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 ]]></failure>
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee409AfterUpdateUser()]
 display-name: shouldSee409AfterUpdateUser()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee201AfterCreateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.082">
+<testcase name="shouldSee201AfterCreateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.08">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee201AfterCreateUser()]
 display-name: shouldSee201AfterCreateUser()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee201AfterCreateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.033">
+<testcase name="shouldSee201AfterCreateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.026">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee201AfterCreateAssetType()]
 display-name: shouldSee201AfterCreateAssetType()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee409AfterCreateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.047">
+<testcase name="shouldSee409AfterCreateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.043">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee409AfterCreateAssetType()]
 display-name: shouldSee409AfterCreateAssetType()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee204AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.33">
+<testcase name="shouldSee204AfterChangePassword()" classname="de.unibremen.informatik.swp.tests.AuthApiTest" time="0.324">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthApiTest]/[method:shouldSee204AfterChangePassword()]
 display-name: shouldSee204AfterChangePassword()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.022">
+<testcase name="shouldSee404AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.02">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee404AfterUpdateAsset()]
 display-name: shouldSee404AfterUpdateAsset()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetsByTypeId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.547">
+<testcase name="shouldSee200AfterListAssetsByTypeId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="1.577">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByTypeId()]
 display-name: shouldSee200AfterListAssetsByTypeId()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee409AfterCreateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.221">
+<testcase name="shouldSee409AfterCreateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.218">
 <failure message="Server replied with wrong status code for ADMIN! Expected a status code &gt;= 400 but got 201. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Server replied with wrong status code for ADMIN! Expected a status code >= 400 but got 201. ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -375,16 +362,16 @@ display-name: shouldSee200AfterListAssetsByTypeId()
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
 	at de.unibremen.informatik.swp.tests.AbstractApiTest.expectOnlyTheseUserRoles(AbstractApiTest.java:248)
 	at de.unibremen.informatik.swp.tests.UsersApiTest.shouldSee409AfterCreateUser(UsersApiTest.java:168)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 ]]></failure>
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee409AfterCreateUser()]
 display-name: shouldSee409AfterCreateUser()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetsByCondition()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.534">
+<testcase name="shouldSee200AfterListAssetsByCondition()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="1.585">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByCondition()]
 display-name: shouldSee200AfterListAssetsByCondition()
@@ -397,7 +384,7 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.Asset
 display-name: shouldSee200AfterListAssetsByIsOverdue()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterGetAssetById()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.196">
+<testcase name="shouldSee200AfterGetAssetById()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.153">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee200AfterGetAssetById()]
 display-name: shouldSee200AfterGetAssetById()
@@ -409,7 +396,7 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.Locat
 display-name: shouldSee409AfterUpdateLocation()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetTypes()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.032">
+<testcase name="shouldSee200AfterListAssetTypes()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.034">
 <failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -418,66 +405,66 @@ display-name: shouldSee409AfterUpdateLocation()
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
 	at de.unibremen.informatik.swp.tests.AssetTypesApiTest.lambda$28(AssetTypesApiTest.java:292)
-	at java.base/java.util.HashMap$Values.forEach(HashMap.java:1073)
+	at java.base/java.util.HashMap$Values.forEach(HashMap.java:1074)
 	at de.unibremen.informatik.swp.tests.AssetTypesApiTest.shouldSee200AfterListAssetTypes(AssetTypesApiTest.java:288)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 ]]></failure>
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee200AfterListAssetTypes()]
 display-name: shouldSee200AfterListAssetTypes()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee204AfterActivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.102">
+<testcase name="shouldSee204AfterActivateUser()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.093">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee204AfterActivateUser()]
 display-name: shouldSee204AfterActivateUser()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListUsers()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.091">
+<testcase name="shouldSee200AfterListUsers()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.092">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee200AfterListUsers()]
 display-name: shouldSee200AfterListUsers()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.02">
+<testcase name="shouldSee404AfterUpdateAssetType()" classname="de.unibremen.informatik.swp.tests.AssetTypesApiTest" time="0.021">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetTypesApiTest]/[method:shouldSee404AfterUpdateAssetType()]
 display-name: shouldSee404AfterUpdateAssetType()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee409AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.2">
+<testcase name="shouldSee409AfterUpdateAsset()" classname="de.unibremen.informatik.swp.tests.AssetsApiTest" time="0.19">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsApiTest]/[method:shouldSee409AfterUpdateAsset()]
 display-name: shouldSee409AfterUpdateAsset()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterUpdateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.077">
+<testcase name="shouldSee200AfterUpdateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.074">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee200AfterUpdateLocation()]
 display-name: shouldSee200AfterUpdateLocation()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterGetLocationById()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.019">
+<testcase name="shouldSee404AfterGetLocationById()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.02">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee404AfterGetLocationById()]
 display-name: shouldSee404AfterGetLocationById()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee409AfterCreateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.038">
+<testcase name="shouldSee409AfterCreateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.035">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee409AfterCreateLocation()]
 display-name: shouldSee409AfterCreateLocation()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404ForNoneExistingAsset()" classname="de.unibremen.informatik.swp.tests.AssetManagementApiTest" time="0.861">
+<testcase name="shouldSee404ForNoneExistingAsset()" classname="de.unibremen.informatik.swp.tests.AssetManagementApiTest" time="0.812">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetManagementApiTest]/[method:shouldSee404ForNoneExistingAsset()]
 display-name: shouldSee404ForNoneExistingAsset()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee404AfterGetUserById()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.017">
+<testcase name="shouldSee404AfterGetUserById()" classname="de.unibremen.informatik.swp.tests.UsersApiTest" time="0.018">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.UsersApiTest]/[method:shouldSee404AfterGetUserById()]
 display-name: shouldSee404AfterGetUserById()
@@ -489,13 +476,13 @@ unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AuthA
 display-name: shouldSee200AfterGetCurrentUser()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee200AfterListAssetsByLocationId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="0.544">
+<testcase name="shouldSee200AfterListAssetsByLocationId()" classname="de.unibremen.informatik.swp.tests.AssetsListTest" time="1.525">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.AssetsListTest]/[method:shouldSee200AfterListAssetsByLocationId()]
 display-name: shouldSee200AfterListAssetsByLocationId()
 ]]></system-out>
 </testcase>
-<testcase name="shouldSee201AfterCreateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.048">
+<testcase name="shouldSee201AfterCreateLocation()" classname="de.unibremen.informatik.swp.tests.LocationsApiTest" time="0.036">
 <system-out><![CDATA[
 unique-id: [engine:junit-jupiter]/[class:de.unibremen.informatik.swp.tests.LocationsApiTest]/[method:shouldSee201AfterCreateLocation()]
 display-name: shouldSee201AfterCreateLocation()

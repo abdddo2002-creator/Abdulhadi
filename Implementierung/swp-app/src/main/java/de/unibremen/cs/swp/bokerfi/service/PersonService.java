@@ -89,4 +89,5 @@ public class PersonService extends BaseService<Person, PersonDTO, PersonReposito
         person.activate(); // <- KEIN setActive mehr
         repository.save(person);
     }
+
 }
